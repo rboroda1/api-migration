@@ -1,0 +1,168 @@
+"""Run shared, reproducible-budget API migration experiments."""
+import argparse
+from dataclasses import asdict
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import sys
+import time
+import uuid
+
+from executor import run
+from methods import level1, level2, level3
+from metrics import changes
+from verifier import verify
+
+ROOT = Path(__file__).resolve().parent
+METHODS = {"level1": level1.migrate, "level2": level2.migrate, "level3": level3.migrate}
+
+
+def save(result, directory):
+    directory.mkdir(parents=True, exist_ok=True)
+    path = directory / (datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ') + '-' + uuid.uuid4().hex[:8] + '.json')
+    path.write_text(json.dumps(result, indent=2) + '\n')
+    print(f'Results: {path}', flush=True)
+
+
+def prepare(problem, source, harness, args):
+    def execute(image, program, inputs):
+        return run(image, program, inputs, harness, args.execution_timeout)
+    reference = execute(args.old_image, source, problem['development_cases'])
+    broken = execute(args.target_image, source, problem['development_cases']) if reference.ok else None
+    error = ''
+    if not reference.ok:
+        error = 'original_environment_failed'
+    elif broken.ok or broken.failure != 'runtime_error':
+        error = 'benchmark_not_eligible_or_target_unavailable'
+    elif problem.get('expected_error_contains') and problem['expected_error_contains'] not in broken.traceback:
+        error = 'unexpected_target_error'
+    return execute, reference, broken, error
+
+
+def evaluate(problem, source, args, method, execute, reference, broken, setup_failure=''):
+    start = time.monotonic()
+    result = {'schema_version': 2, 'problem': problem['id'], 'method': method, 'config': vars(args),
+              'reference': asdict(reference), 'original_in_target': asdict(broken) if broken else None,
+              'attempts': [], 'failure': setup_failure, 'llm_calls': 0,
+              'first_attempt_execution_success': False, 'first_attempt_behavioral_success': False,
+              'overall_execution_success': False, 'overall_behavioral_success': False,
+              'held_out_success': None, 'held_out': None}
+    feedback = None
+    if not setup_failure:
+        for index in range(args.max_attempts):
+            attempt = {'number': index + 1, 'migration': None, 'candidate': None, 'verification': None,
+                       'failure': '', 'changes': None, 'verification_seconds': 0.0}
+            result['attempts'].append(attempt)
+            try:
+                migration = METHODS[method](source, broken.traceback, problem['library'], problem['old_version'],
+                                            problem['target_version'], args, feedback=feedback)
+                # Level 3 stops before inference on ambiguous localization.
+                if migration.inference or migration.raw_response:
+                    result['llm_calls'] += 1
+                attempt['migration'] = asdict(migration)
+                attempt['failure'] = migration.failure
+                if not migration.failure:
+                    attempt['changes'] = changes(source, migration.source)
+                    try:
+                        compile(migration.source, 'candidate.py', 'exec')
+                    except (SyntaxError, ValueError, TypeError) as error:
+                        attempt['failure'] = 'syntax_error'
+                        attempt['error'] = str(error)
+                    else:
+                        began = time.monotonic()
+                        candidate = execute(args.target_image, migration.source, problem['development_cases'])
+                        attempt['candidate'] = asdict(candidate)
+                        attempt['verification'] = verify(reference, candidate, problem['comparison'])
+                        attempt['verification_seconds'] = time.monotonic() - began
+                        attempt['failure'] = attempt['verification']['failure']
+                        result['overall_execution_success'] |= attempt['verification']['execution_success']
+                        result['overall_behavioral_success'] |= attempt['verification']['behavioral_success']
+            except Exception as error:
+                # An exception during the call still consumed an attempted model request.
+                result['llm_calls'] += 1
+                attempt['failure'] = 'llm_or_method_error'
+                attempt['error'] = f'{type(error).__name__}: {error}'
+            if index == 0 and attempt['verification']:
+                result['first_attempt_execution_success'] = attempt['verification']['execution_success']
+                result['first_attempt_behavioral_success'] = attempt['verification']['behavioral_success']
+            if result['overall_behavioral_success']:
+                held_start = time.monotonic()
+                held_reference = execute(args.old_image, source, problem['held_out_cases'])
+                held_candidate = execute(args.target_image, migration.source, problem['held_out_cases'])
+                held_verification = verify(held_reference, held_candidate, problem['comparison'])
+                result['held_out'] = {'reference': asdict(held_reference), 'candidate': asdict(held_candidate),
+                                      'verification': held_verification,
+                                      'seconds': time.monotonic() - held_start}
+                result['held_out_success'] = held_verification['behavioral_success']
+                result['failure'] = '' if result['held_out_success'] else 'held_out_failed'
+                break
+            details = attempt.get('error') or (attempt['migration'] or {}).get('method_info', {}).get('error', '')
+            if attempt['candidate']:
+                details = attempt['candidate'].get('traceback', '')
+            feedback = json.dumps({'failure': attempt['failure'], 'details': details}, ensure_ascii=False)
+            if attempt['failure'] == 'ambiguous_error_localization':
+                result['failure'] = attempt['failure']
+                break
+        else:
+            result['failure'] = 'exhausted_retry_budget'
+    result['retries'] = max(0, result['llm_calls'] - 1)
+    result['total_seconds'] = time.monotonic() - start
+    result['input_tokens'] = sum((a['migration'] or {}).get('inference', {}).get('input_tokens') or 0 for a in result['attempts'])
+    result['output_tokens'] = sum((a['migration'] or {}).get('inference', {}).get('output_tokens') or 0 for a in result['attempts'])
+    result['tokens_missing'] = any((a['migration'] or {}).get('inference', {}).get('input_tokens') is None or
+                                   (a['migration'] or {}).get('inference', {}).get('output_tokens') is None
+                                   for a in result['attempts'])
+    result['total_tokens'] = None if result['tokens_missing'] else result['input_tokens'] + result['output_tokens']
+    result['llm_inference_seconds'] = sum((a['migration'] or {}).get('inference', {}).get('seconds') or 0 for a in result['attempts'])
+    result['symbolic_analysis_seconds'] = sum((a['migration'] or {}).get('method_info', {}).get('symbolic_analysis_seconds') or 0 for a in result['attempts'])
+    result['transformation_seconds'] = sum((a['migration'] or {}).get('method_info', {}).get('transformation_seconds') or 0 for a in result['attempts'])
+    result['verification_seconds'] = sum(a['verification_seconds'] for a in result['attempts']) + ((result['held_out'] or {}).get('seconds') or 0)
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--method', choices=[*METHODS, 'all'], default='level1')
+    selector = parser.add_mutually_exclusive_group()
+    selector.add_argument('--problem', default=None)
+    selector.add_argument('--benchmark', choices=['sklearn'])
+    parser.add_argument('--max-attempts', type=int, default=3)
+    parser.add_argument('--model', default='qwen2.5-coder:7b')
+    parser.add_argument('--host', default='http://127.0.0.1:11434')
+    parser.add_argument('--temperature', type=float, default=0.0)
+    parser.add_argument('--seed', type=int, default=42)
+    parser.add_argument('--llm-timeout', type=int, default=600)
+    parser.add_argument('--execution-timeout', type=int, default=30)
+    parser.add_argument('--old-image', default='api-migration-sklearn:1.1.3')
+    parser.add_argument('--target-image', default='api-migration-sklearn:1.4.2')
+    parser.add_argument('--results-dir', default=str(ROOT / 'results'))
+    args = parser.parse_args()
+    if args.max_attempts < 1:
+        parser.error('--max-attempts must be positive')
+    problem_ids = sorted(p.name for p in (ROOT / 'benchmark').glob('sklearn_*') if (p / 'problem.json').exists()) if args.benchmark else [args.problem or 'sklearn_001']
+    methods = list(METHODS) if args.method == 'all' else [args.method]
+    success = True
+    for problem_id in problem_ids:
+        if '/' in problem_id or problem_id in ('.', '..'):
+            parser.error('invalid problem ID')
+        folder = ROOT / 'benchmark' / problem_id
+        try:
+            problem = json.loads((folder / 'problem.json').read_text())
+            source = (folder / 'source.py').read_text()
+            harness = (folder / 'harness.py').read_text()
+        except (OSError, ValueError) as error:
+            print(f'Cannot load {problem_id}: {error}', file=sys.stderr)
+            success = False
+            continue
+        execute, reference, broken, failure = prepare(problem, source, harness, args)
+        for method in methods:
+            print(f'Running {problem_id} / {method}', flush=True)
+            result = evaluate(problem, source, args, method, execute, reference, broken, failure)
+            save(result, Path(args.results_dir))
+            print(f"Development: {result['overall_behavioral_success']}; held-out: {result['held_out_success']}; failure: {result['failure'] or 'none'}", flush=True)
+            success &= result['held_out_success'] is True
+    return 0 if success else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

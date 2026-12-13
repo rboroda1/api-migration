@@ -1,0 +1,75 @@
+# Python API migration: Methods 1, 2 and 3
+
+This research prototype studies whether symbolic assistance helps a local language model migrate obsolete Python APIs while preserving behavior. **Method 1** sends the original source, library versions, and target traceback to an Ollama model, which returns a complete replacement. **Method 2** adds deterministic traceback and AST context to the same prompt. **Method 3** uses the same context but asks the model for JSON DSL operations, which a deterministic AST transformer validates and applies. The development suite and experimental metrics are preliminary; a larger final benchmark is future work.
+
+## Files and data flow
+
+- `experiment.py` is the CLI and coordinates attempts: reference run → target failure → model → candidate verification → held-out tests. It saves a timestamped JSON record in `results/` even when setup or generation fails.
+- `llm.py` calls Ollama's local HTTP API and collects available inference timing and token counts. `methods/level1.py` owns the baseline prompt and returns a structured result. This boundary lets later methods produce the same result type without changing execution and verification.
+- `symbolic/context_extractor.py` extracts candidate call locations, argument source, imports and enclosing assignment from the innermost matching `candidate.py` traceback frame. It reports ambiguity instead of choosing among multiple calls on a line. `methods/level2.py` adds that context to the Method 1 prompt and records analysis time.
+- `symbolic/dsl.py` validates JSON instructions independently; `symbolic/transformer.py` applies them only to a unique target call; `methods/level3.py` prompts for instructions and records them and timing.
+- `executor.py` executes source and a separate test harness in a fresh Docker container. It records execution time, standard output captured by the harness, errors, and timeouts. The model receives neither test cases nor the harness.
+- `verifier.py` compares JSON-compatible primitive values, lists and dictionaries recursively, with tolerances for numbers. The current benchmark harness converts NumPy arrays to lists. DataFrames, arbitrary structured outputs, NaNs, and dtype-sensitive comparisons are not yet supported.
+- `benchmark/sklearn_001/source.py` contains the code to migrate; `harness.py` imports and tests the candidate inside the container; `problem.json` contains metadata, development and separate held-out inputs, tolerances, and the API-change source. This is one benchmark program representing one unique API change.
+- `environments/Dockerfile` builds the two pinned Python/library environments. `tests/test_baseline.py` checks the independent components; `.gitignore` excludes generated files.
+
+The harness is separate from model-generated source and is never included in the prompt. It runs in the same Python process as the candidate, however, so it is not tamper-proof against deliberately adversarial Python; this is a prototype for research with locally generated code. Containers use no network or host directory mounts, run as an unprivileged user, drop capabilities, and apply resource and time limits. Docker itself and the host kernel remain part of the security boundary.
+
+## Setup
+
+Install and start Docker and Ollama. Pull the local model:
+
+```bash
+ollama pull qwen2.5-coder:7b
+ollama list
+```
+
+From this directory, build both images (building requires network access; execution does not):
+
+```bash
+docker build -f environments/Dockerfile --build-arg SKLEARN_VERSION=1.1.3 -t api-migration-sklearn:1.1.3 .
+docker build -f environments/Dockerfile --build-arg SKLEARN_VERSION=1.4.2 -t api-migration-sklearn:1.4.2 .
+```
+
+The proposed NumPy 1.24.4 and SciPy 1.10.1 satisfy the published minimums for [scikit-learn 1.1.3](https://scikit-learn.org/1.1/min_dependency_table.html) and [1.4.2](https://scikit-learn.org/1.4/min_dependency_table.html); both NumPy and SciPy publish Python 3.10 support ([NumPy](https://pypi.org/project/numpy/1.24.4/), [SciPy](https://pypi.org/project/scipy/1.10.1/)). Docker build runs `pip check` to check the actual resolved installation. The specific image builds still need to be run and validated in your environment. The [scikit-learn 1.2 release notes](https://scikit-learn.org/1.4/whats_new/v1.2.html) document the `sparse` deprecation and planned 1.4 removal. No migration rule is encoded in the framework.
+
+## Test and run
+
+The host uses only Python standard-library modules. The harness unit test additionally uses host NumPy and skips if unavailable.
+
+```bash
+python3 -m unittest discover -s tests -v
+python3 experiment.py --method level1 --problem sklearn_001
+python3 experiment.py --method level2 --problem sklearn_001
+python3 experiment.py --method level3 --problem sklearn_001
+```
+
+A successful run reports both execution and behavioral success for the development tests and held-out tests. The result JSON contains the source candidate, exact prompt and raw response, model settings, available token counts, execution records, and verification results. Inspect the candidate as well as the reported outputs. To choose another model or endpoint, use `--model MODEL` and `--host URL`; `--help` lists timeout, seed, temperature, and image options. An Ollama model name may be mutable; record the model digest, image digests and machine details separately for rigorous experiments. Timing includes container startup, and no standardized model warm-up has been implemented.
+
+The old-environment reference must succeed, and the original must raise a runtime error in the target container before the model is called. A candidate must execute and match reference outputs on all provided cases. The held-out inputs are evaluated only after development cases pass and are not sent to the model. Passing finite tests is evidence on those inputs, not a proof of semantic equivalence. The runner checks the expected target error text; inspect the recorded traceback to confirm eligibility. To add a problem, create its source, harness and metadata in a new benchmark folder and adapt output serialization as needed.
+
+## Context extraction limitations
+
+The traceback filename must match `candidate.py`, which the current harness sets during compilation. The extractor chooses the innermost matching frame, then considers all calls whose source spans contain that line. Multiple or nested calls are reported as ambiguous; no attempt is made to infer the exact failing call from traceback column markers. Missing frames, invalid source or line, and lines with no call are reported explicitly and are still passed to the model. Imports are possible context, not resolved bindings; assignment and enclosing scope are syntactic ancestors, not inferred data flow. No type inference, interprocedural analysis, or library-specific rules are performed. Source columns use the AST convention of zero-based UTF-8 byte offsets.
+
+## Method 3 DSL
+
+Ollama receives a JSON schema and the model returns an object such as `{"operations": [{"operation": "rename_argument", "old_name": "sparse", "new_name": "sparse_output"}]}`. Operations are applied in order to the uniquely located call. `rename_function` changes a simple name or the final attribute; `rename_argument`, `remove_argument`, `add_argument`, and `replace_argument` operate on explicit keyword arguments. `reorder_arguments` uses a zero-based permutation of *all* positional arguments, e.g. `[1, 0]` swaps two. Calls with `**kwargs` cannot have keyword edits; starred positional arguments cannot be reordered. Each operation's fields and preconditions are checked. Unsupported instructions and ambiguous locations fail without falling back to full-source generation.
+
+Values are JSON literals only: null, booleans, finite numbers, strings, lists, and objects with string keys, recursively. They become Python literal AST nodes; arbitrary Python expressions are not accepted. This intentionally excludes tuples, sets, bytes and expressions. `ast.unparse()` can change formatting and remove comments throughout the file even though only the target call's AST is modified. A reordered call can change evaluation order; the same behavioral verifier is used for all methods. The framework compiles generated code, but finite behavioral tests cannot establish equivalence. DSL and transformer failures, raw model responses and instructions are saved when available.
+
+## Phase 4 experiments
+
+The shared runner now supports all three methods, one problem or the five-problem development suite, and up to three model calls per method by default:
+
+```bash
+python3 experiment.py --method all --problem sklearn_001
+python3 experiment.py --method all --benchmark sklearn --results-dir results/development-run
+python3 aggregate.py results/development-run
+```
+
+Use `--max-attempts N` to set a common budget. Each retry starts from the original program and original traceback; it receives the previous failure category and error details, not the held-out tests. A syntactically invalid candidate, runtime failure, behavior mismatch, invalid DSL or invalid precondition can be retried. Ambiguous localization stops Method 3 because the same original location will remain ambiguous. Execution and behavioral success are tracked separately. Accepted development candidates are tested on held-out inputs once, without further repair. Individual attempts, prompts, raw model responses, DSL instructions, outputs, errors and verification are saved in each version-2 per-problem result JSON. The aggregator ignores older result formats; use a new results directory per run so repeated runs do not inflate problem counts. Runs continue after per-method failures and return a nonzero exit status when any held-out evaluation fails or is unavailable.
+
+The five development programs cover four unique documented changes: OneHotEncoder `sparse`, AgglomerativeClustering `affinity`, Bagging `base_estimator` (two programs), and OneHotEncoder `get_feature_names`. They are not a final evaluation set. Each has multiple development and held-out cases; the output harness distinguishes sparse from dense values. Program eligibility checks that the old version executes and the target error contains the expected error text; this is still a lightweight check rather than proof of the cause.
+
+Metrics include model calls, retries, available token counts and inference times, symbolic and transformation times, verification time, and migration time. Migration time excludes initial shared reference/target setup, includes held-out testing when performed, and includes container startup; it is not a pure inference benchmark. The runner uses no model warm-up before any method. Results may depend on load order and model caching; no digest or hardware inventory is automatically captured. Raw and normalized text patch sizes and an AST node-type histogram distance are reported per candidate. The histogram cannot detect name/value changes with unchanged node types and is not tree edit distance. Missing token counts are flagged and the total is null; partial input/output counts are not full totals. Radon and changes outside a target are not measured. No automatic label claims a particular API replacement is wrong: verifier failures and model errors are retained for manual categorization. Comparing finite outputs does not prove semantic equivalence.

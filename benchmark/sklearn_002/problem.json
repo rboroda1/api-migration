@@ -1,0 +1,90 @@
+{
+  "id": "sklearn_002",
+  "library": "scikit-learn",
+  "old_version": "1.1.3",
+  "target_version": "1.4.2",
+  "category": "keyword rename: affinity to metric",
+  "difficulty": "introductory",
+  "source_url": "https://scikit-learn.org/1.3/modules/generated/sklearn.cluster.AgglomerativeClustering.html",
+  "comparison": {
+    "relative_tolerance": 1e-07,
+    "absolute_tolerance": 1e-09
+  },
+  "expected_error_contains": "unexpected keyword argument 'affinity'",
+  "development_cases": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        9,
+        8
+      ]
+    ],
+    [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        9
+      ]
+    ]
+  ],
+  "held_out_cases": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        10,
+        8
+      ]
+    ],
+    [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        8,
+        8
+      ]
+    ]
+  ]
+}
