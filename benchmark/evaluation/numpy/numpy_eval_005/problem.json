@@ -1,0 +1,38 @@
+{
+  "id": "numpy_eval_005",
+  "title": "normalize_labels",
+  "library": "numpy",
+  "old_version": "1.23.5",
+  "target_version": "1.24.4",
+  "old_image": "api-migration-numpy:1.23.5",
+  "target_image": "api-migration-numpy:1.24.4",
+  "api_change_id": "numpy_alias_str",
+  "category": "dtype alias removal",
+  "difficulty": "easy",
+  "source_url": "https://numpy.org/doc/1.24/release/1.24.0-notes.html#expired-deprecations",
+  "origin": "constructed",
+  "expected_error_contains": "str",
+  "comparison": {
+    "relative_tolerance": 1e-07,
+    "absolute_tolerance": 1e-09
+  },
+  "development_cases": [
+    [
+      "RED",
+      "Blue"
+    ],
+    [
+      "X"
+    ]
+  ],
+  "held_out_cases": [
+    [
+      "MIXED",
+      "UP"
+    ],
+    [
+      "A",
+      "B"
+    ]
+  ]
+}

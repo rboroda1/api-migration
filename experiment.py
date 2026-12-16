@@ -7,6 +7,11 @@ from pathlib import Path
 import sys
 import time
 import uuid
+import hashlib
+
+from llm import generate
+from provenance import digest_text, image_id, machine, model_id
+from protocol_lock import validate_args, verify_files, verify_model
 
 from executor import run
 from methods import level1, level2, level3
@@ -37,15 +42,22 @@ def resolve_images(problem, old_override=None, target_override=None):
 
 
 def discover_problems(root, suite, library=None):
-    base = root / 'benchmark' if suite == 'development' else root / 'benchmark' / 'final'
+    base = root / 'benchmark' if suite == 'development' else root / 'benchmark' / suite
     found = []
     for path in sorted(base.rglob('problem.json')):
-        if suite == 'development' and 'final' in path.relative_to(base).parts:
+        if suite == 'development' and ({'final', 'evaluation'} & set(path.relative_to(base).parts)):
             continue
         if library and library != 'all' and not path.parent.name.startswith(library + '_'):
             continue
         found.append(path.parent)
     return found
+
+
+def method_order(methods, problem_id):
+    if not methods:
+        return []
+    offset = int(hashlib.sha256(problem_id.encode()).hexdigest(), 16) % len(methods)
+    return methods[offset:] + methods[:offset]
 
 
 def prepare(problem, source, harness, args):
@@ -67,6 +79,8 @@ def evaluate(problem, source, args, method, execute, reference, broken, setup_fa
     start = time.monotonic()
     result = {'schema_version': 2, 'problem': problem['id'], 'method': method, 'config': vars(args),
               'reference': asdict(reference), 'original_in_target': asdict(broken) if broken else None,
+              'problem_metadata': {k: problem.get(k) for k in ('library', 'category', 'difficulty', 'api_change_id', 'old_version', 'target_version')},
+              'provenance': getattr(args, 'provenance', None),
               'attempts': [], 'failure': setup_failure, 'llm_calls': 0,
               'first_attempt_execution_success': False, 'first_attempt_behavioral_success': False,
               'overall_execution_success': False, 'overall_behavioral_success': False,
@@ -150,7 +164,10 @@ def main():
     selector = parser.add_mutually_exclusive_group()
     selector.add_argument('--problem', default=None)
     selector.add_argument('--benchmark', choices=['numpy', 'pandas', 'sklearn', 'all'])
-    parser.add_argument('--suite', choices=['development', 'final'], default='development')
+    parser.add_argument('--suite', choices=['development', 'final', 'evaluation'], default='development')
+    parser.add_argument('--frozen-protocol', help='Enforce an existing protocol manifest')
+    parser.add_argument('--capture-environment', action='store_true', help='Record model digest, image IDs, and machine details')
+    parser.add_argument('--warmup', action='store_true', help='Make one shared model warm-up call before the run')
     parser.add_argument('--max-attempts', type=int, default=3)
     parser.add_argument('--model', default='qwen2.5-coder:7b')
     parser.add_argument('--host', default='http://127.0.0.1:11434')
@@ -164,6 +181,22 @@ def main():
     args = parser.parse_args()
     if args.max_attempts < 1:
         parser.error('--max-attempts must be positive')
+    frozen = None
+    if args.frozen_protocol:
+        try:
+            manifest_path = Path(args.frozen_protocol)
+            frozen = json.loads(manifest_path.read_text())
+            validate_args(frozen, args)
+            verify_files(frozen)
+            verify_model(frozen)
+            if any(Path(args.results_dir).glob('*.json')):
+                raise ValueError('Frozen runs require a fresh results directory')
+            for tag, item in frozen['images'].items():
+                if image_id(item['id']).get('id') != item['id']:
+                    raise ValueError('Frozen Docker image ID not available: ' + tag)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            print(f'Frozen protocol check failed: {error}', file=sys.stderr)
+            return 1
     available = discover_problems(ROOT, args.suite, args.benchmark)
     if args.benchmark:
         folders = available
@@ -174,6 +207,17 @@ def main():
         print('No matching benchmark problems found.', file=sys.stderr)
         return 1
     methods = list(METHODS) if args.method == 'all' else [args.method]
+    environment = {'machine': machine(), 'model': model_id(args.host, args.model)} if args.capture_environment else None
+    warmup = {'enabled': args.warmup}
+    if args.warmup:
+        try:
+            warm = generate('Reply with OK.', args.model, args.host, args.temperature, args.seed, args.llm_timeout)
+            warmup.update({'success': True, 'seconds': warm.seconds})
+            if frozen:
+                verify_model(frozen)
+        except Exception as error:
+            print(f'Model warm-up failed: {error}', file=sys.stderr)
+            return 1
     success = True
     for folder in folders:
         problem_id = folder.name
@@ -191,12 +235,46 @@ def main():
             print(f'Cannot configure {problem_id}: {error}', file=sys.stderr)
             success = False
             continue
+        if frozen:
+            try:
+                verify_files(frozen)
+                old_image = frozen['images'][old_image]['id']
+                target_image = frozen['images'][target_image]['id']
+            except (ValueError, KeyError, OSError) as error:
+                print(f'Frozen protocol violation: {error}', file=sys.stderr)
+                return 1
         problem_args = argparse.Namespace(**vars(args))
         problem_args.old_image, problem_args.target_image = old_image, target_image
+        problem_args.provenance = {'capture_enabled': args.capture_environment,
+            'environment': environment, 'warmup': warmup,
+            'images': {'old': image_id(old_image), 'target': image_id(target_image)} if args.capture_environment else None,
+            'inputs_sha256': {'source': digest_text(source), 'harness': digest_text(harness),
+                              'metadata': digest_text((folder / 'problem.json').read_text())}}
         execute, reference, broken, failure = prepare(problem, source, harness, problem_args)
-        for method in methods:
+        # Rotate method order reproducibly per problem to limit fixed-order bias.
+        problem_methods = method_order(methods, problem_id)
+        problem_args.provenance['method_order'] = problem_methods
+        if frozen:
+            problem_args.provenance['protocol_sha256'] = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+            problem_args.provenance['frozen_model_digest'] = frozen['model']['digest']
+        for method in problem_methods:
             print(f'Running {problem_id} / {method}', flush=True)
+            if frozen:
+                try:
+                    verify_model(frozen)
+                except ValueError as error:
+                    print(f'Frozen protocol violation: {error}', file=sys.stderr)
+                    return 1
             result = evaluate(problem, source, problem_args, method, execute, reference, broken, failure)
+            if frozen:
+                try:
+                    verify_model(frozen)
+                    verify_files(frozen)
+                except (ValueError, OSError) as error:
+                    result['protocol_violation'] = str(error)
+                    save(result, Path(args.results_dir))
+                    print(f'Frozen protocol violation; result is invalid: {error}', file=sys.stderr)
+                    return 1
             save(result, Path(args.results_dir))
             print(f"Development: {result['overall_behavioral_success']}; held-out: {result['held_out_success']}; failure: {result['failure'] or 'none'}", flush=True)
             success &= result['held_out_success'] is True

@@ -1,0 +1,41 @@
+{
+  "id": "pandas_eval_002",
+  "title": "indexed_threshold",
+  "library": "pandas",
+  "old_version": "1.5.3",
+  "target_version": "2.0.3",
+  "old_image": "api-migration-pandas:1.5.3",
+  "target_image": "api-migration-pandas:2.0.3",
+  "api_change_id": "series_iteritems",
+  "category": "method rename",
+  "difficulty": "medium",
+  "source_url": "https://pandas.pydata.org/pandas-docs/version/2.0/whatsnew/v2.0.0.html#removal-of-prior-version-deprecations-changes",
+  "origin": "constructed",
+  "expected_error_contains": "iteritems",
+  "comparison": {
+    "relative_tolerance": 1e-07,
+    "absolute_tolerance": 1e-09
+  },
+  "development_cases": [
+    [
+      1,
+      3,
+      4
+    ],
+    [
+      0,
+      5
+    ]
+  ],
+  "held_out_cases": [
+    [
+      4,
+      0,
+      5
+    ],
+    [
+      2,
+      3
+    ]
+  ]
+}

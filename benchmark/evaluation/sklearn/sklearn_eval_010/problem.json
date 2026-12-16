@@ -1,0 +1,111 @@
+{
+  "id": "sklearn_eval_010",
+  "title": "linear_fit",
+  "library": "scikit-learn",
+  "old_version": "1.1.3",
+  "target_version": "1.4.2",
+  "old_image": "api-migration-sklearn:1.1.3",
+  "target_image": "api-migration-sklearn:1.4.2",
+  "api_change_id": "linear_regression_normalize",
+  "category": "argument removal / restructuring",
+  "difficulty": "complex",
+  "source_url": "https://scikit-learn.org/1.4/whats_new/v1.0.html",
+  "origin": "constructed",
+  "expected_error_contains": "normalize",
+  "comparison": {
+    "relative_tolerance": 1e-07,
+    "absolute_tolerance": 1e-09
+  },
+  "development_cases": [
+    {
+      "x": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "y": [
+        1,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "x": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "y": [
+        2,
+        4,
+        6,
+        8
+      ]
+    }
+  ],
+  "held_out_cases": [
+    {
+      "x": [
+        [
+          0
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          6
+        ]
+      ],
+      "y": [
+        0,
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "x": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          7
+        ]
+      ],
+      "y": [
+        2,
+        4,
+        6,
+        8
+      ]
+    }
+  ]
+}

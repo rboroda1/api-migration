@@ -1,0 +1,95 @@
+{
+  "id": "pandas_eval_003",
+  "title": "concat_records",
+  "library": "pandas",
+  "old_version": "1.5.3",
+  "target_version": "2.0.3",
+  "old_image": "api-migration-pandas:1.5.3",
+  "target_image": "api-migration-pandas:2.0.3",
+  "api_change_id": "dataframe_append",
+  "category": "method replacement",
+  "difficulty": "medium",
+  "source_url": "https://pandas.pydata.org/pandas-docs/version/2.0/whatsnew/v2.0.0.html#removal-of-prior-version-deprecations-changes",
+  "origin": "constructed",
+  "expected_error_contains": "append",
+  "comparison": {
+    "relative_tolerance": 1e-07,
+    "absolute_tolerance": 1e-09
+  },
+  "development_cases": [
+    {
+      "first": {
+        "id": [
+          1
+        ],
+        "score": [
+          4
+        ]
+      },
+      "second": {
+        "id": [
+          2
+        ],
+        "score": [
+          5
+        ]
+      }
+    },
+    {
+      "first": {
+        "id": [
+          3
+        ],
+        "score": [
+          0
+        ]
+      },
+      "second": {
+        "id": [
+          4
+        ],
+        "score": [
+          8
+        ]
+      }
+    }
+  ],
+  "held_out_cases": [
+    {
+      "first": {
+        "id": [
+          8
+        ],
+        "score": [
+          7
+        ]
+      },
+      "second": {
+        "id": [
+          9
+        ],
+        "score": [
+          6
+        ]
+      }
+    },
+    {
+      "first": {
+        "id": [
+          1
+        ],
+        "score": [
+          1
+        ]
+      },
+      "second": {
+        "id": [
+          2
+        ],
+        "score": [
+          2
+        ]
+      }
+    }
+  ]
+}

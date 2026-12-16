@@ -1,0 +1,27 @@
+{
+  "id": "pandas_eval_006",
+  "title": "one_column_csv",
+  "library": "pandas",
+  "old_version": "1.5.3",
+  "target_version": "2.0.3",
+  "old_image": "api-migration-pandas:1.5.3",
+  "target_image": "api-migration-pandas:2.0.3",
+  "api_change_id": "read_csv_squeeze",
+  "category": "argument restructuring",
+  "difficulty": "medium",
+  "source_url": "https://pandas.pydata.org/pandas-docs/version/2.0/whatsnew/v2.0.0.html#removal-of-prior-version-deprecations-changes",
+  "origin": "constructed",
+  "expected_error_contains": "squeeze",
+  "comparison": {
+    "relative_tolerance": 1e-07,
+    "absolute_tolerance": 1e-09
+  },
+  "development_cases": [
+    "value\n1\n2\n",
+    "value\n3\n7\n"
+  ],
+  "held_out_cases": [
+    "value\n4\n9\n",
+    "value\n0\n5\n"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "pandas_eval_009",
+  "title": "csv_line_endings",
+  "library": "pandas",
+  "old_version": "1.5.3",
+  "target_version": "2.0.3",
+  "old_image": "api-migration-pandas:1.5.3",
+  "target_image": "api-migration-pandas:2.0.3",
+  "api_change_id": "dataframe_to_csv_lineterminator",
+  "category": "keyword rename",
+  "difficulty": "easy",
+  "source_url": "https://pandas.pydata.org/pandas-docs/version/2.0/whatsnew/v2.0.0.html#removal-of-prior-version-deprecations-changes",
+  "origin": "constructed",
+  "expected_error_contains": "line_terminator",
+  "comparison": {
+    "relative_tolerance": 1e-07,
+    "absolute_tolerance": 1e-09
+  },
+  "development_cases": [
+    [
+      1,
+      2
+    ],
+    [
+      5,
+      6
+    ]
+  ],
+  "held_out_cases": [
+    [
+      0,
+      3
+    ],
+    [
+      9
+    ]
+  ]
+}
