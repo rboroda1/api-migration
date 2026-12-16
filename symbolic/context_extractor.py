@@ -1,12 +1,48 @@
 """Conservative source-local traceback and AST context extraction.
 
 Locations use Python AST's one-based lines and zero-based UTF-8 byte columns.
-A line may contain multiple calls; no call is selected in that case.
+A line may contain multiple calls. Error-message evidence narrows candidates
+only when it identifies a single call; otherwise ambiguity is preserved.
 """
 import ast
 import re
 
 _FRAME = re.compile(r'^\s*File "([^"]+)", line (\d+)(?:, in .*)?\s*$')
+
+
+def _call_name(call):
+    if isinstance(call.func, ast.Name):
+        return call.func.id
+    if isinstance(call.func, ast.Attribute):
+        return call.func.attr
+    return None
+
+
+def _narrow_by_exception(calls, traceback):
+    """Return unique error-message matches, without guessing from execution order.
+
+    AttributeError is evidence of an attribute access, not a guarantee of root
+    cause; dynamic dispatch and exceptions raised inside libraries can mislead.
+    Unexpected-keyword messages must match both the keyword and callable name.
+    """
+    lines = traceback.rstrip().splitlines()
+    if not lines:
+        return None, None
+    last = lines[-1]
+    attr = re.search(r"^AttributeError: .+ has no attribute ['\"]([^'\"]+)['\"]", last)
+    if attr:
+        name = attr.group(1)
+        matches = [call for call in calls if isinstance(call.func, ast.Attribute) and call.func.attr == name]
+        return matches, {"kind": "missing_attribute", "name": name}
+    keyword = re.search(r"^TypeError: ([\w.]+)\(\) got an unexpected keyword argument ['\"]([^'\"]+)['\"]", last)
+    if keyword:
+        parts = keyword.group(1).split('.')
+        function_name = parts[-2] if len(parts) > 1 and parts[-1] in ('__init__', '__new__') else parts[-1]
+        keyword_name = keyword.group(2)
+        matches = [call for call in calls if _call_name(call) == function_name and
+                   any(item.arg == keyword_name for item in call.keywords)]
+        return matches, {"kind": "unexpected_keyword", "callable": function_name, "keyword": keyword_name}
+    return None, None
 
 
 def extract_context(source, traceback, source_filename="candidate.py"):
@@ -60,6 +96,19 @@ def extract_context(source, traceback, source_filename="candidate.py"):
                                   for kw in node.keywords],
             "assignment": assignment, "enclosing_scope": enclosing,
         })
-    result["status"] = "unique" if len(calls) == 1 else "ambiguous" if calls else "no_call_on_line"
+    result["all_candidates"] = list(result["candidates"])
+    result["selection"] = {"method": "line_only"}
+    if len(calls) > 1:
+        matches, evidence = _narrow_by_exception(calls, traceback)
+        if matches is not None and len(matches) == 1:
+            index = calls.index(matches[0])
+            result["candidates"] = [result["candidates"][index]]
+            result["selection"] = {"method": "exception_message", "evidence": evidence,
+                                   "warning": "Syntactic match, not proof of the failing call"}
+        elif evidence is not None:
+            result["selection"] = {"method": "unresolved", "evidence": evidence,
+                                   "matching_calls": len(matches)}
+    count = len(result["candidates"])
+    result["status"] = "unique" if count == 1 else "ambiguous" if count else "no_call_on_line"
     result["source_line"] = lines[location["line"] - 1]
     return result
