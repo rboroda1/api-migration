@@ -13,7 +13,7 @@ def _diff(a, b):
 
 
 def changes(original, candidate):
-    result = {"raw": _diff(original, candidate), "normalized": None, "ast_node_count_distance": None}
+    result = {"normalized": None, "ast_node_count_distance": None}
     try:
         before, after = ast.parse(original), ast.parse(candidate)
         result["normalized"] = _diff(ast.unparse(before), ast.unparse(after))

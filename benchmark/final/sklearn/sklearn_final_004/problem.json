@@ -1,0 +1,78 @@
+{
+  "id": "sklearn_final_004",
+  "library": "scikit-learn",
+  "old_version": "1.1.3",
+  "target_version": "1.4.2",
+  "old_image": "api-migration-sklearn:1.1.3",
+  "target_image": "api-migration-sklearn:1.4.2",
+  "api_change_id": "bagging_base_estimator",
+  "category": "api removal or rename",
+  "difficulty": "medium",
+  "source_url": "https://scikit-learn.org/1.4/whats_new/v1.2.html",
+  "origin": "constructed",
+  "expected_error_contains": "base_estimator",
+  "comparison": {
+    "relative_tolerance": 1e-07,
+    "absolute_tolerance": 1e-09
+  },
+  "development_cases": [
+    [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        8
+      ],
+      [
+        9
+      ]
+    ],
+    [
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        10
+      ],
+      [
+        11
+      ]
+    ]
+  ],
+  "held_out_cases": [
+    [
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        20
+      ],
+      [
+        21
+      ]
+    ],
+    [
+      [
+        0
+      ],
+      [
+        2
+      ],
+      [
+        8
+      ],
+      [
+        10
+      ]
+    ]
+  ]
+}

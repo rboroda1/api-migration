@@ -1,0 +1,26 @@
+{
+  "id": "pandas_final_007",
+  "library": "pandas",
+  "old_version": "1.5.3",
+  "target_version": "2.0.3",
+  "old_image": "api-migration-pandas:1.5.3",
+  "target_image": "api-migration-pandas:2.0.3",
+  "api_change_id": "read_csv_error_bad_lines",
+  "category": "api removal or rename",
+  "difficulty": "medium",
+  "source_url": "https://pandas.pydata.org/docs/whatsnew/v2.0.0.html#removal-of-prior-version-deprecations-changes",
+  "origin": "constructed",
+  "expected_error_contains": "error_bad_lines",
+  "comparison": {
+    "relative_tolerance": 1e-07,
+    "absolute_tolerance": 1e-09
+  },
+  "development_cases": [
+    "a,b\n1,2\n3,4,5\n6,7\n",
+    "a,b\n1,2\n8,9\n"
+  ],
+  "held_out_cases": [
+    "a,b\n4,5\n6,7,8\n8,9\n",
+    "a,b\n3,4\n"
+  ]
+}

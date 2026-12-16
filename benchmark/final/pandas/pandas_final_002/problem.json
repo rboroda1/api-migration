@@ -1,0 +1,78 @@
+{
+  "id": "pandas_final_002",
+  "library": "pandas",
+  "old_version": "1.5.3",
+  "target_version": "2.0.3",
+  "old_image": "api-migration-pandas:1.5.3",
+  "target_image": "api-migration-pandas:2.0.3",
+  "api_change_id": "dataframe_append",
+  "category": "api removal or rename",
+  "difficulty": "medium",
+  "source_url": "https://pandas.pydata.org/docs/whatsnew/v2.0.0.html#removal-of-prior-version-deprecations-changes",
+  "origin": "constructed",
+  "expected_error_contains": "append",
+  "comparison": {
+    "relative_tolerance": 1e-07,
+    "absolute_tolerance": 1e-09
+  },
+  "development_cases": [
+    {
+      "first": {
+        "a": [
+          1,
+          2
+        ]
+      },
+      "second": {
+        "a": [
+          3
+        ]
+      }
+    },
+    {
+      "first": {
+        "a": [
+          0
+        ],
+        "b": [
+          5
+        ]
+      },
+      "second": {
+        "a": [
+          7
+        ],
+        "b": [
+          8
+        ]
+      }
+    }
+  ],
+  "held_out_cases": [
+    {
+      "first": {
+        "v": [
+          9
+        ]
+      },
+      "second": {
+        "v": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "first": {
+        "a": [
+          2
+        ]
+      },
+      "second": {
+        "a": [
+          8
+        ]
+      }
+    }
+  ]
+}

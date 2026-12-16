@@ -1,0 +1,38 @@
+{
+  "id": "numpy_final_007",
+  "library": "numpy",
+  "old_version": "1.23.5",
+  "target_version": "1.24.4",
+  "old_image": "api-migration-numpy:1.23.5",
+  "target_image": "api-migration-numpy:1.24.4",
+  "api_change_id": "numpy_alias_int",
+  "category": "api removal or rename",
+  "difficulty": "medium",
+  "source_url": "https://numpy.org/doc/1.24/release/1.24.0-notes.html#expired-deprecations",
+  "origin": "constructed",
+  "expected_error_contains": "int",
+  "comparison": {
+    "relative_tolerance": 1e-07,
+    "absolute_tolerance": 1e-09
+  },
+  "development_cases": [
+    {
+      "amount": "11",
+      "width": "3"
+    },
+    {
+      "amount": "20",
+      "width": "6"
+    }
+  ],
+  "held_out_cases": [
+    {
+      "amount": "7",
+      "width": "2"
+    },
+    {
+      "amount": "0",
+      "width": "4"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "pandas_final_005",
+  "library": "pandas",
+  "old_version": "1.5.3",
+  "target_version": "2.0.3",
+  "old_image": "api-migration-pandas:1.5.3",
+  "target_image": "api-migration-pandas:2.0.3",
+  "api_change_id": "dataframe_lookup",
+  "category": "api removal or rename",
+  "difficulty": "complex",
+  "source_url": "https://pandas.pydata.org/docs/whatsnew/v2.0.0.html#removal-of-prior-version-deprecations-changes",
+  "origin": "constructed",
+  "expected_error_contains": "lookup",
+  "comparison": {
+    "relative_tolerance": 1e-07,
+    "absolute_tolerance": 1e-09
+  },
+  "development_cases": [
+    {
+      "table": {
+        "a": [
+          1,
+          2
+        ],
+        "b": [
+          3,
+          4
+        ]
+      },
+      "rows": [
+        0,
+        1
+      ],
+      "columns": [
+        "b",
+        "a"
+      ]
+    },
+    {
+      "table": {
+        "x": [
+          8,
+          5
+        ]
+      },
+      "rows": [
+        1
+      ],
+      "columns": [
+        "x"
+      ]
+    }
+  ],
+  "held_out_cases": [
+    {
+      "table": {
+        "a": [
+          10,
+          20
+        ],
+        "b": [
+          30,
+          40
+        ]
+      },
+      "rows": [
+        1,
+        0
+      ],
+      "columns": [
+        "b",
+        "b"
+      ]
+    },
+    {
+      "table": {
+        "x": [
+          4,
+          9
+        ]
+      },
+      "rows": [
+        0,
+        1
+      ],
+      "columns": [
+        "x",
+        "x"
+      ]
+    }
+  ]
+}

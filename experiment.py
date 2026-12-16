@@ -24,6 +24,30 @@ def save(result, directory):
     print(f'Results: {path}', flush=True)
 
 
+def resolve_images(problem, old_override=None, target_override=None):
+    """Each problem declares images; older sklearn development records use defaults."""
+    old = old_override or problem.get('old_image')
+    target = target_override or problem.get('target_image')
+    if (problem.get('library'), problem.get('old_version'), problem.get('target_version')) == ('scikit-learn', '1.1.3', '1.4.2'):
+        old = old or 'api-migration-sklearn:1.1.3'
+        target = target or 'api-migration-sklearn:1.4.2'
+    if not old or not target:
+        raise ValueError('Problem must specify old_image and target_image, or provide CLI overrides')
+    return old, target
+
+
+def discover_problems(root, suite, library=None):
+    base = root / 'benchmark' if suite == 'development' else root / 'benchmark' / 'final'
+    found = []
+    for path in sorted(base.rglob('problem.json')):
+        if suite == 'development' and 'final' in path.relative_to(base).parts:
+            continue
+        if library and library != 'all' and not path.parent.name.startswith(library + '_'):
+            continue
+        found.append(path.parent)
+    return found
+
+
 def prepare(problem, source, harness, args):
     def execute(image, program, inputs):
         return run(image, program, inputs, harness, args.execution_timeout)
@@ -125,7 +149,8 @@ def main():
     parser.add_argument('--method', choices=[*METHODS, 'all'], default='level1')
     selector = parser.add_mutually_exclusive_group()
     selector.add_argument('--problem', default=None)
-    selector.add_argument('--benchmark', choices=['sklearn'])
+    selector.add_argument('--benchmark', choices=['numpy', 'pandas', 'sklearn', 'all'])
+    parser.add_argument('--suite', choices=['development', 'final'], default='development')
     parser.add_argument('--max-attempts', type=int, default=3)
     parser.add_argument('--model', default='qwen2.5-coder:7b')
     parser.add_argument('--host', default='http://127.0.0.1:11434')
@@ -133,19 +158,25 @@ def main():
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--llm-timeout', type=int, default=600)
     parser.add_argument('--execution-timeout', type=int, default=30)
-    parser.add_argument('--old-image', default='api-migration-sklearn:1.1.3')
-    parser.add_argument('--target-image', default='api-migration-sklearn:1.4.2')
+    parser.add_argument('--old-image', help='Override the problem old environment image')
+    parser.add_argument('--target-image', help='Override the problem target environment image')
     parser.add_argument('--results-dir', default=str(ROOT / 'results'))
     args = parser.parse_args()
     if args.max_attempts < 1:
         parser.error('--max-attempts must be positive')
-    problem_ids = sorted(p.name for p in (ROOT / 'benchmark').glob('sklearn_*') if (p / 'problem.json').exists()) if args.benchmark else [args.problem or 'sklearn_001']
+    available = discover_problems(ROOT, args.suite, args.benchmark)
+    if args.benchmark:
+        folders = available
+    else:
+        wanted = args.problem or 'sklearn_001'
+        folders = [p for p in available if p.name == wanted]
+    if not folders:
+        print('No matching benchmark problems found.', file=sys.stderr)
+        return 1
     methods = list(METHODS) if args.method == 'all' else [args.method]
     success = True
-    for problem_id in problem_ids:
-        if '/' in problem_id or problem_id in ('.', '..'):
-            parser.error('invalid problem ID')
-        folder = ROOT / 'benchmark' / problem_id
+    for folder in folders:
+        problem_id = folder.name
         try:
             problem = json.loads((folder / 'problem.json').read_text())
             source = (folder / 'source.py').read_text()
@@ -154,10 +185,18 @@ def main():
             print(f'Cannot load {problem_id}: {error}', file=sys.stderr)
             success = False
             continue
-        execute, reference, broken, failure = prepare(problem, source, harness, args)
+        try:
+            old_image, target_image = resolve_images(problem, args.old_image, args.target_image)
+        except ValueError as error:
+            print(f'Cannot configure {problem_id}: {error}', file=sys.stderr)
+            success = False
+            continue
+        problem_args = argparse.Namespace(**vars(args))
+        problem_args.old_image, problem_args.target_image = old_image, target_image
+        execute, reference, broken, failure = prepare(problem, source, harness, problem_args)
         for method in methods:
             print(f'Running {problem_id} / {method}', flush=True)
-            result = evaluate(problem, source, args, method, execute, reference, broken, failure)
+            result = evaluate(problem, source, problem_args, method, execute, reference, broken, failure)
             save(result, Path(args.results_dir))
             print(f"Development: {result['overall_behavioral_success']}; held-out: {result['held_out_success']}; failure: {result['failure'] or 'none'}", flush=True)
             success &= result['held_out_success'] is True

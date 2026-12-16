@@ -60,3 +60,28 @@ class ExperimentTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class DiscoveryTests(unittest.TestCase):
+    def test_images_and_overrides(self):
+        from experiment import resolve_images
+        problem = {'library': 'numpy', 'old_image': 'old:numpy', 'target_image': 'new:numpy'}
+        self.assertEqual(resolve_images(problem), ('old:numpy', 'new:numpy'))
+        self.assertEqual(resolve_images(problem, target_override='custom'), ('old:numpy', 'custom'))
+        with self.assertRaises(ValueError):
+            resolve_images({'library': 'pandas'})
+
+    def test_suite_discovery_does_not_leak_final_into_development(self):
+        import tempfile
+        from pathlib import Path
+        from experiment import discover_problems
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dev = root / 'benchmark' / 'sklearn_001'
+            final = root / 'benchmark' / 'final' / 'numpy' / 'numpy_001'
+            dev.mkdir(parents=True)
+            final.mkdir(parents=True)
+            (dev / 'problem.json').write_text('{}')
+            (final / 'problem.json').write_text('{}')
+            self.assertEqual(discover_problems(root, 'development'), [dev])
+            self.assertEqual(discover_problems(root, 'final', 'numpy'), [final])
+            self.assertEqual(discover_problems(root, 'final', 'pandas'), [])
