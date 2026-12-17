@@ -1,0 +1,281 @@
+{
+  "schema_version": 2,
+  "problem": "numpy_eval_009",
+  "method": "level1",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:bd13466583cf0a3fc0c3e4787448494091c448feaabdc2b882a7eaf6580c82b9",
+    "target_image": "sha256:0c889629b970901a2b66c8afe993dafb4ae22ccd0df6cfc4ddc808b105282641",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:bd13466583cf0a3fc0c3e4787448494091c448feaabdc2b882a7eaf6580c82b9",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:0c889629b970901a2b66c8afe993dafb4ae22ccd0df6cfc4ddc808b105282641",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "ed829395d340ef4fe5fa9a68f1a13d6b635b21556e97deca19ac1496ebd9c056",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "35b770bcdff33e580aa6e96fbbae03730c3d840d7b27b136f37d062e5044e1b8"
+      },
+      "method_order": [
+        "level3",
+        "level1",
+        "level2"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "list",
+        "values": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "list",
+        "values": [
+          0,
+          1
+        ]
+      }
+    ],
+    "traceback": "",
+    "captured": "",
+    "seconds": 1.2384409999940544,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 4, in solve\n  File \"/usr/local/lib/python3.10/site-packages/numpy/__init__.py\", line 305, in __getattr__\n    raise AttributeError(__former_attrs__[attr])\nAttributeError: module 'numpy' has no attribute 'bool'.\n`np.bool` was a deprecated alias for the builtin `bool`. To avoid this error in existing code, use `bool` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.bool_` here.\nThe aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:\n    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations\n",
+    "captured": "candidate.py:4: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.\n",
+    "seconds": 0.3840391670819372,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "numpy",
+    "category": "dtype alias removal",
+    "difficulty": "medium",
+    "api_change_id": "numpy_alias_bool",
+    "old_version": "1.23.5",
+    "target_version": "1.24.4"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:bd13466583cf0a3fc0c3e4787448494091c448feaabdc2b882a7eaf6580c82b9",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:0c889629b970901a2b66c8afe993dafb4ae22ccd0df6cfc4ddc808b105282641",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "ed829395d340ef4fe5fa9a68f1a13d6b635b21556e97deca19ac1496ebd9c056",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "35b770bcdff33e580aa6e96fbbae03730c3d840d7b27b136f37d062e5044e1b8"
+    },
+    "method_order": [
+      "level3",
+      "level1",
+      "level2"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import numpy as np\n\ndef solve(data):\n    matrix = np.asarray(data, dtype=bool)\n    return matrix.sum(axis=1).tolist()\n",
+        "prompt": "Update the following Python program for numpy 1.24.4; it originally used numpy 1.23.5. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport numpy as np\n\ndef solve(data):\n    matrix = np.asarray(data, dtype=np.bool)\n    return matrix.sum(axis=1).tolist()\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 4, in solve\n  File \"/usr/local/lib/python3.10/site-packages/numpy/__init__.py\", line 305, in __getattr__\n    raise AttributeError(__former_attrs__[attr])\nAttributeError: module 'numpy' has no attribute 'bool'.\n`np.bool` was a deprecated alias for the builtin `bool`. To avoid this error in existing code, use `bool` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.bool_` here.\nThe aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:\n    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations\n",
+        "raw_response": "```python\nimport numpy as np\n\ndef solve(data):\n    matrix = np.asarray(data, dtype=bool)\n    return matrix.sum(axis=1).tolist()\n```",
+        "inference": {
+          "input_tokens": 318,
+          "output_tokens": 34,
+          "seconds": 3.262946708011441,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 3259010000,
+          "eval_duration": 1723723000,
+          "load_duration": 978042
+        },
+        "method_info": {},
+        "failure": ""
+      },
+      "candidate": {
+        "ok": true,
+        "outputs": [
+          {
+            "type": "list",
+            "values": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "list",
+            "values": [
+              0,
+              1
+            ]
+          }
+        ],
+        "traceback": "",
+        "captured": "",
+        "seconds": 0.4035215839976445,
+        "failure": ""
+      },
+      "verification": {
+        "execution_success": true,
+        "behavioral_success": true,
+        "failure": ""
+      },
+      "failure": "",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 2
+      },
+      "verification_seconds": 0.4038042080355808
+    }
+  ],
+  "failure": "",
+  "llm_calls": 1,
+  "first_attempt_execution_success": true,
+  "first_attempt_behavioral_success": true,
+  "overall_execution_success": true,
+  "overall_behavioral_success": true,
+  "held_out_success": true,
+  "held_out": {
+    "reference": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "list",
+          "values": [
+            2,
+            1
+          ]
+        },
+        {
+          "type": "list",
+          "values": [
+            1,
+            1
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.3519810000434518,
+      "failure": ""
+    },
+    "candidate": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "list",
+          "values": [
+            2,
+            1
+          ]
+        },
+        {
+          "type": "list",
+          "values": [
+            1,
+            1
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.3107305000303313,
+      "failure": ""
+    },
+    "verification": {
+      "execution_success": true,
+      "behavioral_success": true,
+      "failure": ""
+    },
+    "seconds": 0.6632639589952305
+  },
+  "retries": 0,
+  "total_seconds": 4.332202875055373,
+  "input_tokens": 318,
+  "output_tokens": 34,
+  "tokens_missing": false,
+  "total_tokens": 352,
+  "llm_inference_seconds": 3.262946708011441,
+  "symbolic_analysis_seconds": 0,
+  "transformation_seconds": 0,
+  "verification_seconds": 1.0670681670308113
+}

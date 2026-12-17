@@ -1,0 +1,502 @@
+{
+  "schema_version": 2,
+  "problem": "numpy_eval_010",
+  "method": "level3",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:bd13466583cf0a3fc0c3e4787448494091c448feaabdc2b882a7eaf6580c82b9",
+    "target_image": "sha256:0c889629b970901a2b66c8afe993dafb4ae22ccd0df6cfc4ddc808b105282641",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:bd13466583cf0a3fc0c3e4787448494091c448feaabdc2b882a7eaf6580c82b9",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:0c889629b970901a2b66c8afe993dafb4ae22ccd0df6cfc4ddc808b105282641",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "c064be19e3b5ed8b922c367244fe0ce5eb67d48ed5b162c61ea4aa27e615089d",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "d0a2e0345620b1c2118e6e805032c8bd7ce46b42aaeb91b509755423f55ec817"
+      },
+      "method_order": [
+        "level1",
+        "level2",
+        "level3"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "dict",
+        "values": {
+          "values": {
+            "type": "list",
+            "values": [
+              2,
+              3
+            ]
+          },
+          "total": 5
+        }
+      },
+      {
+        "type": "dict",
+        "values": {
+          "values": {
+            "type": "list",
+            "values": [
+              -1,
+              4
+            ]
+          },
+          "total": 3
+        }
+      }
+    ],
+    "traceback": "",
+    "captured": "",
+    "seconds": 0.3601930000586435,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 4, in solve\n  File \"candidate.py\", line 4, in <listcomp>\n  File \"/usr/local/lib/python3.10/site-packages/numpy/__init__.py\", line 305, in __getattr__\n    raise AttributeError(__former_attrs__[attr])\nAttributeError: module 'numpy' has no attribute 'int'.\n`np.int` was a deprecated alias for the builtin `int`. To avoid this error in existing code, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.\nThe aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:\n    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations\n",
+    "captured": "",
+    "seconds": 0.28136191703379154,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "numpy",
+    "category": "scalar alias removal",
+    "difficulty": "medium",
+    "api_change_id": "numpy_alias_int",
+    "old_version": "1.23.5",
+    "target_version": "1.24.4"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:bd13466583cf0a3fc0c3e4787448494091c448feaabdc2b882a7eaf6580c82b9",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:0c889629b970901a2b66c8afe993dafb4ae22ccd0df6cfc4ddc808b105282641",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "c064be19e3b5ed8b922c367244fe0ce5eb67d48ed5b162c61ea4aa27e615089d",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "d0a2e0345620b1c2118e6e805032c8bd7ce46b42aaeb91b509755423f55ec817"
+    },
+    "method_order": [
+      "level1",
+      "level2",
+      "level3"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import numpy as np\n\ndef solve(data):\n    parsed = [np.int(item) for item in data]\n    return {'values': parsed, 'total': sum(parsed)}\n",
+        "prompt": "Update the following Python program for numpy 1.24.4; it originally used numpy 1.23.5. Preserve its original functionality and make only necessary changes. Return JSON instructions only, not Python source. Edit only the uniquely identified call. Use supported operations rename_function (new_name), rename_argument (old_name, new_name), remove_argument (name), add_argument (name, value), replace_argument (name, value), reorder_arguments (order: zero-based permutation of all positional argument indices). Values must be JSON literals, not Python expressions. Return an object with a nonempty operations list.\n\nOriginal source:\nimport numpy as np\n\ndef solve(data):\n    parsed = [np.int(item) for item in data]\n    return {\"values\": parsed, \"total\": sum(parsed)}\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 4, in solve\n  File \"candidate.py\", line 4, in <listcomp>\n  File \"/usr/local/lib/python3.10/site-packages/numpy/__init__.py\", line 305, in __getattr__\n    raise AttributeError(__former_attrs__[attr])\nAttributeError: module 'numpy' has no attribute 'int'.\n`np.int` was a deprecated alias for the builtin `int`. To avoid this error in existing code, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.\nThe aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:\n    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations\n\n\nDeterministically extracted context:\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 4\n    },\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 4\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 4\n  },\n  \"candidates\": [\n    {\n      \"function\": \"np.int\",\n      \"source\": \"np.int(item)\",\n      \"location\": {\n        \"line\": 4,\n        \"column\": 14,\n        \"end_line\": 4,\n        \"end_column\": 26\n      },\n      \"positional_arguments\": [\n        \"item\"\n      ],\n      \"keyword_arguments\": [],\n      \"assignment\": \"parsed = [np.int(item) for item in data]\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import numpy as np\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"numpy\",\n          \"alias\": \"np\"\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"np.int\",\n      \"source\": \"np.int(item)\",\n      \"location\": {\n        \"line\": 4,\n        \"column\": 14,\n        \"end_line\": 4,\n        \"end_column\": 26\n      },\n      \"positional_arguments\": [\n        \"item\"\n      ],\n      \"keyword_arguments\": [],\n      \"assignment\": \"parsed = [np.int(item) for item in data]\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    parsed = [np.int(item) for item in data]\"\n}",
+        "raw_response": "{\n  \"operations\": [\n    {\n      \"operation\": \"rename_function\",\n      \"new_name\": \"int\"\n    }\n  ]\n}",
+        "inference": {
+          "input_tokens": 854,
+          "output_tokens": 30,
+          "seconds": 6.6374788749963045,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 6625960250,
+          "eval_duration": 1773355000,
+          "load_duration": 1432625
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 4
+              },
+              {
+                "file": "candidate.py",
+                "line": 4
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 4
+            },
+            "candidates": [
+              {
+                "function": "np.int",
+                "source": "np.int(item)",
+                "location": {
+                  "line": 4,
+                  "column": 14,
+                  "end_line": 4,
+                  "end_column": 26
+                },
+                "positional_arguments": [
+                  "item"
+                ],
+                "keyword_arguments": [],
+                "assignment": "parsed = [np.int(item) for item in data]",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import numpy as np",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "numpy",
+                    "alias": "np"
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "np.int",
+                "source": "np.int(item)",
+                "location": {
+                  "line": 4,
+                  "column": 14,
+                  "end_line": 4,
+                  "end_column": 26
+                },
+                "positional_arguments": [
+                  "item"
+                ],
+                "keyword_arguments": [],
+                "assignment": "parsed = [np.int(item) for item in data]",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    parsed = [np.int(item) for item in data]"
+          },
+          "symbolic_analysis_seconds": 0.00024199998006224632,
+          "instructions": {
+            "operations": [
+              {
+                "operation": "rename_function",
+                "new_name": "int"
+              }
+            ]
+          },
+          "transformation_seconds": 0.001502250088378787
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": false,
+        "outputs": null,
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 4, in solve\n  File \"candidate.py\", line 4, in <listcomp>\n  File \"/usr/local/lib/python3.10/site-packages/numpy/__init__.py\", line 305, in __getattr__\n    raise AttributeError(__former_attrs__[attr])\nAttributeError: module 'numpy' has no attribute 'int'.\n`np.int` was a deprecated alias for the builtin `int`. To avoid this error in existing code, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.\nThe aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:\n    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations\n",
+        "captured": "",
+        "seconds": 0.44289983296766877,
+        "failure": "runtime_error"
+      },
+      "verification": {
+        "execution_success": false,
+        "behavioral_success": false,
+        "failure": "runtime_error"
+      },
+      "failure": "runtime_error",
+      "changes": {
+        "normalized": {
+          "lines_added": 0,
+          "lines_removed": 0,
+          "patch_size": 0
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 0.44322579202707857
+    },
+    {
+      "number": 2,
+      "migration": {
+        "source": "",
+        "prompt": "Update the following Python program for numpy 1.24.4; it originally used numpy 1.23.5. Preserve its original functionality and make only necessary changes. Return JSON instructions only, not Python source. Edit only the uniquely identified call. Use supported operations rename_function (new_name), rename_argument (old_name, new_name), remove_argument (name), add_argument (name, value), replace_argument (name, value), reorder_arguments (order: zero-based permutation of all positional argument indices). Values must be JSON literals, not Python expressions. Return an object with a nonempty operations list.\n\nOriginal source:\nimport numpy as np\n\ndef solve(data):\n    parsed = [np.int(item) for item in data]\n    return {\"values\": parsed, \"total\": sum(parsed)}\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 4, in solve\n  File \"candidate.py\", line 4, in <listcomp>\n  File \"/usr/local/lib/python3.10/site-packages/numpy/__init__.py\", line 305, in __getattr__\n    raise AttributeError(__former_attrs__[attr])\nAttributeError: module 'numpy' has no attribute 'int'.\n`np.int` was a deprecated alias for the builtin `int`. To avoid this error in existing code, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.\nThe aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:\n    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations\n\n\nDeterministically extracted context:\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 4\n    },\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 4\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 4\n  },\n  \"candidates\": [\n    {\n      \"function\": \"np.int\",\n      \"source\": \"np.int(item)\",\n      \"location\": {\n        \"line\": 4,\n        \"column\": 14,\n        \"end_line\": 4,\n        \"end_column\": 26\n      },\n      \"positional_arguments\": [\n        \"item\"\n      ],\n      \"keyword_arguments\": [],\n      \"assignment\": \"parsed = [np.int(item) for item in data]\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import numpy as np\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"numpy\",\n          \"alias\": \"np\"\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"np.int\",\n      \"source\": \"np.int(item)\",\n      \"location\": {\n        \"line\": 4,\n        \"column\": 14,\n        \"end_line\": 4,\n        \"end_column\": 26\n      },\n      \"positional_arguments\": [\n        \"item\"\n      ],\n      \"keyword_arguments\": [],\n      \"assignment\": \"parsed = [np.int(item) for item in data]\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    parsed = [np.int(item) for item in data]\"\n}\n\nPrevious attempt feedback (start again from original source):\n{\"failure\": \"runtime_error\", \"details\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 66, in <module>\\n  File \\\"<string>\\\", line 66, in <listcomp>\\n  File \\\"candidate.py\\\", line 4, in solve\\n  File \\\"candidate.py\\\", line 4, in <listcomp>\\n  File \\\"/usr/local/lib/python3.10/site-packages/numpy/__init__.py\\\", line 305, in __getattr__\\n    raise AttributeError(__former_attrs__[attr])\\nAttributeError: module 'numpy' has no attribute 'int'.\\n`np.int` was a deprecated alias for the builtin `int`. To avoid this error in existing code, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.\\nThe aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:\\n    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations\\n\"}",
+        "raw_response": "{\n  \"operations\": [\n    {\n      \"operation\": \"replace_argument\",\n      \"name\": \"np.int\",\n      \"value\": \"int\"\n    }\n  ]\n}",
+        "inference": {
+          "input_tokens": 1147,
+          "output_tokens": 37,
+          "seconds": 4.064535166020505,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 4058651583,
+          "eval_duration": 2087596000,
+          "load_duration": 3627333
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 4
+              },
+              {
+                "file": "candidate.py",
+                "line": 4
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 4
+            },
+            "candidates": [
+              {
+                "function": "np.int",
+                "source": "np.int(item)",
+                "location": {
+                  "line": 4,
+                  "column": 14,
+                  "end_line": 4,
+                  "end_column": 26
+                },
+                "positional_arguments": [
+                  "item"
+                ],
+                "keyword_arguments": [],
+                "assignment": "parsed = [np.int(item) for item in data]",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import numpy as np",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "numpy",
+                    "alias": "np"
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "np.int",
+                "source": "np.int(item)",
+                "location": {
+                  "line": 4,
+                  "column": 14,
+                  "end_line": 4,
+                  "end_column": 26
+                },
+                "positional_arguments": [
+                  "item"
+                ],
+                "keyword_arguments": [],
+                "assignment": "parsed = [np.int(item) for item in data]",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    parsed = [np.int(item) for item in data]"
+          },
+          "symbolic_analysis_seconds": 0.000767374993301928,
+          "error": "name must be a Python identifier",
+          "transformation_seconds": 7.062498480081558e-05
+        },
+        "failure": "invalid_dsl_output"
+      },
+      "candidate": null,
+      "verification": null,
+      "failure": "invalid_dsl_output",
+      "changes": null,
+      "verification_seconds": 0.0
+    },
+    {
+      "number": 3,
+      "migration": {
+        "source": "",
+        "prompt": "Update the following Python program for numpy 1.24.4; it originally used numpy 1.23.5. Preserve its original functionality and make only necessary changes. Return JSON instructions only, not Python source. Edit only the uniquely identified call. Use supported operations rename_function (new_name), rename_argument (old_name, new_name), remove_argument (name), add_argument (name, value), replace_argument (name, value), reorder_arguments (order: zero-based permutation of all positional argument indices). Values must be JSON literals, not Python expressions. Return an object with a nonempty operations list.\n\nOriginal source:\nimport numpy as np\n\ndef solve(data):\n    parsed = [np.int(item) for item in data]\n    return {\"values\": parsed, \"total\": sum(parsed)}\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 4, in solve\n  File \"candidate.py\", line 4, in <listcomp>\n  File \"/usr/local/lib/python3.10/site-packages/numpy/__init__.py\", line 305, in __getattr__\n    raise AttributeError(__former_attrs__[attr])\nAttributeError: module 'numpy' has no attribute 'int'.\n`np.int` was a deprecated alias for the builtin `int`. To avoid this error in existing code, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.\nThe aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:\n    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations\n\n\nDeterministically extracted context:\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 4\n    },\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 4\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 4\n  },\n  \"candidates\": [\n    {\n      \"function\": \"np.int\",\n      \"source\": \"np.int(item)\",\n      \"location\": {\n        \"line\": 4,\n        \"column\": 14,\n        \"end_line\": 4,\n        \"end_column\": 26\n      },\n      \"positional_arguments\": [\n        \"item\"\n      ],\n      \"keyword_arguments\": [],\n      \"assignment\": \"parsed = [np.int(item) for item in data]\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import numpy as np\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"numpy\",\n          \"alias\": \"np\"\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"np.int\",\n      \"source\": \"np.int(item)\",\n      \"location\": {\n        \"line\": 4,\n        \"column\": 14,\n        \"end_line\": 4,\n        \"end_column\": 26\n      },\n      \"positional_arguments\": [\n        \"item\"\n      ],\n      \"keyword_arguments\": [],\n      \"assignment\": \"parsed = [np.int(item) for item in data]\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    parsed = [np.int(item) for item in data]\"\n}\n\nPrevious attempt feedback (start again from original source):\n{\"failure\": \"invalid_dsl_output\", \"details\": \"name must be a Python identifier\"}",
+        "raw_response": "{\n  \"operations\": [\n    {\n      \"operation\": \"rename_argument\",\n      \"old_name\": \"np.int\",\n      \"new_name\": \"int\"\n    }\n  ]\n}",
+        "inference": {
+          "input_tokens": 884,
+          "output_tokens": 39,
+          "seconds": 2.562989666010253,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 2555703916,
+          "eval_duration": 2319158000,
+          "load_duration": 1436500
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 4
+              },
+              {
+                "file": "candidate.py",
+                "line": 4
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 4
+            },
+            "candidates": [
+              {
+                "function": "np.int",
+                "source": "np.int(item)",
+                "location": {
+                  "line": 4,
+                  "column": 14,
+                  "end_line": 4,
+                  "end_column": 26
+                },
+                "positional_arguments": [
+                  "item"
+                ],
+                "keyword_arguments": [],
+                "assignment": "parsed = [np.int(item) for item in data]",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import numpy as np",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "numpy",
+                    "alias": "np"
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "np.int",
+                "source": "np.int(item)",
+                "location": {
+                  "line": 4,
+                  "column": 14,
+                  "end_line": 4,
+                  "end_column": 26
+                },
+                "positional_arguments": [
+                  "item"
+                ],
+                "keyword_arguments": [],
+                "assignment": "parsed = [np.int(item) for item in data]",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    parsed = [np.int(item) for item in data]"
+          },
+          "symbolic_analysis_seconds": 0.0008559169946238399,
+          "error": "old_name must be a Python identifier",
+          "transformation_seconds": 4.954205360263586e-05
+        },
+        "failure": "invalid_dsl_output"
+      },
+      "candidate": null,
+      "verification": null,
+      "failure": "invalid_dsl_output",
+      "changes": null,
+      "verification_seconds": 0.0
+    }
+  ],
+  "failure": "exhausted_retry_budget",
+  "llm_calls": 3,
+  "first_attempt_execution_success": false,
+  "first_attempt_behavioral_success": false,
+  "overall_execution_success": false,
+  "overall_behavioral_success": false,
+  "held_out_success": null,
+  "held_out": null,
+  "retries": 2,
+  "total_seconds": 13.715144000016153,
+  "input_tokens": 2885,
+  "output_tokens": 106,
+  "tokens_missing": false,
+  "total_tokens": 2991,
+  "llm_inference_seconds": 13.265003707027063,
+  "symbolic_analysis_seconds": 0.0018652919679880142,
+  "transformation_seconds": 0.0016224171267822385,
+  "verification_seconds": 0.44322579202707857
+}

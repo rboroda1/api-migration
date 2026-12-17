@@ -1,0 +1,382 @@
+{
+  "schema_version": 2,
+  "problem": "sklearn_eval_002",
+  "method": "level2",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+    "target_image": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "a0f7906e9d4efc43b9515e040d06ee99d2e6b7a0e90e39290ac8f6d5d152af76",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "3c4c731ad473dab1aeb8c2cf450b504651a7b2439be6fff6d38b16396b6a1ca5"
+      },
+      "method_order": [
+        "level3",
+        "level1",
+        "level2"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "list",
+        "values": [
+          "x0_large",
+          "x0_small"
+        ]
+      },
+      {
+        "type": "list",
+        "values": [
+          "x0_x",
+          "x0_y",
+          "x1_a",
+          "x1_b"
+        ]
+      }
+    ],
+    "traceback": "",
+    "captured": "/usr/local/lib/python3.10/site-packages/sklearn/utils/deprecation.py:87: FutureWarning: Function get_feature_names is deprecated; get_feature_names is deprecated in 1.0 and will be removed in 1.2. Please use get_feature_names_out instead.\n  warnings.warn(msg, category=FutureWarning)\n/usr/local/lib/python3.10/site-packages/sklearn/utils/deprecation.py:87: FutureWarning: Function get_feature_names is deprecated; get_feature_names is deprecated in 1.0 and will be removed in 1.2. Please use get_feature_names_out instead.\n  warnings.warn(msg, category=FutureWarning)\n",
+    "seconds": 0.7277482079807669,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 7, in solve\nAttributeError: 'OneHotEncoder' object has no attribute 'get_feature_names'\n",
+    "captured": "",
+    "seconds": 0.7089773339685053,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "scikit-learn",
+    "category": "method rename",
+    "difficulty": "easy",
+    "api_change_id": "onehot_feature_names",
+    "old_version": "1.1.3",
+    "target_version": "1.4.2"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "a0f7906e9d4efc43b9515e040d06ee99d2e6b7a0e90e39290ac8f6d5d152af76",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "3c4c731ad473dab1aeb8c2cf450b504651a7b2439be6fff6d38b16396b6a1ca5"
+    },
+    "method_order": [
+      "level3",
+      "level1",
+      "level2"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import numpy as np\nfrom sklearn.preprocessing import OneHotEncoder\n\ndef solve(data):\n    encoder = OneHotEncoder()\n    encoder.fit(data)\n    return encoder.get_feature_names_out().tolist()\n",
+        "prompt": "Update the following Python program for scikit-learn 1.4.2; it originally used scikit-learn 1.1.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport numpy as np\nfrom sklearn.preprocessing import OneHotEncoder\n\ndef solve(data):\n    encoder = OneHotEncoder()\n    encoder.fit(data)\n    return encoder.get_feature_names().tolist()\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 7, in solve\nAttributeError: 'OneHotEncoder' object has no attribute 'get_feature_names'\n\n\nDeterministically extracted context (candidates may be ambiguous):\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 7\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 7\n  },\n  \"candidates\": [\n    {\n      \"function\": \"encoder.get_feature_names\",\n      \"source\": \"encoder.get_feature_names()\",\n      \"location\": {\n        \"line\": 7,\n        \"column\": 11,\n        \"end_line\": 7,\n        \"end_column\": 38\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import numpy as np\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"numpy\",\n          \"alias\": \"np\"\n        }\n      ]\n    },\n    {\n      \"source\": \"from sklearn.preprocessing import OneHotEncoder\",\n      \"line\": 2,\n      \"names\": [\n        {\n          \"name\": \"OneHotEncoder\",\n          \"alias\": null\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"encoder.get_feature_names\",\n      \"source\": \"encoder.get_feature_names()\",\n      \"location\": {\n        \"line\": 7,\n        \"column\": 11,\n        \"end_line\": 7,\n        \"end_column\": 38\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    },\n    {\n      \"function\": \"encoder.get_feature_names().tolist\",\n      \"source\": \"encoder.get_feature_names().tolist()\",\n      \"location\": {\n        \"line\": 7,\n        \"column\": 11,\n        \"end_line\": 7,\n        \"end_column\": 47\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"exception_message\",\n    \"evidence\": {\n      \"kind\": \"missing_attribute\",\n      \"name\": \"get_feature_names\"\n    },\n    \"warning\": \"Syntactic match, not proof of the failing call\"\n  },\n  \"source_line\": \"    return encoder.get_feature_names().tolist()\"\n}",
+        "raw_response": "```python\nimport numpy as np\nfrom sklearn.preprocessing import OneHotEncoder\n\ndef solve(data):\n    encoder = OneHotEncoder()\n    encoder.fit(data)\n    return encoder.get_feature_names_out().tolist()\n```",
+        "inference": {
+          "input_tokens": 737,
+          "output_tokens": 44,
+          "seconds": 8.51098412508145,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 8363083542,
+          "eval_duration": 4472966000,
+          "load_duration": 1429917
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 7
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 7
+            },
+            "candidates": [
+              {
+                "function": "encoder.get_feature_names",
+                "source": "encoder.get_feature_names()",
+                "location": {
+                  "line": 7,
+                  "column": 11,
+                  "end_line": 7,
+                  "end_column": 38
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import numpy as np",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "numpy",
+                    "alias": "np"
+                  }
+                ]
+              },
+              {
+                "source": "from sklearn.preprocessing import OneHotEncoder",
+                "line": 2,
+                "names": [
+                  {
+                    "name": "OneHotEncoder",
+                    "alias": null
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "encoder.get_feature_names",
+                "source": "encoder.get_feature_names()",
+                "location": {
+                  "line": 7,
+                  "column": 11,
+                  "end_line": 7,
+                  "end_column": 38
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              },
+              {
+                "function": "encoder.get_feature_names().tolist",
+                "source": "encoder.get_feature_names().tolist()",
+                "location": {
+                  "line": 7,
+                  "column": 11,
+                  "end_line": 7,
+                  "end_column": 47
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "exception_message",
+              "evidence": {
+                "kind": "missing_attribute",
+                "name": "get_feature_names"
+              },
+              "warning": "Syntactic match, not proof of the failing call"
+            },
+            "source_line": "    return encoder.get_feature_names().tolist()"
+          },
+          "symbolic_analysis_seconds": 0.000305499997921288
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": true,
+        "outputs": [
+          {
+            "type": "list",
+            "values": [
+              "x0_large",
+              "x0_small"
+            ]
+          },
+          {
+            "type": "list",
+            "values": [
+              "x0_x",
+              "x0_y",
+              "x1_a",
+              "x1_b"
+            ]
+          }
+        ],
+        "traceback": "",
+        "captured": "",
+        "seconds": 1.4044324579881504,
+        "failure": ""
+      },
+      "verification": {
+        "execution_success": true,
+        "behavioral_success": true,
+        "failure": ""
+      },
+      "failure": "",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 1.4047628750558943
+    }
+  ],
+  "failure": "",
+  "llm_calls": 1,
+  "first_attempt_execution_success": true,
+  "first_attempt_behavioral_success": true,
+  "overall_execution_success": true,
+  "overall_behavioral_success": true,
+  "held_out_success": true,
+  "held_out": {
+    "reference": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "list",
+          "values": [
+            "x0_east",
+            "x0_west"
+          ]
+        },
+        {
+          "type": "list",
+          "values": [
+            "x0_r",
+            "x0_s",
+            "x1_a",
+            "x1_b"
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "/usr/local/lib/python3.10/site-packages/sklearn/utils/deprecation.py:87: FutureWarning: Function get_feature_names is deprecated; get_feature_names is deprecated in 1.0 and will be removed in 1.2. Please use get_feature_names_out instead.\n  warnings.warn(msg, category=FutureWarning)\n/usr/local/lib/python3.10/site-packages/sklearn/utils/deprecation.py:87: FutureWarning: Function get_feature_names is deprecated; get_feature_names is deprecated in 1.0 and will be removed in 1.2. Please use get_feature_names_out instead.\n  warnings.warn(msg, category=FutureWarning)\n",
+      "seconds": 0.7569407080300152,
+      "failure": ""
+    },
+    "candidate": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "list",
+          "values": [
+            "x0_east",
+            "x0_west"
+          ]
+        },
+        {
+          "type": "list",
+          "values": [
+            "x0_r",
+            "x0_s",
+            "x1_a",
+            "x1_b"
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.7432928750058636,
+      "failure": ""
+    },
+    "verification": {
+      "execution_success": true,
+      "behavioral_success": true,
+      "failure": ""
+    },
+    "seconds": 1.500696541974321
+  },
+  "retries": 0,
+  "total_seconds": 11.441947750048712,
+  "input_tokens": 737,
+  "output_tokens": 44,
+  "tokens_missing": false,
+  "total_tokens": 781,
+  "llm_inference_seconds": 8.51098412508145,
+  "symbolic_analysis_seconds": 0.000305499997921288,
+  "transformation_seconds": 0,
+  "verification_seconds": 2.9054594170302153
+}

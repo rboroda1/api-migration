@@ -1,0 +1,575 @@
+{
+  "schema_version": 2,
+  "problem": "pandas_eval_010",
+  "method": "level2",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+    "target_image": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "cdb4c539fd1fe0c59c6d3b69f08cafd94114e276235223afce87371fbd47aebd",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "1f3c3d929446182abc6eaa7773d2ad88bd8e7e30e727c74a78b545930fb965db"
+      },
+      "method_order": [
+        "level3",
+        "level1",
+        "level2"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "pandas.DataFrame",
+        "index": {
+          "type": "pandas.Index",
+          "index_class": "RangeIndex",
+          "dtype": "int64",
+          "names": [
+            null
+          ],
+          "values": [
+            0,
+            1
+          ]
+        },
+        "columns": {
+          "type": "pandas.Index",
+          "index_class": "Index",
+          "dtype": "object",
+          "names": [
+            null
+          ],
+          "values": [
+            "keep"
+          ]
+        },
+        "dtypes": [
+          "int64"
+        ],
+        "values": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      {
+        "type": "pandas.DataFrame",
+        "index": {
+          "type": "pandas.Index",
+          "index_class": "RangeIndex",
+          "dtype": "int64",
+          "names": [
+            null
+          ],
+          "values": [
+            0
+          ]
+        },
+        "columns": {
+          "type": "pandas.Index",
+          "index_class": "Index",
+          "dtype": "object",
+          "names": [
+            null
+          ],
+          "values": [
+            "keep"
+          ]
+        },
+        "dtypes": [
+          "int64"
+        ],
+        "values": [
+          [
+            5
+          ]
+        ]
+      }
+    ],
+    "traceback": "",
+    "captured": "candidate.py:5: FutureWarning: In a future version of pandas all arguments of DataFrame.drop except for the argument 'labels' will be keyword-only.\ncandidate.py:5: FutureWarning: In a future version of pandas all arguments of DataFrame.drop except for the argument 'labels' will be keyword-only.\n",
+    "seconds": 0.6704304579179734,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: DataFrame.drop() takes from 1 to 2 positional arguments but 3 were given\n",
+    "captured": "",
+    "seconds": 0.5210870000300929,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "pandas",
+    "category": "positional to keyword",
+    "difficulty": "medium",
+    "api_change_id": "dataframe_drop_keyword_axis",
+    "old_version": "1.5.3",
+    "target_version": "2.0.3"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "cdb4c539fd1fe0c59c6d3b69f08cafd94114e276235223afce87371fbd47aebd",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "1f3c3d929446182abc6eaa7773d2ad88bd8e7e30e727c74a78b545930fb965db"
+    },
+    "method_order": [
+      "level3",
+      "level1",
+      "level2"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import pandas as pd\n\ndef solve(data):\n    frame = pd.DataFrame(data)\n    return frame.drop(columns=[\"discard\"])\n",
+        "prompt": "Update the following Python program for pandas 2.0.3; it originally used pandas 1.5.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport pandas as pd\n\ndef solve(data):\n    frame = pd.DataFrame(data)\n    return frame.drop(\"discard\", 1)\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: DataFrame.drop() takes from 1 to 2 positional arguments but 3 were given\n\n\nDeterministically extracted context (candidates may be ambiguous):\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 5\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 5\n  },\n  \"candidates\": [\n    {\n      \"function\": \"frame.drop\",\n      \"source\": \"frame.drop(\\\"discard\\\", 1)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 11,\n        \"end_line\": 5,\n        \"end_column\": 35\n      },\n      \"positional_arguments\": [\n        \"\\\"discard\\\"\",\n        \"1\"\n      ],\n      \"keyword_arguments\": [],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import pandas as pd\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"pandas\",\n          \"alias\": \"pd\"\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"frame.drop\",\n      \"source\": \"frame.drop(\\\"discard\\\", 1)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 11,\n        \"end_line\": 5,\n        \"end_column\": 35\n      },\n      \"positional_arguments\": [\n        \"\\\"discard\\\"\",\n        \"1\"\n      ],\n      \"keyword_arguments\": [],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    return frame.drop(\\\"discard\\\", 1)\"\n}",
+        "raw_response": "```python\nimport pandas as pd\n\ndef solve(data):\n    frame = pd.DataFrame(data)\n    return frame.drop(columns=[\"discard\"])\n```",
+        "inference": {
+          "input_tokens": 556,
+          "output_tokens": 29,
+          "seconds": 5.892993874964304,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 5868989875,
+          "eval_duration": 3105991000,
+          "load_duration": 1584000
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 5
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 5
+            },
+            "candidates": [
+              {
+                "function": "frame.drop",
+                "source": "frame.drop(\"discard\", 1)",
+                "location": {
+                  "line": 5,
+                  "column": 11,
+                  "end_line": 5,
+                  "end_column": 35
+                },
+                "positional_arguments": [
+                  "\"discard\"",
+                  "1"
+                ],
+                "keyword_arguments": [],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import pandas as pd",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "pandas",
+                    "alias": "pd"
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "frame.drop",
+                "source": "frame.drop(\"discard\", 1)",
+                "location": {
+                  "line": 5,
+                  "column": 11,
+                  "end_line": 5,
+                  "end_column": 35
+                },
+                "positional_arguments": [
+                  "\"discard\"",
+                  "1"
+                ],
+                "keyword_arguments": [],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    return frame.drop(\"discard\", 1)"
+          },
+          "symbolic_analysis_seconds": 0.00038633309304714203
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": true,
+        "outputs": [
+          {
+            "type": "pandas.DataFrame",
+            "index": {
+              "type": "pandas.Index",
+              "index_class": "RangeIndex",
+              "dtype": "int64",
+              "names": [
+                null
+              ],
+              "values": [
+                0,
+                1
+              ]
+            },
+            "columns": {
+              "type": "pandas.Index",
+              "index_class": "Index",
+              "dtype": "object",
+              "names": [
+                null
+              ],
+              "values": [
+                "keep"
+              ]
+            },
+            "dtypes": [
+              "int64"
+            ],
+            "values": [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          },
+          {
+            "type": "pandas.DataFrame",
+            "index": {
+              "type": "pandas.Index",
+              "index_class": "RangeIndex",
+              "dtype": "int64",
+              "names": [
+                null
+              ],
+              "values": [
+                0
+              ]
+            },
+            "columns": {
+              "type": "pandas.Index",
+              "index_class": "Index",
+              "dtype": "object",
+              "names": [
+                null
+              ],
+              "values": [
+                "keep"
+              ]
+            },
+            "dtypes": [
+              "int64"
+            ],
+            "values": [
+              [
+                5
+              ]
+            ]
+          }
+        ],
+        "traceback": "",
+        "captured": "",
+        "seconds": 0.9025175829883665,
+        "failure": ""
+      },
+      "verification": {
+        "execution_success": true,
+        "behavioral_success": true,
+        "failure": ""
+      },
+      "failure": "",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 4
+      },
+      "verification_seconds": 0.9031102909939364
+    }
+  ],
+  "failure": "",
+  "llm_calls": 1,
+  "first_attempt_execution_success": true,
+  "first_attempt_behavioral_success": true,
+  "overall_execution_success": true,
+  "overall_behavioral_success": true,
+  "held_out_success": true,
+  "held_out": {
+    "reference": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "pandas.DataFrame",
+          "index": {
+            "type": "pandas.Index",
+            "index_class": "RangeIndex",
+            "dtype": "int64",
+            "names": [
+              null
+            ],
+            "values": [
+              0
+            ]
+          },
+          "columns": {
+            "type": "pandas.Index",
+            "index_class": "Index",
+            "dtype": "object",
+            "names": [
+              null
+            ],
+            "values": [
+              "keep"
+            ]
+          },
+          "dtypes": [
+            "int64"
+          ],
+          "values": [
+            [
+              7
+            ]
+          ]
+        },
+        {
+          "type": "pandas.DataFrame",
+          "index": {
+            "type": "pandas.Index",
+            "index_class": "RangeIndex",
+            "dtype": "int64",
+            "names": [
+              null
+            ],
+            "values": [
+              0,
+              1
+            ]
+          },
+          "columns": {
+            "type": "pandas.Index",
+            "index_class": "Index",
+            "dtype": "object",
+            "names": [
+              null
+            ],
+            "values": [
+              "keep"
+            ]
+          },
+          "dtypes": [
+            "int64"
+          ],
+          "values": [
+            [
+              8
+            ],
+            [
+              9
+            ]
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "candidate.py:5: FutureWarning: In a future version of pandas all arguments of DataFrame.drop except for the argument 'labels' will be keyword-only.\ncandidate.py:5: FutureWarning: In a future version of pandas all arguments of DataFrame.drop except for the argument 'labels' will be keyword-only.\n",
+      "seconds": 0.48598591703921556,
+      "failure": ""
+    },
+    "candidate": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "pandas.DataFrame",
+          "index": {
+            "type": "pandas.Index",
+            "index_class": "RangeIndex",
+            "dtype": "int64",
+            "names": [
+              null
+            ],
+            "values": [
+              0
+            ]
+          },
+          "columns": {
+            "type": "pandas.Index",
+            "index_class": "Index",
+            "dtype": "object",
+            "names": [
+              null
+            ],
+            "values": [
+              "keep"
+            ]
+          },
+          "dtypes": [
+            "int64"
+          ],
+          "values": [
+            [
+              7
+            ]
+          ]
+        },
+        {
+          "type": "pandas.DataFrame",
+          "index": {
+            "type": "pandas.Index",
+            "index_class": "RangeIndex",
+            "dtype": "int64",
+            "names": [
+              null
+            ],
+            "values": [
+              0,
+              1
+            ]
+          },
+          "columns": {
+            "type": "pandas.Index",
+            "index_class": "Index",
+            "dtype": "object",
+            "names": [
+              null
+            ],
+            "values": [
+              "keep"
+            ]
+          },
+          "dtypes": [
+            "int64"
+          ],
+          "values": [
+            [
+              8
+            ],
+            [
+              9
+            ]
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 1.6502925000386313,
+      "failure": ""
+    },
+    "verification": {
+      "execution_success": true,
+      "behavioral_success": true,
+      "failure": ""
+    },
+    "seconds": 2.1372161250328645
+  },
+  "retries": 0,
+  "total_seconds": 8.9363057090668,
+  "input_tokens": 556,
+  "output_tokens": 29,
+  "tokens_missing": false,
+  "total_tokens": 585,
+  "llm_inference_seconds": 5.892993874964304,
+  "symbolic_analysis_seconds": 0.00038633309304714203,
+  "transformation_seconds": 0,
+  "verification_seconds": 3.040326416026801
+}

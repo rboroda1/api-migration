@@ -1,0 +1,497 @@
+{
+  "schema_version": 2,
+  "problem": "sklearn_eval_001",
+  "method": "level1",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+    "target_image": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "c2eb83d24d6e810ff44925456d228747d8868e843776065ee9b5c446d78276b8",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "e41a12a964e8ba130d20a85533deb47082b443d4590735bb226e2f6691dd3292"
+      },
+      "method_order": [
+        "level1",
+        "level2",
+        "level3"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "numpy.ndarray",
+        "dtype": "float64",
+        "shape": [
+          3,
+          2
+        ],
+        "values": {
+          "type": "list",
+          "values": [
+            {
+              "type": "list",
+              "values": [
+                1.0,
+                0.0
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                0.0,
+                1.0
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                1.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "numpy.ndarray",
+        "dtype": "float64",
+        "shape": [
+          2,
+          2
+        ],
+        "values": {
+          "type": "list",
+          "values": [
+            {
+              "type": "list",
+              "values": [
+                1.0,
+                0.0
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                0.0,
+                1.0
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "traceback": "",
+    "captured": "",
+    "seconds": 1.593683333019726,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: OneHotEncoder.__init__() got an unexpected keyword argument 'sparse'\n",
+    "captured": "",
+    "seconds": 0.9069417919963598,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "scikit-learn",
+    "category": "keyword rename",
+    "difficulty": "easy",
+    "api_change_id": "onehot_sparse",
+    "old_version": "1.1.3",
+    "target_version": "1.4.2"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "c2eb83d24d6e810ff44925456d228747d8868e843776065ee9b5c446d78276b8",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "e41a12a964e8ba130d20a85533deb47082b443d4590735bb226e2f6691dd3292"
+    },
+    "method_order": [
+      "level1",
+      "level2",
+      "level3"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "The error indicates that the `sparse` parameter is no longer supported in the version of scikit-learn you are using. To resolve this, you should remove the `sparse=False` argument from the `OneHotEncoder` constructor. Here is the updated Python source code:\n\n```python\nimport numpy as np\nfrom sklearn.preprocessing import OneHotEncoder\n\ndef solve(data):\n    encoder = OneHotEncoder()\n    return encoder.fit_transform(data)\n```\n",
+        "prompt": "Update the following Python program for scikit-learn 1.4.2; it originally used scikit-learn 1.1.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport numpy as np\nfrom sklearn.preprocessing import OneHotEncoder\n\ndef solve(data):\n    encoder = OneHotEncoder(sparse=False)\n    return encoder.fit_transform(data)\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: OneHotEncoder.__init__() got an unexpected keyword argument 'sparse'\n",
+        "raw_response": "The error indicates that the `sparse` parameter is no longer supported in the version of scikit-learn you are using. To resolve this, you should remove the `sparse=False` argument from the `OneHotEncoder` constructor. Here is the updated Python source code:\n\n```python\nimport numpy as np\nfrom sklearn.preprocessing import OneHotEncoder\n\ndef solve(data):\n    encoder = OneHotEncoder()\n    return encoder.fit_transform(data)\n```",
+        "inference": {
+          "input_tokens": 185,
+          "output_tokens": 91,
+          "seconds": 10.279834458022378,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 10272589833,
+          "eval_duration": 8619674000,
+          "load_duration": 1351917
+        },
+        "method_info": {},
+        "failure": ""
+      },
+      "candidate": null,
+      "verification": null,
+      "failure": "syntax_error",
+      "changes": {
+        "normalized": null,
+        "ast_node_count_distance": null
+      },
+      "verification_seconds": 0.0,
+      "error": "invalid syntax (candidate.py, line 1)"
+    },
+    {
+      "number": 2,
+      "migration": {
+        "source": "import numpy as np\nfrom sklearn.preprocessing import OneHotEncoder\n\ndef solve(data):\n    encoder = OneHotEncoder(sparse_output=False)\n    return encoder.fit_transform(data)\n",
+        "prompt": "Update the following Python program for scikit-learn 1.4.2; it originally used scikit-learn 1.1.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport numpy as np\nfrom sklearn.preprocessing import OneHotEncoder\n\ndef solve(data):\n    encoder = OneHotEncoder(sparse=False)\n    return encoder.fit_transform(data)\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: OneHotEncoder.__init__() got an unexpected keyword argument 'sparse'\n\n\nPrevious attempt feedback (start again from original source):\n{\"failure\": \"syntax_error\", \"details\": \"invalid syntax (candidate.py, line 1)\"}",
+        "raw_response": "```python\nimport numpy as np\nfrom sklearn.preprocessing import OneHotEncoder\n\ndef solve(data):\n    encoder = OneHotEncoder(sparse_output=False)\n    return encoder.fit_transform(data)\n```",
+        "inference": {
+          "input_tokens": 217,
+          "output_tokens": 40,
+          "seconds": 3.660488583962433,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 3657789458,
+          "eval_duration": 3078885000,
+          "load_duration": 682458
+        },
+        "method_info": {},
+        "failure": ""
+      },
+      "candidate": {
+        "ok": true,
+        "outputs": [
+          {
+            "type": "numpy.ndarray",
+            "dtype": "float64",
+            "shape": [
+              3,
+              2
+            ],
+            "values": {
+              "type": "list",
+              "values": [
+                {
+                  "type": "list",
+                  "values": [
+                    1.0,
+                    0.0
+                  ]
+                },
+                {
+                  "type": "list",
+                  "values": [
+                    0.0,
+                    1.0
+                  ]
+                },
+                {
+                  "type": "list",
+                  "values": [
+                    1.0,
+                    0.0
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "type": "numpy.ndarray",
+            "dtype": "float64",
+            "shape": [
+              2,
+              2
+            ],
+            "values": {
+              "type": "list",
+              "values": [
+                {
+                  "type": "list",
+                  "values": [
+                    1.0,
+                    0.0
+                  ]
+                },
+                {
+                  "type": "list",
+                  "values": [
+                    0.0,
+                    1.0
+                  ]
+                }
+              ]
+            }
+          }
+        ],
+        "traceback": "",
+        "captured": "",
+        "seconds": 1.0459005000302568,
+        "failure": ""
+      },
+      "verification": {
+        "execution_success": true,
+        "behavioral_success": true,
+        "failure": ""
+      },
+      "failure": "",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 1.0463520410703495
+    }
+  ],
+  "failure": "",
+  "llm_calls": 2,
+  "first_attempt_execution_success": false,
+  "first_attempt_behavioral_success": false,
+  "overall_execution_success": true,
+  "overall_behavioral_success": true,
+  "held_out_success": true,
+  "held_out": {
+    "reference": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "numpy.ndarray",
+          "dtype": "float64",
+          "shape": [
+            3,
+            2
+          ],
+          "values": {
+            "type": "list",
+            "values": [
+              {
+                "type": "list",
+                "values": [
+                  1.0,
+                  0.0
+                ]
+              },
+              {
+                "type": "list",
+                "values": [
+                  0.0,
+                  1.0
+                ]
+              },
+              {
+                "type": "list",
+                "values": [
+                  1.0,
+                  0.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "numpy.ndarray",
+          "dtype": "float64",
+          "shape": [
+            2,
+            2
+          ],
+          "values": {
+            "type": "list",
+            "values": [
+              {
+                "type": "list",
+                "values": [
+                  1.0,
+                  0.0
+                ]
+              },
+              {
+                "type": "list",
+                "values": [
+                  0.0,
+                  1.0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.9743264579446986,
+      "failure": ""
+    },
+    "candidate": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "numpy.ndarray",
+          "dtype": "float64",
+          "shape": [
+            3,
+            2
+          ],
+          "values": {
+            "type": "list",
+            "values": [
+              {
+                "type": "list",
+                "values": [
+                  1.0,
+                  0.0
+                ]
+              },
+              {
+                "type": "list",
+                "values": [
+                  0.0,
+                  1.0
+                ]
+              },
+              {
+                "type": "list",
+                "values": [
+                  1.0,
+                  0.0
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "type": "numpy.ndarray",
+          "dtype": "float64",
+          "shape": [
+            2,
+            2
+          ],
+          "values": {
+            "type": "list",
+            "values": [
+              {
+                "type": "list",
+                "values": [
+                  1.0,
+                  0.0
+                ]
+              },
+              {
+                "type": "list",
+                "values": [
+                  0.0,
+                  1.0
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 1.0770194159122184,
+      "failure": ""
+    },
+    "verification": {
+      "execution_success": true,
+      "behavioral_success": true,
+      "failure": ""
+    },
+    "seconds": 2.05205349996686
+  },
+  "retries": 1,
+  "total_seconds": 17.04254891606979,
+  "input_tokens": 402,
+  "output_tokens": 131,
+  "tokens_missing": false,
+  "total_tokens": 533,
+  "llm_inference_seconds": 13.940323041984811,
+  "symbolic_analysis_seconds": 0,
+  "transformation_seconds": 0,
+  "verification_seconds": 3.0984055410372093
+}

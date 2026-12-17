@@ -1,0 +1,357 @@
+{
+  "schema_version": 2,
+  "problem": "numpy_eval_006",
+  "method": "level2",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:bd13466583cf0a3fc0c3e4787448494091c448feaabdc2b882a7eaf6580c82b9",
+    "target_image": "sha256:0c889629b970901a2b66c8afe993dafb4ae22ccd0df6cfc4ddc808b105282641",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:bd13466583cf0a3fc0c3e4787448494091c448feaabdc2b882a7eaf6580c82b9",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:0c889629b970901a2b66c8afe993dafb4ae22ccd0df6cfc4ddc808b105282641",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "967e1ebe0b9a49a7b3e7413b1b6f8151c65dfe8f2372f6d010c519faba928ea5",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "e990d53e9bbd91cd706eaff128e2d64d9b2ad2a54f40d7b3b48eecb02b9858ca"
+      },
+      "method_order": [
+        "level2",
+        "level3",
+        "level1"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "list",
+        "values": [
+          1,
+          "x"
+        ]
+      },
+      {
+        "type": "list",
+        "values": [
+          "a"
+        ]
+      }
+    ],
+    "traceback": "",
+    "captured": "",
+    "seconds": 0.4000304590445012,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 4, in solve\n  File \"/usr/local/lib/python3.10/site-packages/numpy/__init__.py\", line 305, in __getattr__\n    raise AttributeError(__former_attrs__[attr])\nAttributeError: module 'numpy' has no attribute 'object'.\n`np.object` was a deprecated alias for the builtin `object`. To avoid this error in existing code, use `object` by itself. Doing this will not modify any behavior and is safe. \nThe aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:\n    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations\n",
+    "captured": "candidate.py:4: FutureWarning: In the future `np.object` will be defined as the corresponding NumPy scalar.\n",
+    "seconds": 0.322255790932104,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "numpy",
+    "category": "dtype alias removal",
+    "difficulty": "medium",
+    "api_change_id": "numpy_alias_object",
+    "old_version": "1.23.5",
+    "target_version": "1.24.4"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:bd13466583cf0a3fc0c3e4787448494091c448feaabdc2b882a7eaf6580c82b9",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:0c889629b970901a2b66c8afe993dafb4ae22ccd0df6cfc4ddc808b105282641",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "967e1ebe0b9a49a7b3e7413b1b6f8151c65dfe8f2372f6d010c519faba928ea5",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "e990d53e9bbd91cd706eaff128e2d64d9b2ad2a54f40d7b3b48eecb02b9858ca"
+    },
+    "method_order": [
+      "level2",
+      "level3",
+      "level1"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import numpy as np\n\ndef solve(data):\n    items = np.asarray(data, dtype=object)\n    return [item for item in items.tolist() if item is not None]\n",
+        "prompt": "Update the following Python program for numpy 1.24.4; it originally used numpy 1.23.5. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport numpy as np\n\ndef solve(data):\n    items = np.asarray(data, dtype=np.object)\n    return [item for item in items.tolist() if item is not None]\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 4, in solve\n  File \"/usr/local/lib/python3.10/site-packages/numpy/__init__.py\", line 305, in __getattr__\n    raise AttributeError(__former_attrs__[attr])\nAttributeError: module 'numpy' has no attribute 'object'.\n`np.object` was a deprecated alias for the builtin `object`. To avoid this error in existing code, use `object` by itself. Doing this will not modify any behavior and is safe. \nThe aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:\n    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations\n\n\nDeterministically extracted context (candidates may be ambiguous):\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 4\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 4\n  },\n  \"candidates\": [\n    {\n      \"function\": \"np.asarray\",\n      \"source\": \"np.asarray(data, dtype=np.object)\",\n      \"location\": {\n        \"line\": 4,\n        \"column\": 12,\n        \"end_line\": 4,\n        \"end_column\": 45\n      },\n      \"positional_arguments\": [\n        \"data\"\n      ],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"dtype\",\n          \"value\": \"np.object\"\n        }\n      ],\n      \"assignment\": \"items = np.asarray(data, dtype=np.object)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import numpy as np\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"numpy\",\n          \"alias\": \"np\"\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"np.asarray\",\n      \"source\": \"np.asarray(data, dtype=np.object)\",\n      \"location\": {\n        \"line\": 4,\n        \"column\": 12,\n        \"end_line\": 4,\n        \"end_column\": 45\n      },\n      \"positional_arguments\": [\n        \"data\"\n      ],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"dtype\",\n          \"value\": \"np.object\"\n        }\n      ],\n      \"assignment\": \"items = np.asarray(data, dtype=np.object)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    items = np.asarray(data, dtype=np.object)\"\n}",
+        "raw_response": "```python\nimport numpy as np\n\ndef solve(data):\n    items = np.asarray(data, dtype=object)\n    return [item for item in items.tolist() if item is not None]\n```",
+        "inference": {
+          "input_tokens": 741,
+          "output_tokens": 41,
+          "seconds": 6.42695624998305,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 6387619958,
+          "eval_duration": 2407835000,
+          "load_duration": 1150458
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 4
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 4
+            },
+            "candidates": [
+              {
+                "function": "np.asarray",
+                "source": "np.asarray(data, dtype=np.object)",
+                "location": {
+                  "line": 4,
+                  "column": 12,
+                  "end_line": 4,
+                  "end_column": 45
+                },
+                "positional_arguments": [
+                  "data"
+                ],
+                "keyword_arguments": [
+                  {
+                    "name": "dtype",
+                    "value": "np.object"
+                  }
+                ],
+                "assignment": "items = np.asarray(data, dtype=np.object)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import numpy as np",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "numpy",
+                    "alias": "np"
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "np.asarray",
+                "source": "np.asarray(data, dtype=np.object)",
+                "location": {
+                  "line": 4,
+                  "column": 12,
+                  "end_line": 4,
+                  "end_column": 45
+                },
+                "positional_arguments": [
+                  "data"
+                ],
+                "keyword_arguments": [
+                  {
+                    "name": "dtype",
+                    "value": "np.object"
+                  }
+                ],
+                "assignment": "items = np.asarray(data, dtype=np.object)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    items = np.asarray(data, dtype=np.object)"
+          },
+          "symbolic_analysis_seconds": 0.0002617909340187907
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": true,
+        "outputs": [
+          {
+            "type": "list",
+            "values": [
+              1,
+              "x"
+            ]
+          },
+          {
+            "type": "list",
+            "values": [
+              "a"
+            ]
+          }
+        ],
+        "traceback": "",
+        "captured": "",
+        "seconds": 0.5469283749116585,
+        "failure": ""
+      },
+      "verification": {
+        "execution_success": true,
+        "behavioral_success": true,
+        "failure": ""
+      },
+      "failure": "",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 2
+      },
+      "verification_seconds": 0.5472762499703094
+    }
+  ],
+  "failure": "",
+  "llm_calls": 1,
+  "first_attempt_execution_success": true,
+  "first_attempt_behavioral_success": true,
+  "overall_execution_success": true,
+  "overall_behavioral_success": true,
+  "held_out_success": true,
+  "held_out": {
+    "reference": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "list",
+          "values": [
+            7,
+            8
+          ]
+        },
+        {
+          "type": "list",
+          "values": [
+            "z",
+            3
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.3908782919170335,
+      "failure": ""
+    },
+    "candidate": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "list",
+          "values": [
+            7,
+            8
+          ]
+        },
+        {
+          "type": "list",
+          "values": [
+            "z",
+            3
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.2828553330618888,
+      "failure": ""
+    },
+    "verification": {
+      "execution_success": true,
+      "behavioral_success": true,
+      "failure": ""
+    },
+    "seconds": 0.674324583960697
+  },
+  "retries": 0,
+  "total_seconds": 7.653030207962729,
+  "input_tokens": 741,
+  "output_tokens": 41,
+  "tokens_missing": false,
+  "total_tokens": 782,
+  "llm_inference_seconds": 6.42695624998305,
+  "symbolic_analysis_seconds": 0.0002617909340187907,
+  "transformation_seconds": 0,
+  "verification_seconds": 1.2216008339310065
+}

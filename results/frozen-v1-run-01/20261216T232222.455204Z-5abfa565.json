@@ -1,0 +1,324 @@
+{
+  "schema_version": 2,
+  "problem": "pandas_eval_009",
+  "method": "level3",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+    "target_image": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "7318afce9573b7452011edc7cd03273657a44ec12b839b2d3cc31ff75e0e519a",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "4c7b3abd6d73284bf9b32389731653757ed4df383d20a227468aa358ddfccf02"
+      },
+      "method_order": [
+        "level3",
+        "level1",
+        "level2"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      "value\n1\n2\n",
+      "value\n5\n6\n"
+    ],
+    "traceback": "",
+    "captured": "candidate.py:5: FutureWarning: the 'line_terminator'' keyword is deprecated, use 'lineterminator' instead.\ncandidate.py:5: FutureWarning: the 'line_terminator'' keyword is deprecated, use 'lineterminator' instead.\n",
+    "seconds": 0.5326679159188643,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: NDFrame.to_csv() got an unexpected keyword argument 'line_terminator'\n",
+    "captured": "",
+    "seconds": 0.6769317500293255,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "pandas",
+    "category": "keyword rename",
+    "difficulty": "easy",
+    "api_change_id": "dataframe_to_csv_lineterminator",
+    "old_version": "1.5.3",
+    "target_version": "2.0.3"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "7318afce9573b7452011edc7cd03273657a44ec12b839b2d3cc31ff75e0e519a",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "4c7b3abd6d73284bf9b32389731653757ed4df383d20a227468aa358ddfccf02"
+    },
+    "method_order": [
+      "level3",
+      "level1",
+      "level2"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import pandas as pd\n\ndef solve(data):\n    frame = pd.DataFrame({'value': data})\n    return frame.to_csv(index=False)\n",
+        "prompt": "Update the following Python program for pandas 2.0.3; it originally used pandas 1.5.3. Preserve its original functionality and make only necessary changes. Return JSON instructions only, not Python source. Edit only the uniquely identified call. Use supported operations rename_function (new_name), rename_argument (old_name, new_name), remove_argument (name), add_argument (name, value), replace_argument (name, value), reorder_arguments (order: zero-based permutation of all positional argument indices). Values must be JSON literals, not Python expressions. Return an object with a nonempty operations list.\n\nOriginal source:\nimport pandas as pd\n\ndef solve(data):\n    frame = pd.DataFrame({\"value\": data})\n    return frame.to_csv(index=False, line_terminator=\"\\n\")\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: NDFrame.to_csv() got an unexpected keyword argument 'line_terminator'\n\n\nDeterministically extracted context:\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 5\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 5\n  },\n  \"candidates\": [\n    {\n      \"function\": \"frame.to_csv\",\n      \"source\": \"frame.to_csv(index=False, line_terminator=\\\"\\\\n\\\")\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 11,\n        \"end_line\": 5,\n        \"end_column\": 58\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"index\",\n          \"value\": \"False\"\n        },\n        {\n          \"name\": \"line_terminator\",\n          \"value\": \"\\\"\\\\n\\\"\"\n        }\n      ],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import pandas as pd\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"pandas\",\n          \"alias\": \"pd\"\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"frame.to_csv\",\n      \"source\": \"frame.to_csv(index=False, line_terminator=\\\"\\\\n\\\")\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 11,\n        \"end_line\": 5,\n        \"end_column\": 58\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"index\",\n          \"value\": \"False\"\n        },\n        {\n          \"name\": \"line_terminator\",\n          \"value\": \"\\\"\\\\n\\\"\"\n        }\n      ],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    return frame.to_csv(index=False, line_terminator=\\\"\\\\n\\\")\"\n}",
+        "raw_response": "{\n  \"operations\": [\n    {\n      \"operation\": \"remove_argument\",\n      \"name\": \"line_terminator\"\n    }\n  ]\n}",
+        "inference": {
+          "input_tokens": 725,
+          "output_tokens": 32,
+          "seconds": 9.041334916953929,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 9023280958,
+          "eval_duration": 2827927000,
+          "load_duration": 1061125
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 5
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 5
+            },
+            "candidates": [
+              {
+                "function": "frame.to_csv",
+                "source": "frame.to_csv(index=False, line_terminator=\"\\n\")",
+                "location": {
+                  "line": 5,
+                  "column": 11,
+                  "end_line": 5,
+                  "end_column": 58
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "index",
+                    "value": "False"
+                  },
+                  {
+                    "name": "line_terminator",
+                    "value": "\"\\n\""
+                  }
+                ],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import pandas as pd",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "pandas",
+                    "alias": "pd"
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "frame.to_csv",
+                "source": "frame.to_csv(index=False, line_terminator=\"\\n\")",
+                "location": {
+                  "line": 5,
+                  "column": 11,
+                  "end_line": 5,
+                  "end_column": 58
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "index",
+                    "value": "False"
+                  },
+                  {
+                    "name": "line_terminator",
+                    "value": "\"\\n\""
+                  }
+                ],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    return frame.to_csv(index=False, line_terminator=\"\\n\")"
+          },
+          "symbolic_analysis_seconds": 0.00045183300971984863,
+          "instructions": {
+            "operations": [
+              {
+                "operation": "remove_argument",
+                "name": "line_terminator"
+              }
+            ]
+          },
+          "transformation_seconds": 0.007001542020589113
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": true,
+        "outputs": [
+          "value\n1\n2\n",
+          "value\n5\n6\n"
+        ],
+        "traceback": "",
+        "captured": "",
+        "seconds": 1.1977294159587473,
+        "failure": ""
+      },
+      "verification": {
+        "execution_success": true,
+        "behavioral_success": true,
+        "failure": ""
+      },
+      "failure": "",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 2
+      },
+      "verification_seconds": 1.1980600409442559
+    }
+  ],
+  "failure": "",
+  "llm_calls": 1,
+  "first_attempt_execution_success": true,
+  "first_attempt_behavioral_success": true,
+  "overall_execution_success": true,
+  "overall_behavioral_success": true,
+  "held_out_success": true,
+  "held_out": {
+    "reference": {
+      "ok": true,
+      "outputs": [
+        "value\n0\n3\n",
+        "value\n9\n"
+      ],
+      "traceback": "",
+      "captured": "candidate.py:5: FutureWarning: the 'line_terminator'' keyword is deprecated, use 'lineterminator' instead.\ncandidate.py:5: FutureWarning: the 'line_terminator'' keyword is deprecated, use 'lineterminator' instead.\n",
+      "seconds": 0.5750511250225827,
+      "failure": ""
+    },
+    "candidate": {
+      "ok": true,
+      "outputs": [
+        "value\n0\n3\n",
+        "value\n9\n"
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.4654104160144925,
+      "failure": ""
+    },
+    "verification": {
+      "execution_success": true,
+      "behavioral_success": true,
+      "failure": ""
+    },
+    "seconds": 1.0409651250811294
+  },
+  "retries": 0,
+  "total_seconds": 11.290244124946184,
+  "input_tokens": 725,
+  "output_tokens": 32,
+  "tokens_missing": false,
+  "total_tokens": 757,
+  "llm_inference_seconds": 9.041334916953929,
+  "symbolic_analysis_seconds": 0.00045183300971984863,
+  "transformation_seconds": 0.007001542020589113,
+  "verification_seconds": 2.2390251660253853
+}

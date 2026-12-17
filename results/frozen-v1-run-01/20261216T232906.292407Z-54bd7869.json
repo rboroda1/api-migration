@@ -1,0 +1,571 @@
+{
+  "schema_version": 2,
+  "problem": "sklearn_eval_005",
+  "method": "level2",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+    "target_image": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "888ee06540b4ea7a12ea454a11d3b9c07c95083b06969b03be5221006984a378",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "a0b26ead327f335045ef5d2cd2378f59a01ebd9e10f49700d6420335d0d5e388"
+      },
+      "method_order": [
+        "level3",
+        "level1",
+        "level2"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "list",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "type": "list",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "traceback": "",
+    "captured": "",
+    "seconds": 0.7788521670736372,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 6, in solve\nTypeError: BaggingClassifier.__init__() got an unexpected keyword argument 'base_estimator'\n",
+    "captured": "",
+    "seconds": 1.6987168330233544,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "scikit-learn",
+    "category": "keyword rename",
+    "difficulty": "medium",
+    "api_change_id": "bagging_base_estimator",
+    "old_version": "1.1.3",
+    "target_version": "1.4.2"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "888ee06540b4ea7a12ea454a11d3b9c07c95083b06969b03be5221006984a378",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "a0b26ead327f335045ef5d2cd2378f59a01ebd9e10f49700d6420335d0d5e388"
+    },
+    "method_order": [
+      "level3",
+      "level1",
+      "level2"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "from sklearn.ensemble import BaggingClassifier\nfrom sklearn.tree import DecisionTreeClassifier\n\ndef solve(data):\n    tree = DecisionTreeClassifier(max_depth=2, random_state=0)\n    model = BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)\n    model.fit(data, [0, 0, 0, 0, 1, 1, 1, 1])\n    return model.predict(data).tolist()\n",
+        "prompt": "Update the following Python program for scikit-learn 1.4.2; it originally used scikit-learn 1.1.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nfrom sklearn.ensemble import BaggingClassifier\nfrom sklearn.tree import DecisionTreeClassifier\n\ndef solve(data):\n    tree = DecisionTreeClassifier(max_depth=2, random_state=0)\n    model = BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)\n    model.fit(data, [0, 0, 0, 0, 1, 1, 1, 1])\n    return model.predict(data).tolist()\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 6, in solve\nTypeError: BaggingClassifier.__init__() got an unexpected keyword argument 'base_estimator'\n\n\nDeterministically extracted context (candidates may be ambiguous):\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 6\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 6\n  },\n  \"candidates\": [\n    {\n      \"function\": \"BaggingClassifier\",\n      \"source\": \"BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)\",\n      \"location\": {\n        \"line\": 6,\n        \"column\": 12,\n        \"end_line\": 6,\n        \"end_column\": 82\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"base_estimator\",\n          \"value\": \"tree\"\n        },\n        {\n          \"name\": \"n_estimators\",\n          \"value\": \"3\"\n        },\n        {\n          \"name\": \"random_state\",\n          \"value\": \"0\"\n        }\n      ],\n      \"assignment\": \"model = BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"from sklearn.ensemble import BaggingClassifier\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"BaggingClassifier\",\n          \"alias\": null\n        }\n      ]\n    },\n    {\n      \"source\": \"from sklearn.tree import DecisionTreeClassifier\",\n      \"line\": 2,\n      \"names\": [\n        {\n          \"name\": \"DecisionTreeClassifier\",\n          \"alias\": null\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"BaggingClassifier\",\n      \"source\": \"BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)\",\n      \"location\": {\n        \"line\": 6,\n        \"column\": 12,\n        \"end_line\": 6,\n        \"end_column\": 82\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"base_estimator\",\n          \"value\": \"tree\"\n        },\n        {\n          \"name\": \"n_estimators\",\n          \"value\": \"3\"\n        },\n        {\n          \"name\": \"random_state\",\n          \"value\": \"0\"\n        }\n      ],\n      \"assignment\": \"model = BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    model = BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)\"\n}",
+        "raw_response": "```python\nfrom sklearn.ensemble import BaggingClassifier\nfrom sklearn.tree import DecisionTreeClassifier\n\ndef solve(data):\n    tree = DecisionTreeClassifier(max_depth=2, random_state=0)\n    model = BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)\n    model.fit(data, [0, 0, 0, 0, 1, 1, 1, 1])\n    return model.predict(data).tolist()\n```",
+        "inference": {
+          "input_tokens": 851,
+          "output_tokens": 100,
+          "seconds": 15.186913624987938,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 15169263000,
+          "eval_duration": 9878804000,
+          "load_duration": 1486083
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 6
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 6
+            },
+            "candidates": [
+              {
+                "function": "BaggingClassifier",
+                "source": "BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)",
+                "location": {
+                  "line": 6,
+                  "column": 12,
+                  "end_line": 6,
+                  "end_column": 82
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "base_estimator",
+                    "value": "tree"
+                  },
+                  {
+                    "name": "n_estimators",
+                    "value": "3"
+                  },
+                  {
+                    "name": "random_state",
+                    "value": "0"
+                  }
+                ],
+                "assignment": "model = BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "from sklearn.ensemble import BaggingClassifier",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "BaggingClassifier",
+                    "alias": null
+                  }
+                ]
+              },
+              {
+                "source": "from sklearn.tree import DecisionTreeClassifier",
+                "line": 2,
+                "names": [
+                  {
+                    "name": "DecisionTreeClassifier",
+                    "alias": null
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "BaggingClassifier",
+                "source": "BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)",
+                "location": {
+                  "line": 6,
+                  "column": 12,
+                  "end_line": 6,
+                  "end_column": 82
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "base_estimator",
+                    "value": "tree"
+                  },
+                  {
+                    "name": "n_estimators",
+                    "value": "3"
+                  },
+                  {
+                    "name": "random_state",
+                    "value": "0"
+                  }
+                ],
+                "assignment": "model = BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    model = BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)"
+          },
+          "symbolic_analysis_seconds": 0.0012691670563071966
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": false,
+        "outputs": null,
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 6, in solve\nTypeError: BaggingClassifier.__init__() got an unexpected keyword argument 'base_estimator'\n",
+        "captured": "",
+        "seconds": 2.591492124949582,
+        "failure": "runtime_error"
+      },
+      "verification": {
+        "execution_success": false,
+        "behavioral_success": false,
+        "failure": "runtime_error"
+      },
+      "failure": "runtime_error",
+      "changes": {
+        "normalized": {
+          "lines_added": 0,
+          "lines_removed": 0,
+          "patch_size": 0
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 2.591829707962461
+    },
+    {
+      "number": 2,
+      "migration": {
+        "source": "from sklearn.ensemble import BaggingClassifier\nfrom sklearn.tree import DecisionTreeClassifier\n\ndef solve(data):\n    tree = DecisionTreeClassifier(max_depth=2, random_state=0)\n    model = BaggingClassifier(estimator=tree, n_estimators=3, random_state=0)\n    model.fit(data, [0, 0, 0, 0, 1, 1, 1, 1])\n    return model.predict(data).tolist()\n",
+        "prompt": "Update the following Python program for scikit-learn 1.4.2; it originally used scikit-learn 1.1.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nfrom sklearn.ensemble import BaggingClassifier\nfrom sklearn.tree import DecisionTreeClassifier\n\ndef solve(data):\n    tree = DecisionTreeClassifier(max_depth=2, random_state=0)\n    model = BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)\n    model.fit(data, [0, 0, 0, 0, 1, 1, 1, 1])\n    return model.predict(data).tolist()\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 6, in solve\nTypeError: BaggingClassifier.__init__() got an unexpected keyword argument 'base_estimator'\n\n\nDeterministically extracted context (candidates may be ambiguous):\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 6\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 6\n  },\n  \"candidates\": [\n    {\n      \"function\": \"BaggingClassifier\",\n      \"source\": \"BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)\",\n      \"location\": {\n        \"line\": 6,\n        \"column\": 12,\n        \"end_line\": 6,\n        \"end_column\": 82\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"base_estimator\",\n          \"value\": \"tree\"\n        },\n        {\n          \"name\": \"n_estimators\",\n          \"value\": \"3\"\n        },\n        {\n          \"name\": \"random_state\",\n          \"value\": \"0\"\n        }\n      ],\n      \"assignment\": \"model = BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"from sklearn.ensemble import BaggingClassifier\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"BaggingClassifier\",\n          \"alias\": null\n        }\n      ]\n    },\n    {\n      \"source\": \"from sklearn.tree import DecisionTreeClassifier\",\n      \"line\": 2,\n      \"names\": [\n        {\n          \"name\": \"DecisionTreeClassifier\",\n          \"alias\": null\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"BaggingClassifier\",\n      \"source\": \"BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)\",\n      \"location\": {\n        \"line\": 6,\n        \"column\": 12,\n        \"end_line\": 6,\n        \"end_column\": 82\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"base_estimator\",\n          \"value\": \"tree\"\n        },\n        {\n          \"name\": \"n_estimators\",\n          \"value\": \"3\"\n        },\n        {\n          \"name\": \"random_state\",\n          \"value\": \"0\"\n        }\n      ],\n      \"assignment\": \"model = BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    model = BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)\"\n}\n\nPrevious attempt feedback (start again from original source):\n{\"failure\": \"runtime_error\", \"details\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 66, in <module>\\n  File \\\"<string>\\\", line 66, in <listcomp>\\n  File \\\"candidate.py\\\", line 6, in solve\\nTypeError: BaggingClassifier.__init__() got an unexpected keyword argument 'base_estimator'\\n\"}",
+        "raw_response": "```python\nfrom sklearn.ensemble import BaggingClassifier\nfrom sklearn.tree import DecisionTreeClassifier\n\ndef solve(data):\n    tree = DecisionTreeClassifier(max_depth=2, random_state=0)\n    model = BaggingClassifier(estimator=tree, n_estimators=3, random_state=0)\n    model.fit(data, [0, 0, 0, 0, 1, 1, 1, 1])\n    return model.predict(data).tolist()\n```",
+        "inference": {
+          "input_tokens": 948,
+          "output_tokens": 100,
+          "seconds": 9.710986542049795,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 9677669209,
+          "eval_duration": 8318459000,
+          "load_duration": 2728792
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 6
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 6
+            },
+            "candidates": [
+              {
+                "function": "BaggingClassifier",
+                "source": "BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)",
+                "location": {
+                  "line": 6,
+                  "column": 12,
+                  "end_line": 6,
+                  "end_column": 82
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "base_estimator",
+                    "value": "tree"
+                  },
+                  {
+                    "name": "n_estimators",
+                    "value": "3"
+                  },
+                  {
+                    "name": "random_state",
+                    "value": "0"
+                  }
+                ],
+                "assignment": "model = BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "from sklearn.ensemble import BaggingClassifier",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "BaggingClassifier",
+                    "alias": null
+                  }
+                ]
+              },
+              {
+                "source": "from sklearn.tree import DecisionTreeClassifier",
+                "line": 2,
+                "names": [
+                  {
+                    "name": "DecisionTreeClassifier",
+                    "alias": null
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "BaggingClassifier",
+                "source": "BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)",
+                "location": {
+                  "line": 6,
+                  "column": 12,
+                  "end_line": 6,
+                  "end_column": 82
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "base_estimator",
+                    "value": "tree"
+                  },
+                  {
+                    "name": "n_estimators",
+                    "value": "3"
+                  },
+                  {
+                    "name": "random_state",
+                    "value": "0"
+                  }
+                ],
+                "assignment": "model = BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    model = BaggingClassifier(base_estimator=tree, n_estimators=3, random_state=0)"
+          },
+          "symbolic_analysis_seconds": 0.002111917012371123
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": true,
+        "outputs": [
+          {
+            "type": "list",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "type": "list",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "traceback": "",
+        "captured": "",
+        "seconds": 1.320522875059396,
+        "failure": ""
+      },
+      "verification": {
+        "execution_success": true,
+        "behavioral_success": true,
+        "failure": ""
+      },
+      "failure": "",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 1.3215656249085441
+    }
+  ],
+  "failure": "",
+  "llm_calls": 2,
+  "first_attempt_execution_success": false,
+  "first_attempt_behavioral_success": false,
+  "overall_execution_success": true,
+  "overall_behavioral_success": true,
+  "held_out_success": true,
+  "held_out": {
+    "reference": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "list",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "type": "list",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 1.7434005830436945,
+      "failure": ""
+    },
+    "candidate": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "list",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "type": "list",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.8916924999793991,
+      "failure": ""
+    },
+    "verification": {
+      "execution_success": true,
+      "behavioral_success": true,
+      "failure": ""
+    },
+    "seconds": 2.635608958080411
+  },
+  "retries": 1,
+  "total_seconds": 31.45795262500178,
+  "input_tokens": 1799,
+  "output_tokens": 200,
+  "tokens_missing": false,
+  "total_tokens": 1999,
+  "llm_inference_seconds": 24.897900167037733,
+  "symbolic_analysis_seconds": 0.0033810840686783195,
+  "transformation_seconds": 0,
+  "verification_seconds": 6.549004290951416
+}

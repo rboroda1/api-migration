@@ -1,0 +1,553 @@
+{
+  "schema_version": 2,
+  "problem": "sklearn_eval_009",
+  "method": "level1",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+    "target_image": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "e3ec4eb60e0a0f4a0aa08f5f8239c0a48302eab9efe8ec52de325e0a505d54c4",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "28e7953dbc9a2bfc4fe0bbb49e4d814dd93db414bc10046ca12418841c0dd4bf"
+      },
+      "method_order": [
+        "level3",
+        "level1",
+        "level2"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "list",
+        "values": [
+          {
+            "type": "list",
+            "values": [
+              true,
+              true,
+              false,
+              false
+            ]
+          },
+          {
+            "type": "list",
+            "values": [
+              true,
+              true,
+              false,
+              false
+            ]
+          },
+          {
+            "type": "list",
+            "values": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "type": "list",
+            "values": [
+              false,
+              false,
+              true,
+              true
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "values": [
+          {
+            "type": "list",
+            "values": [
+              true,
+              true,
+              false,
+              false
+            ]
+          },
+          {
+            "type": "list",
+            "values": [
+              true,
+              true,
+              false,
+              false
+            ]
+          },
+          {
+            "type": "list",
+            "values": [
+              false,
+              false,
+              true,
+              true
+            ]
+          },
+          {
+            "type": "list",
+            "values": [
+              false,
+              false,
+              true,
+              true
+            ]
+          }
+        ]
+      }
+    ],
+    "traceback": "",
+    "captured": "/usr/local/lib/python3.10/site-packages/sklearn/cluster/_kmeans.py:1318: FutureWarning: algorithm='full' is deprecated, it will be removed in 1.3. Using 'lloyd' instead.\n  warnings.warn(\n/usr/local/lib/python3.10/site-packages/sklearn/cluster/_kmeans.py:1318: FutureWarning: algorithm='full' is deprecated, it will be removed in 1.3. Using 'lloyd' instead.\n  warnings.warn(\n",
+    "seconds": 1.3874837500043213,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 6, in solve\n  File \"/usr/local/lib/python3.10/site-packages/sklearn/cluster/_kmeans.py\", line 1071, in fit_predict\n    return self.fit(X, sample_weight=sample_weight).labels_\n  File \"/usr/local/lib/python3.10/site-packages/sklearn/base.py\", line 1467, in wrapper\n    estimator._validate_params()\n  File \"/usr/local/lib/python3.10/site-packages/sklearn/base.py\", line 666, in _validate_params\n    validate_parameter_constraints(\n  File \"/usr/local/lib/python3.10/site-packages/sklearn/utils/_param_validation.py\", line 95, in validate_parameter_constraints\n    raise InvalidParameterError(\nsklearn.utils._param_validation.InvalidParameterError: The 'algorithm' parameter of KMeans must be a str among {'lloyd', 'elkan'}. Got 'full' instead.\n",
+    "captured": "",
+    "seconds": 0.7144400000106543,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "scikit-learn",
+    "category": "argument value replacement",
+    "difficulty": "medium",
+    "api_change_id": "kmeans_algorithm_full",
+    "old_version": "1.1.3",
+    "target_version": "1.4.2"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "e3ec4eb60e0a0f4a0aa08f5f8239c0a48302eab9efe8ec52de325e0a505d54c4",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "28e7953dbc9a2bfc4fe0bbb49e4d814dd93db414bc10046ca12418841c0dd4bf"
+    },
+    "method_order": [
+      "level3",
+      "level1",
+      "level2"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import numpy as np\nfrom sklearn.cluster import KMeans\n\ndef solve(data):\n    model = KMeans(n_clusters=2, algorithm=\"lloyd\", random_state=0, n_init=5)\n    labels = model.fit_predict(data)\n    return np.equal.outer(labels, labels).tolist()\n",
+        "prompt": "Update the following Python program for scikit-learn 1.4.2; it originally used scikit-learn 1.1.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport numpy as np\nfrom sklearn.cluster import KMeans\n\ndef solve(data):\n    model = KMeans(n_clusters=2, algorithm=\"full\", random_state=0, n_init=5)\n    labels = model.fit_predict(data)\n    return np.equal.outer(labels, labels).tolist()\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 6, in solve\n  File \"/usr/local/lib/python3.10/site-packages/sklearn/cluster/_kmeans.py\", line 1071, in fit_predict\n    return self.fit(X, sample_weight=sample_weight).labels_\n  File \"/usr/local/lib/python3.10/site-packages/sklearn/base.py\", line 1467, in wrapper\n    estimator._validate_params()\n  File \"/usr/local/lib/python3.10/site-packages/sklearn/base.py\", line 666, in _validate_params\n    validate_parameter_constraints(\n  File \"/usr/local/lib/python3.10/site-packages/sklearn/utils/_param_validation.py\", line 95, in validate_parameter_constraints\n    raise InvalidParameterError(\nsklearn.utils._param_validation.InvalidParameterError: The 'algorithm' parameter of KMeans must be a str among {'lloyd', 'elkan'}. Got 'full' instead.\n",
+        "raw_response": "```python\nimport numpy as np\nfrom sklearn.cluster import KMeans\n\ndef solve(data):\n    model = KMeans(n_clusters=2, algorithm=\"lloyd\", random_state=0, n_init=5)\n    labels = model.fit_predict(data)\n    return np.equal.outer(labels, labels).tolist()\n```",
+        "inference": {
+          "input_tokens": 388,
+          "output_tokens": 65,
+          "seconds": 8.749682666966692,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 8727201667,
+          "eval_duration": 5916326000,
+          "load_duration": 3717334
+        },
+        "method_info": {},
+        "failure": ""
+      },
+      "candidate": {
+        "ok": true,
+        "outputs": [
+          {
+            "type": "list",
+            "values": [
+              {
+                "type": "list",
+                "values": [
+                  true,
+                  true,
+                  false,
+                  false
+                ]
+              },
+              {
+                "type": "list",
+                "values": [
+                  true,
+                  true,
+                  false,
+                  false
+                ]
+              },
+              {
+                "type": "list",
+                "values": [
+                  false,
+                  false,
+                  true,
+                  true
+                ]
+              },
+              {
+                "type": "list",
+                "values": [
+                  false,
+                  false,
+                  true,
+                  true
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "values": [
+              {
+                "type": "list",
+                "values": [
+                  true,
+                  true,
+                  false,
+                  false
+                ]
+              },
+              {
+                "type": "list",
+                "values": [
+                  true,
+                  true,
+                  false,
+                  false
+                ]
+              },
+              {
+                "type": "list",
+                "values": [
+                  false,
+                  false,
+                  true,
+                  true
+                ]
+              },
+              {
+                "type": "list",
+                "values": [
+                  false,
+                  false,
+                  true,
+                  true
+                ]
+              }
+            ]
+          }
+        ],
+        "traceback": "",
+        "captured": "",
+        "seconds": 1.9708460420370102,
+        "failure": ""
+      },
+      "verification": {
+        "execution_success": true,
+        "behavioral_success": true,
+        "failure": ""
+      },
+      "failure": "",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 1.9711184999905527
+    }
+  ],
+  "failure": "",
+  "llm_calls": 1,
+  "first_attempt_execution_success": true,
+  "first_attempt_behavioral_success": true,
+  "overall_execution_success": true,
+  "overall_behavioral_success": true,
+  "held_out_success": true,
+  "held_out": {
+    "reference": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "list",
+          "values": [
+            {
+              "type": "list",
+              "values": [
+                true,
+                true,
+                false,
+                false
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                true,
+                true,
+                false,
+                false
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                false,
+                false,
+                true,
+                true
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "values": [
+            {
+              "type": "list",
+              "values": [
+                true,
+                true,
+                false,
+                false
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                true,
+                true,
+                false,
+                false
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                false,
+                false,
+                true,
+                true
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "/usr/local/lib/python3.10/site-packages/sklearn/cluster/_kmeans.py:1318: FutureWarning: algorithm='full' is deprecated, it will be removed in 1.3. Using 'lloyd' instead.\n  warnings.warn(\n/usr/local/lib/python3.10/site-packages/sklearn/cluster/_kmeans.py:1318: FutureWarning: algorithm='full' is deprecated, it will be removed in 1.3. Using 'lloyd' instead.\n  warnings.warn(\n",
+      "seconds": 0.8376762910047546,
+      "failure": ""
+    },
+    "candidate": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "list",
+          "values": [
+            {
+              "type": "list",
+              "values": [
+                true,
+                true,
+                false,
+                false
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                true,
+                true,
+                false,
+                false
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                false,
+                false,
+                true,
+                true
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "values": [
+            {
+              "type": "list",
+              "values": [
+                true,
+                true,
+                false,
+                false
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                true,
+                true,
+                false,
+                false
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                false,
+                false,
+                true,
+                true
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                false,
+                false,
+                true,
+                true
+              ]
+            }
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.7592864580219612,
+      "failure": ""
+    },
+    "verification": {
+      "execution_success": true,
+      "behavioral_success": true,
+      "failure": ""
+    },
+    "seconds": 1.5977752080652863
+  },
+  "retries": 0,
+  "total_seconds": 12.322233541985042,
+  "input_tokens": 388,
+  "output_tokens": 65,
+  "tokens_missing": false,
+  "total_tokens": 453,
+  "llm_inference_seconds": 8.749682666966692,
+  "symbolic_analysis_seconds": 0,
+  "transformation_seconds": 0,
+  "verification_seconds": 3.568893708055839
+}

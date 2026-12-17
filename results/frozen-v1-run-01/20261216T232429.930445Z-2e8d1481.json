@@ -1,0 +1,623 @@
+{
+  "schema_version": 2,
+  "problem": "sklearn_eval_001",
+  "method": "level3",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+    "target_image": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "c2eb83d24d6e810ff44925456d228747d8868e843776065ee9b5c446d78276b8",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "e41a12a964e8ba130d20a85533deb47082b443d4590735bb226e2f6691dd3292"
+      },
+      "method_order": [
+        "level1",
+        "level2",
+        "level3"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "numpy.ndarray",
+        "dtype": "float64",
+        "shape": [
+          3,
+          2
+        ],
+        "values": {
+          "type": "list",
+          "values": [
+            {
+              "type": "list",
+              "values": [
+                1.0,
+                0.0
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                0.0,
+                1.0
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                1.0,
+                0.0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "numpy.ndarray",
+        "dtype": "float64",
+        "shape": [
+          2,
+          2
+        ],
+        "values": {
+          "type": "list",
+          "values": [
+            {
+              "type": "list",
+              "values": [
+                1.0,
+                0.0
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                0.0,
+                1.0
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "traceback": "",
+    "captured": "",
+    "seconds": 1.593683333019726,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: OneHotEncoder.__init__() got an unexpected keyword argument 'sparse'\n",
+    "captured": "",
+    "seconds": 0.9069417919963598,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "scikit-learn",
+    "category": "keyword rename",
+    "difficulty": "easy",
+    "api_change_id": "onehot_sparse",
+    "old_version": "1.1.3",
+    "target_version": "1.4.2"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "c2eb83d24d6e810ff44925456d228747d8868e843776065ee9b5c446d78276b8",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "e41a12a964e8ba130d20a85533deb47082b443d4590735bb226e2f6691dd3292"
+    },
+    "method_order": [
+      "level1",
+      "level2",
+      "level3"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import numpy as np\nfrom sklearn.preprocessing import OneHotEncoder\n\ndef solve(data):\n    encoder = OneHotEncoder()\n    return encoder.fit_transform(data)\n",
+        "prompt": "Update the following Python program for scikit-learn 1.4.2; it originally used scikit-learn 1.1.3. Preserve its original functionality and make only necessary changes. Return JSON instructions only, not Python source. Edit only the uniquely identified call. Use supported operations rename_function (new_name), rename_argument (old_name, new_name), remove_argument (name), add_argument (name, value), replace_argument (name, value), reorder_arguments (order: zero-based permutation of all positional argument indices). Values must be JSON literals, not Python expressions. Return an object with a nonempty operations list.\n\nOriginal source:\nimport numpy as np\nfrom sklearn.preprocessing import OneHotEncoder\n\ndef solve(data):\n    encoder = OneHotEncoder(sparse=False)\n    return encoder.fit_transform(data)\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: OneHotEncoder.__init__() got an unexpected keyword argument 'sparse'\n\n\nDeterministically extracted context:\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 5\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 5\n  },\n  \"candidates\": [\n    {\n      \"function\": \"OneHotEncoder\",\n      \"source\": \"OneHotEncoder(sparse=False)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 14,\n        \"end_line\": 5,\n        \"end_column\": 41\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"sparse\",\n          \"value\": \"False\"\n        }\n      ],\n      \"assignment\": \"encoder = OneHotEncoder(sparse=False)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import numpy as np\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"numpy\",\n          \"alias\": \"np\"\n        }\n      ]\n    },\n    {\n      \"source\": \"from sklearn.preprocessing import OneHotEncoder\",\n      \"line\": 2,\n      \"names\": [\n        {\n          \"name\": \"OneHotEncoder\",\n          \"alias\": null\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"OneHotEncoder\",\n      \"source\": \"OneHotEncoder(sparse=False)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 14,\n        \"end_line\": 5,\n        \"end_column\": 41\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"sparse\",\n          \"value\": \"False\"\n        }\n      ],\n      \"assignment\": \"encoder = OneHotEncoder(sparse=False)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    encoder = OneHotEncoder(sparse=False)\"\n}",
+        "raw_response": "{\n  \"operations\": [\n    {\n      \"operation\": \"remove_argument\",\n      \"name\": \"sparse\"\n    }\n  ]\n}",
+        "inference": {
+          "input_tokens": 725,
+          "output_tokens": 29,
+          "seconds": 8.444835708010942,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 8439896750,
+          "eval_duration": 2216738000,
+          "load_duration": 1643791
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 5
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 5
+            },
+            "candidates": [
+              {
+                "function": "OneHotEncoder",
+                "source": "OneHotEncoder(sparse=False)",
+                "location": {
+                  "line": 5,
+                  "column": 14,
+                  "end_line": 5,
+                  "end_column": 41
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "sparse",
+                    "value": "False"
+                  }
+                ],
+                "assignment": "encoder = OneHotEncoder(sparse=False)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import numpy as np",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "numpy",
+                    "alias": "np"
+                  }
+                ]
+              },
+              {
+                "source": "from sklearn.preprocessing import OneHotEncoder",
+                "line": 2,
+                "names": [
+                  {
+                    "name": "OneHotEncoder",
+                    "alias": null
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "OneHotEncoder",
+                "source": "OneHotEncoder(sparse=False)",
+                "location": {
+                  "line": 5,
+                  "column": 14,
+                  "end_line": 5,
+                  "end_column": 41
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "sparse",
+                    "value": "False"
+                  }
+                ],
+                "assignment": "encoder = OneHotEncoder(sparse=False)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    encoder = OneHotEncoder(sparse=False)"
+          },
+          "symbolic_analysis_seconds": 0.0002761250361800194,
+          "instructions": {
+            "operations": [
+              {
+                "operation": "remove_argument",
+                "name": "sparse"
+              }
+            ]
+          },
+          "transformation_seconds": 0.0021798330126330256
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": false,
+        "outputs": null,
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"<string>\", line 55, in encode\nTypeError: Unsupported benchmark output type: csr_matrix\n",
+        "captured": "",
+        "seconds": 0.9197119170567021,
+        "failure": "runtime_error"
+      },
+      "verification": {
+        "execution_success": false,
+        "behavioral_success": false,
+        "failure": "runtime_error"
+      },
+      "failure": "runtime_error",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 2
+      },
+      "verification_seconds": 0.9200720409862697
+    },
+    {
+      "number": 2,
+      "migration": {
+        "source": "import numpy as np\nfrom sklearn.preprocessing import OneHotEncoder\n\ndef solve(data):\n    encoder = OneHotEncoder()\n    return encoder.fit_transform(data)\n",
+        "prompt": "Update the following Python program for scikit-learn 1.4.2; it originally used scikit-learn 1.1.3. Preserve its original functionality and make only necessary changes. Return JSON instructions only, not Python source. Edit only the uniquely identified call. Use supported operations rename_function (new_name), rename_argument (old_name, new_name), remove_argument (name), add_argument (name, value), replace_argument (name, value), reorder_arguments (order: zero-based permutation of all positional argument indices). Values must be JSON literals, not Python expressions. Return an object with a nonempty operations list.\n\nOriginal source:\nimport numpy as np\nfrom sklearn.preprocessing import OneHotEncoder\n\ndef solve(data):\n    encoder = OneHotEncoder(sparse=False)\n    return encoder.fit_transform(data)\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: OneHotEncoder.__init__() got an unexpected keyword argument 'sparse'\n\n\nDeterministically extracted context:\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 5\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 5\n  },\n  \"candidates\": [\n    {\n      \"function\": \"OneHotEncoder\",\n      \"source\": \"OneHotEncoder(sparse=False)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 14,\n        \"end_line\": 5,\n        \"end_column\": 41\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"sparse\",\n          \"value\": \"False\"\n        }\n      ],\n      \"assignment\": \"encoder = OneHotEncoder(sparse=False)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import numpy as np\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"numpy\",\n          \"alias\": \"np\"\n        }\n      ]\n    },\n    {\n      \"source\": \"from sklearn.preprocessing import OneHotEncoder\",\n      \"line\": 2,\n      \"names\": [\n        {\n          \"name\": \"OneHotEncoder\",\n          \"alias\": null\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"OneHotEncoder\",\n      \"source\": \"OneHotEncoder(sparse=False)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 14,\n        \"end_line\": 5,\n        \"end_column\": 41\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"sparse\",\n          \"value\": \"False\"\n        }\n      ],\n      \"assignment\": \"encoder = OneHotEncoder(sparse=False)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    encoder = OneHotEncoder(sparse=False)\"\n}\n\nPrevious attempt feedback (start again from original source):\n{\"failure\": \"runtime_error\", \"details\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 66, in <module>\\n  File \\\"<string>\\\", line 66, in <listcomp>\\n  File \\\"<string>\\\", line 55, in encode\\nTypeError: Unsupported benchmark output type: csr_matrix\\n\"}",
+        "raw_response": "{\n  \"operations\": [\n    {\n      \"operation\": \"remove_argument\",\n      \"name\": \"sparse\"\n    }\n  ]\n}",
+        "inference": {
+          "input_tokens": 816,
+          "output_tokens": 29,
+          "seconds": 3.949228166951798,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 3943790458,
+          "eval_duration": 2813340000,
+          "load_duration": 1766833
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 5
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 5
+            },
+            "candidates": [
+              {
+                "function": "OneHotEncoder",
+                "source": "OneHotEncoder(sparse=False)",
+                "location": {
+                  "line": 5,
+                  "column": 14,
+                  "end_line": 5,
+                  "end_column": 41
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "sparse",
+                    "value": "False"
+                  }
+                ],
+                "assignment": "encoder = OneHotEncoder(sparse=False)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import numpy as np",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "numpy",
+                    "alias": "np"
+                  }
+                ]
+              },
+              {
+                "source": "from sklearn.preprocessing import OneHotEncoder",
+                "line": 2,
+                "names": [
+                  {
+                    "name": "OneHotEncoder",
+                    "alias": null
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "OneHotEncoder",
+                "source": "OneHotEncoder(sparse=False)",
+                "location": {
+                  "line": 5,
+                  "column": 14,
+                  "end_line": 5,
+                  "end_column": 41
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "sparse",
+                    "value": "False"
+                  }
+                ],
+                "assignment": "encoder = OneHotEncoder(sparse=False)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    encoder = OneHotEncoder(sparse=False)"
+          },
+          "symbolic_analysis_seconds": 0.0006051670061424375,
+          "instructions": {
+            "operations": [
+              {
+                "operation": "remove_argument",
+                "name": "sparse"
+              }
+            ]
+          },
+          "transformation_seconds": 0.0004998339572921395
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": false,
+        "outputs": null,
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"<string>\", line 55, in encode\nTypeError: Unsupported benchmark output type: csr_matrix\n",
+        "captured": "",
+        "seconds": 0.9636114579625428,
+        "failure": "runtime_error"
+      },
+      "verification": {
+        "execution_success": false,
+        "behavioral_success": false,
+        "failure": "runtime_error"
+      },
+      "failure": "runtime_error",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 2
+      },
+      "verification_seconds": 0.9638640000484884
+    },
+    {
+      "number": 3,
+      "migration": {
+        "source": "import numpy as np\nfrom sklearn.preprocessing import OneHotEncoder\n\ndef solve(data):\n    encoder = OneHotEncoder()\n    return encoder.fit_transform(data)\n",
+        "prompt": "Update the following Python program for scikit-learn 1.4.2; it originally used scikit-learn 1.1.3. Preserve its original functionality and make only necessary changes. Return JSON instructions only, not Python source. Edit only the uniquely identified call. Use supported operations rename_function (new_name), rename_argument (old_name, new_name), remove_argument (name), add_argument (name, value), replace_argument (name, value), reorder_arguments (order: zero-based permutation of all positional argument indices). Values must be JSON literals, not Python expressions. Return an object with a nonempty operations list.\n\nOriginal source:\nimport numpy as np\nfrom sklearn.preprocessing import OneHotEncoder\n\ndef solve(data):\n    encoder = OneHotEncoder(sparse=False)\n    return encoder.fit_transform(data)\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: OneHotEncoder.__init__() got an unexpected keyword argument 'sparse'\n\n\nDeterministically extracted context:\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 5\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 5\n  },\n  \"candidates\": [\n    {\n      \"function\": \"OneHotEncoder\",\n      \"source\": \"OneHotEncoder(sparse=False)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 14,\n        \"end_line\": 5,\n        \"end_column\": 41\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"sparse\",\n          \"value\": \"False\"\n        }\n      ],\n      \"assignment\": \"encoder = OneHotEncoder(sparse=False)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import numpy as np\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"numpy\",\n          \"alias\": \"np\"\n        }\n      ]\n    },\n    {\n      \"source\": \"from sklearn.preprocessing import OneHotEncoder\",\n      \"line\": 2,\n      \"names\": [\n        {\n          \"name\": \"OneHotEncoder\",\n          \"alias\": null\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"OneHotEncoder\",\n      \"source\": \"OneHotEncoder(sparse=False)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 14,\n        \"end_line\": 5,\n        \"end_column\": 41\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"sparse\",\n          \"value\": \"False\"\n        }\n      ],\n      \"assignment\": \"encoder = OneHotEncoder(sparse=False)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    encoder = OneHotEncoder(sparse=False)\"\n}\n\nPrevious attempt feedback (start again from original source):\n{\"failure\": \"runtime_error\", \"details\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 66, in <module>\\n  File \\\"<string>\\\", line 66, in <listcomp>\\n  File \\\"<string>\\\", line 55, in encode\\nTypeError: Unsupported benchmark output type: csr_matrix\\n\"}",
+        "raw_response": "{\n  \"operations\": [\n    {\n      \"operation\": \"remove_argument\",\n      \"name\": \"sparse\"\n    }\n  ]\n}",
+        "inference": {
+          "input_tokens": 816,
+          "output_tokens": 29,
+          "seconds": 2.2845510829938576,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 2279645209,
+          "eval_duration": 2157814000,
+          "load_duration": 1525250
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 5
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 5
+            },
+            "candidates": [
+              {
+                "function": "OneHotEncoder",
+                "source": "OneHotEncoder(sparse=False)",
+                "location": {
+                  "line": 5,
+                  "column": 14,
+                  "end_line": 5,
+                  "end_column": 41
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "sparse",
+                    "value": "False"
+                  }
+                ],
+                "assignment": "encoder = OneHotEncoder(sparse=False)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import numpy as np",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "numpy",
+                    "alias": "np"
+                  }
+                ]
+              },
+              {
+                "source": "from sklearn.preprocessing import OneHotEncoder",
+                "line": 2,
+                "names": [
+                  {
+                    "name": "OneHotEncoder",
+                    "alias": null
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "OneHotEncoder",
+                "source": "OneHotEncoder(sparse=False)",
+                "location": {
+                  "line": 5,
+                  "column": 14,
+                  "end_line": 5,
+                  "end_column": 41
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "sparse",
+                    "value": "False"
+                  }
+                ],
+                "assignment": "encoder = OneHotEncoder(sparse=False)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    encoder = OneHotEncoder(sparse=False)"
+          },
+          "symbolic_analysis_seconds": 0.0005563750164583325,
+          "instructions": {
+            "operations": [
+              {
+                "operation": "remove_argument",
+                "name": "sparse"
+              }
+            ]
+          },
+          "transformation_seconds": 0.0013051660498604178
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": false,
+        "outputs": null,
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"<string>\", line 55, in encode\nTypeError: Unsupported benchmark output type: csr_matrix\n",
+        "captured": "",
+        "seconds": 0.9229207920143381,
+        "failure": "runtime_error"
+      },
+      "verification": {
+        "execution_success": false,
+        "behavioral_success": false,
+        "failure": "runtime_error"
+      },
+      "failure": "runtime_error",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 2
+      },
+      "verification_seconds": 0.9232444160152227
+    }
+  ],
+  "failure": "exhausted_retry_budget",
+  "llm_calls": 3,
+  "first_attempt_execution_success": false,
+  "first_attempt_behavioral_success": false,
+  "overall_execution_success": false,
+  "overall_behavioral_success": false,
+  "held_out_success": null,
+  "held_out": null,
+  "retries": 2,
+  "total_seconds": 17.495924041955732,
+  "input_tokens": 2357,
+  "output_tokens": 87,
+  "tokens_missing": false,
+  "total_tokens": 2444,
+  "llm_inference_seconds": 14.678614957956597,
+  "symbolic_analysis_seconds": 0.0014376670587807894,
+  "transformation_seconds": 0.003984833019785583,
+  "verification_seconds": 2.8071804570499808
+}

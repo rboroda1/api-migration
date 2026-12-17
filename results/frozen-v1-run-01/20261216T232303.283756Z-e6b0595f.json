@@ -1,0 +1,531 @@
+{
+  "schema_version": 2,
+  "problem": "pandas_eval_009",
+  "method": "level2",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+    "target_image": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "7318afce9573b7452011edc7cd03273657a44ec12b839b2d3cc31ff75e0e519a",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "4c7b3abd6d73284bf9b32389731653757ed4df383d20a227468aa358ddfccf02"
+      },
+      "method_order": [
+        "level3",
+        "level1",
+        "level2"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      "value\n1\n2\n",
+      "value\n5\n6\n"
+    ],
+    "traceback": "",
+    "captured": "candidate.py:5: FutureWarning: the 'line_terminator'' keyword is deprecated, use 'lineterminator' instead.\ncandidate.py:5: FutureWarning: the 'line_terminator'' keyword is deprecated, use 'lineterminator' instead.\n",
+    "seconds": 0.5326679159188643,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: NDFrame.to_csv() got an unexpected keyword argument 'line_terminator'\n",
+    "captured": "",
+    "seconds": 0.6769317500293255,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "pandas",
+    "category": "keyword rename",
+    "difficulty": "easy",
+    "api_change_id": "dataframe_to_csv_lineterminator",
+    "old_version": "1.5.3",
+    "target_version": "2.0.3"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "7318afce9573b7452011edc7cd03273657a44ec12b839b2d3cc31ff75e0e519a",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "4c7b3abd6d73284bf9b32389731653757ed4df383d20a227468aa358ddfccf02"
+    },
+    "method_order": [
+      "level3",
+      "level1",
+      "level2"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import pandas as pd\n\ndef solve(data):\n    frame = pd.DataFrame({\"value\": data})\n    return frame.to_csv(index=False, linebreaks=\"\\n\")\n",
+        "prompt": "Update the following Python program for pandas 2.0.3; it originally used pandas 1.5.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport pandas as pd\n\ndef solve(data):\n    frame = pd.DataFrame({\"value\": data})\n    return frame.to_csv(index=False, line_terminator=\"\\n\")\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: NDFrame.to_csv() got an unexpected keyword argument 'line_terminator'\n\n\nDeterministically extracted context (candidates may be ambiguous):\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 5\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 5\n  },\n  \"candidates\": [\n    {\n      \"function\": \"frame.to_csv\",\n      \"source\": \"frame.to_csv(index=False, line_terminator=\\\"\\\\n\\\")\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 11,\n        \"end_line\": 5,\n        \"end_column\": 58\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"index\",\n          \"value\": \"False\"\n        },\n        {\n          \"name\": \"line_terminator\",\n          \"value\": \"\\\"\\\\n\\\"\"\n        }\n      ],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import pandas as pd\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"pandas\",\n          \"alias\": \"pd\"\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"frame.to_csv\",\n      \"source\": \"frame.to_csv(index=False, line_terminator=\\\"\\\\n\\\")\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 11,\n        \"end_line\": 5,\n        \"end_column\": 58\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"index\",\n          \"value\": \"False\"\n        },\n        {\n          \"name\": \"line_terminator\",\n          \"value\": \"\\\"\\\\n\\\"\"\n        }\n      ],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    return frame.to_csv(index=False, line_terminator=\\\"\\\\n\\\")\"\n}",
+        "raw_response": "```python\nimport pandas as pd\n\ndef solve(data):\n    frame = pd.DataFrame({\"value\": data})\n    return frame.to_csv(index=False, linebreaks=\"\\n\")\n```",
+        "inference": {
+          "input_tokens": 651,
+          "output_tokens": 38,
+          "seconds": 7.104610207956284,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 7097896500,
+          "eval_duration": 3723386000,
+          "load_duration": 966583
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 5
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 5
+            },
+            "candidates": [
+              {
+                "function": "frame.to_csv",
+                "source": "frame.to_csv(index=False, line_terminator=\"\\n\")",
+                "location": {
+                  "line": 5,
+                  "column": 11,
+                  "end_line": 5,
+                  "end_column": 58
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "index",
+                    "value": "False"
+                  },
+                  {
+                    "name": "line_terminator",
+                    "value": "\"\\n\""
+                  }
+                ],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import pandas as pd",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "pandas",
+                    "alias": "pd"
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "frame.to_csv",
+                "source": "frame.to_csv(index=False, line_terminator=\"\\n\")",
+                "location": {
+                  "line": 5,
+                  "column": 11,
+                  "end_line": 5,
+                  "end_column": 58
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "index",
+                    "value": "False"
+                  },
+                  {
+                    "name": "line_terminator",
+                    "value": "\"\\n\""
+                  }
+                ],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    return frame.to_csv(index=False, line_terminator=\"\\n\")"
+          },
+          "symbolic_analysis_seconds": 0.00032116600777953863
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": false,
+        "outputs": null,
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: NDFrame.to_csv() got an unexpected keyword argument 'linebreaks'\n",
+        "captured": "",
+        "seconds": 0.7211575000546873,
+        "failure": "runtime_error"
+      },
+      "verification": {
+        "execution_success": false,
+        "behavioral_success": false,
+        "failure": "runtime_error"
+      },
+      "failure": "runtime_error",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 0.7213715410325676
+    },
+    {
+      "number": 2,
+      "migration": {
+        "source": "import pandas as pd\n\ndef solve(data):\n    frame = pd.DataFrame({\"value\": data})\n    return frame.to_csv(index=False, linebreaks=\"\\n\")\n",
+        "prompt": "Update the following Python program for pandas 2.0.3; it originally used pandas 1.5.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport pandas as pd\n\ndef solve(data):\n    frame = pd.DataFrame({\"value\": data})\n    return frame.to_csv(index=False, line_terminator=\"\\n\")\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: NDFrame.to_csv() got an unexpected keyword argument 'line_terminator'\n\n\nDeterministically extracted context (candidates may be ambiguous):\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 5\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 5\n  },\n  \"candidates\": [\n    {\n      \"function\": \"frame.to_csv\",\n      \"source\": \"frame.to_csv(index=False, line_terminator=\\\"\\\\n\\\")\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 11,\n        \"end_line\": 5,\n        \"end_column\": 58\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"index\",\n          \"value\": \"False\"\n        },\n        {\n          \"name\": \"line_terminator\",\n          \"value\": \"\\\"\\\\n\\\"\"\n        }\n      ],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import pandas as pd\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"pandas\",\n          \"alias\": \"pd\"\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"frame.to_csv\",\n      \"source\": \"frame.to_csv(index=False, line_terminator=\\\"\\\\n\\\")\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 11,\n        \"end_line\": 5,\n        \"end_column\": 58\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"index\",\n          \"value\": \"False\"\n        },\n        {\n          \"name\": \"line_terminator\",\n          \"value\": \"\\\"\\\\n\\\"\"\n        }\n      ],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    return frame.to_csv(index=False, line_terminator=\\\"\\\\n\\\")\"\n}\n\nPrevious attempt feedback (start again from original source):\n{\"failure\": \"runtime_error\", \"details\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 66, in <module>\\n  File \\\"<string>\\\", line 66, in <listcomp>\\n  File \\\"candidate.py\\\", line 5, in solve\\nTypeError: NDFrame.to_csv() got an unexpected keyword argument 'linebreaks'\\n\"}",
+        "raw_response": "```python\nimport pandas as pd\n\ndef solve(data):\n    frame = pd.DataFrame({\"value\": data})\n    return frame.to_csv(index=False, linebreaks=\"\\n\")\n```",
+        "inference": {
+          "input_tokens": 748,
+          "output_tokens": 38,
+          "seconds": 4.041372540988959,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 4032803708,
+          "eval_duration": 3169497000,
+          "load_duration": 1542125
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 5
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 5
+            },
+            "candidates": [
+              {
+                "function": "frame.to_csv",
+                "source": "frame.to_csv(index=False, line_terminator=\"\\n\")",
+                "location": {
+                  "line": 5,
+                  "column": 11,
+                  "end_line": 5,
+                  "end_column": 58
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "index",
+                    "value": "False"
+                  },
+                  {
+                    "name": "line_terminator",
+                    "value": "\"\\n\""
+                  }
+                ],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import pandas as pd",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "pandas",
+                    "alias": "pd"
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "frame.to_csv",
+                "source": "frame.to_csv(index=False, line_terminator=\"\\n\")",
+                "location": {
+                  "line": 5,
+                  "column": 11,
+                  "end_line": 5,
+                  "end_column": 58
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "index",
+                    "value": "False"
+                  },
+                  {
+                    "name": "line_terminator",
+                    "value": "\"\\n\""
+                  }
+                ],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    return frame.to_csv(index=False, line_terminator=\"\\n\")"
+          },
+          "symbolic_analysis_seconds": 0.0006132919806987047
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": false,
+        "outputs": null,
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: NDFrame.to_csv() got an unexpected keyword argument 'linebreaks'\n",
+        "captured": "",
+        "seconds": 0.9221612910041586,
+        "failure": "runtime_error"
+      },
+      "verification": {
+        "execution_success": false,
+        "behavioral_success": false,
+        "failure": "runtime_error"
+      },
+      "failure": "runtime_error",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 0.9224089590134099
+    },
+    {
+      "number": 3,
+      "migration": {
+        "source": "import pandas as pd\n\ndef solve(data):\n    frame = pd.DataFrame({\"value\": data})\n    return frame.to_csv(index=False, linebreaks=\"\\n\")\n",
+        "prompt": "Update the following Python program for pandas 2.0.3; it originally used pandas 1.5.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport pandas as pd\n\ndef solve(data):\n    frame = pd.DataFrame({\"value\": data})\n    return frame.to_csv(index=False, line_terminator=\"\\n\")\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: NDFrame.to_csv() got an unexpected keyword argument 'line_terminator'\n\n\nDeterministically extracted context (candidates may be ambiguous):\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 5\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 5\n  },\n  \"candidates\": [\n    {\n      \"function\": \"frame.to_csv\",\n      \"source\": \"frame.to_csv(index=False, line_terminator=\\\"\\\\n\\\")\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 11,\n        \"end_line\": 5,\n        \"end_column\": 58\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"index\",\n          \"value\": \"False\"\n        },\n        {\n          \"name\": \"line_terminator\",\n          \"value\": \"\\\"\\\\n\\\"\"\n        }\n      ],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import pandas as pd\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"pandas\",\n          \"alias\": \"pd\"\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"frame.to_csv\",\n      \"source\": \"frame.to_csv(index=False, line_terminator=\\\"\\\\n\\\")\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 11,\n        \"end_line\": 5,\n        \"end_column\": 58\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"index\",\n          \"value\": \"False\"\n        },\n        {\n          \"name\": \"line_terminator\",\n          \"value\": \"\\\"\\\\n\\\"\"\n        }\n      ],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    return frame.to_csv(index=False, line_terminator=\\\"\\\\n\\\")\"\n}\n\nPrevious attempt feedback (start again from original source):\n{\"failure\": \"runtime_error\", \"details\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 66, in <module>\\n  File \\\"<string>\\\", line 66, in <listcomp>\\n  File \\\"candidate.py\\\", line 5, in solve\\nTypeError: NDFrame.to_csv() got an unexpected keyword argument 'linebreaks'\\n\"}",
+        "raw_response": "```python\nimport pandas as pd\n\ndef solve(data):\n    frame = pd.DataFrame({\"value\": data})\n    return frame.to_csv(index=False, linebreaks=\"\\n\")\n```",
+        "inference": {
+          "input_tokens": 748,
+          "output_tokens": 38,
+          "seconds": 3.2812942910240963,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 3270183334,
+          "eval_duration": 3177839000,
+          "load_duration": 1297625
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 5
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 5
+            },
+            "candidates": [
+              {
+                "function": "frame.to_csv",
+                "source": "frame.to_csv(index=False, line_terminator=\"\\n\")",
+                "location": {
+                  "line": 5,
+                  "column": 11,
+                  "end_line": 5,
+                  "end_column": 58
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "index",
+                    "value": "False"
+                  },
+                  {
+                    "name": "line_terminator",
+                    "value": "\"\\n\""
+                  }
+                ],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import pandas as pd",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "pandas",
+                    "alias": "pd"
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "frame.to_csv",
+                "source": "frame.to_csv(index=False, line_terminator=\"\\n\")",
+                "location": {
+                  "line": 5,
+                  "column": 11,
+                  "end_line": 5,
+                  "end_column": 58
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "index",
+                    "value": "False"
+                  },
+                  {
+                    "name": "line_terminator",
+                    "value": "\"\\n\""
+                  }
+                ],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    return frame.to_csv(index=False, line_terminator=\"\\n\")"
+          },
+          "symbolic_analysis_seconds": 0.00046862498857080936
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": false,
+        "outputs": null,
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: NDFrame.to_csv() got an unexpected keyword argument 'linebreaks'\n",
+        "captured": "",
+        "seconds": 0.7693841670406982,
+        "failure": "runtime_error"
+      },
+      "verification": {
+        "execution_success": false,
+        "behavioral_success": false,
+        "failure": "runtime_error"
+      },
+      "failure": "runtime_error",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 0.7697223749710247
+    }
+  ],
+  "failure": "exhausted_retry_budget",
+  "llm_calls": 3,
+  "first_attempt_execution_success": false,
+  "first_attempt_behavioral_success": false,
+  "overall_execution_success": false,
+  "overall_behavioral_success": false,
+  "held_out_success": null,
+  "held_out": null,
+  "retries": 2,
+  "total_seconds": 16.850924291997217,
+  "input_tokens": 2147,
+  "output_tokens": 114,
+  "tokens_missing": false,
+  "total_tokens": 2261,
+  "llm_inference_seconds": 14.42727703996934,
+  "symbolic_analysis_seconds": 0.0014030829770490527,
+  "transformation_seconds": 0,
+  "verification_seconds": 2.4135028750170022
+}

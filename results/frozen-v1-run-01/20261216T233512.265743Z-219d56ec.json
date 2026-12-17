@@ -1,0 +1,301 @@
+{
+  "schema_version": 2,
+  "problem": "sklearn_eval_010",
+  "method": "level1",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+    "target_image": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "36c32689232f3c4bfde74976149b0b2d35d3651d1435b05178c33c9285dc53b8",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "bb4b16ebad36e462c2feb68f11f8beb2289a5ba65464379c8bf27eb71cecd70c"
+      },
+      "method_order": [
+        "level2",
+        "level3",
+        "level1"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "list",
+        "values": [
+          1.0000000000000013,
+          3.0000000000000004,
+          5.0,
+          6.999999999999998
+        ]
+      },
+      {
+        "type": "list",
+        "values": [
+          2.000000000000001,
+          4.0,
+          5.999999999999999,
+          7.999999999999998
+        ]
+      }
+    ],
+    "traceback": "",
+    "captured": "/usr/local/lib/python3.10/site-packages/sklearn/linear_model/_base.py:141: FutureWarning: 'normalize' was deprecated in version 1.0 and will be removed in 1.2.\nIf you wish to scale the data, use Pipeline with a StandardScaler in a preprocessing stage. To reproduce the previous behavior:\n\nfrom sklearn.pipeline import make_pipeline\n\nmodel = make_pipeline(StandardScaler(with_mean=False), LinearRegression())\n\nIf you wish to pass a sample_weight parameter, you need to pass it as a fit parameter to each step of the pipeline as follows:\n\nkwargs = {s[0] + '__sample_weight': sample_weight for s in model.steps}\nmodel.fit(X, y, **kwargs)\n\n\n  warnings.warn(\n/usr/local/lib/python3.10/site-packages/sklearn/linear_model/_base.py:141: FutureWarning: 'normalize' was deprecated in version 1.0 and will be removed in 1.2.\nIf you wish to scale the data, use Pipeline with a StandardScaler in a preprocessing stage. To reproduce the previous behavior:\n\nfrom sklearn.pipeline import make_pipeline\n\nmodel = make_pipeline(StandardScaler(with_mean=False), LinearRegression())\n\nIf you wish to pass a sample_weight parameter, you need to pass it as a fit parameter to each step of the pipeline as follows:\n\nkwargs = {s[0] + '__sample_weight': sample_weight for s in model.steps}\nmodel.fit(X, y, **kwargs)\n\n\n  warnings.warn(\n",
+    "seconds": 0.6847910420037806,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: LinearRegression.__init__() got an unexpected keyword argument 'normalize'\n",
+    "captured": "",
+    "seconds": 0.6466409580316395,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "scikit-learn",
+    "category": "argument removal / restructuring",
+    "difficulty": "complex",
+    "api_change_id": "linear_regression_normalize",
+    "old_version": "1.1.3",
+    "target_version": "1.4.2"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "36c32689232f3c4bfde74976149b0b2d35d3651d1435b05178c33c9285dc53b8",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "bb4b16ebad36e462c2feb68f11f8beb2289a5ba65464379c8bf27eb71cecd70c"
+    },
+    "method_order": [
+      "level2",
+      "level3",
+      "level1"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef solve(data):\n    model = LinearRegression(normalize=False)  # Changed 'normalize=True' to 'normalize=False'\n    model.fit(data[\"x\"], data[\"y\"])\n    return model.predict(data[\"x\"]).tolist()\n",
+        "prompt": "Update the following Python program for scikit-learn 1.4.2; it originally used scikit-learn 1.1.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef solve(data):\n    model = LinearRegression(normalize=True)\n    model.fit(data[\"x\"], data[\"y\"])\n    return model.predict(data[\"x\"]).tolist()\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: LinearRegression.__init__() got an unexpected keyword argument 'normalize'\n",
+        "raw_response": "```python\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef solve(data):\n    model = LinearRegression(normalize=False)  # Changed 'normalize=True' to 'normalize=False'\n    model.fit(data[\"x\"], data[\"y\"])\n    return model.predict(data[\"x\"]).tolist()\n```",
+        "inference": {
+          "input_tokens": 197,
+          "output_tokens": 64,
+          "seconds": 6.616866291966289,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 6609772583,
+          "eval_duration": 5250295000,
+          "load_duration": 1150083
+        },
+        "method_info": {},
+        "failure": ""
+      },
+      "candidate": {
+        "ok": false,
+        "outputs": null,
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: LinearRegression.__init__() got an unexpected keyword argument 'normalize'\n",
+        "captured": "",
+        "seconds": 1.0311720420140773,
+        "failure": "runtime_error"
+      },
+      "verification": {
+        "execution_success": false,
+        "behavioral_success": false,
+        "failure": "runtime_error"
+      },
+      "failure": "runtime_error",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 1.0314489579759538
+    },
+    {
+      "number": 2,
+      "migration": {
+        "source": "import numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef solve(data):\n    model = LinearRegression(normalize=False)  # Changed 'normalize=True' to 'normalize=False'\n    model.fit(data[\"x\"], data[\"y\"])\n    return model.predict(data[\"x\"]).tolist()\n",
+        "prompt": "Update the following Python program for scikit-learn 1.4.2; it originally used scikit-learn 1.1.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef solve(data):\n    model = LinearRegression(normalize=True)\n    model.fit(data[\"x\"], data[\"y\"])\n    return model.predict(data[\"x\"]).tolist()\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: LinearRegression.__init__() got an unexpected keyword argument 'normalize'\n\n\nPrevious attempt feedback (start again from original source):\n{\"failure\": \"runtime_error\", \"details\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 66, in <module>\\n  File \\\"<string>\\\", line 66, in <listcomp>\\n  File \\\"candidate.py\\\", line 5, in solve\\nTypeError: LinearRegression.__init__() got an unexpected keyword argument 'normalize'\\n\"}",
+        "raw_response": "```python\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef solve(data):\n    model = LinearRegression(normalize=False)  # Changed 'normalize=True' to 'normalize=False'\n    model.fit(data[\"x\"], data[\"y\"])\n    return model.predict(data[\"x\"]).tolist()\n```",
+        "inference": {
+          "input_tokens": 292,
+          "output_tokens": 64,
+          "seconds": 6.18134445801843,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 6176752792,
+          "eval_duration": 5152842000,
+          "load_duration": 1378625
+        },
+        "method_info": {},
+        "failure": ""
+      },
+      "candidate": {
+        "ok": false,
+        "outputs": null,
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: LinearRegression.__init__() got an unexpected keyword argument 'normalize'\n",
+        "captured": "",
+        "seconds": 0.779881333000958,
+        "failure": "runtime_error"
+      },
+      "verification": {
+        "execution_success": false,
+        "behavioral_success": false,
+        "failure": "runtime_error"
+      },
+      "failure": "runtime_error",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 0.780101792071946
+    },
+    {
+      "number": 3,
+      "migration": {
+        "source": "import numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef solve(data):\n    model = LinearRegression(normalize=False)  # Changed 'normalize=True' to 'normalize=False'\n    model.fit(data[\"x\"], data[\"y\"])\n    return model.predict(data[\"x\"]).tolist()\n",
+        "prompt": "Update the following Python program for scikit-learn 1.4.2; it originally used scikit-learn 1.1.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef solve(data):\n    model = LinearRegression(normalize=True)\n    model.fit(data[\"x\"], data[\"y\"])\n    return model.predict(data[\"x\"]).tolist()\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: LinearRegression.__init__() got an unexpected keyword argument 'normalize'\n\n\nPrevious attempt feedback (start again from original source):\n{\"failure\": \"runtime_error\", \"details\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 66, in <module>\\n  File \\\"<string>\\\", line 66, in <listcomp>\\n  File \\\"candidate.py\\\", line 5, in solve\\nTypeError: LinearRegression.__init__() got an unexpected keyword argument 'normalize'\\n\"}",
+        "raw_response": "```python\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef solve(data):\n    model = LinearRegression(normalize=False)  # Changed 'normalize=True' to 'normalize=False'\n    model.fit(data[\"x\"], data[\"y\"])\n    return model.predict(data[\"x\"]).tolist()\n```",
+        "inference": {
+          "input_tokens": 292,
+          "output_tokens": 64,
+          "seconds": 5.273776000016369,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 5270723500,
+          "eval_duration": 5188306000,
+          "load_duration": 1907833
+        },
+        "method_info": {},
+        "failure": ""
+      },
+      "candidate": {
+        "ok": false,
+        "outputs": null,
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: LinearRegression.__init__() got an unexpected keyword argument 'normalize'\n",
+        "captured": "",
+        "seconds": 0.843936291988939,
+        "failure": "runtime_error"
+      },
+      "verification": {
+        "execution_success": false,
+        "behavioral_success": false,
+        "failure": "runtime_error"
+      },
+      "failure": "runtime_error",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 0.8442405420355499
+    }
+  ],
+  "failure": "exhausted_retry_budget",
+  "llm_calls": 3,
+  "first_attempt_execution_success": false,
+  "first_attempt_behavioral_success": false,
+  "overall_execution_success": false,
+  "overall_behavioral_success": false,
+  "held_out_success": null,
+  "held_out": null,
+  "retries": 2,
+  "total_seconds": 20.736382292001508,
+  "input_tokens": 781,
+  "output_tokens": 192,
+  "tokens_missing": false,
+  "total_tokens": 973,
+  "llm_inference_seconds": 18.071986750001088,
+  "symbolic_analysis_seconds": 0,
+  "transformation_seconds": 0,
+  "verification_seconds": 2.6557912920834497
+}

@@ -1,0 +1,281 @@
+{
+  "schema_version": 2,
+  "problem": "numpy_eval_003",
+  "method": "level1",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:bd13466583cf0a3fc0c3e4787448494091c448feaabdc2b882a7eaf6580c82b9",
+    "target_image": "sha256:0c889629b970901a2b66c8afe993dafb4ae22ccd0df6cfc4ddc808b105282641",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:bd13466583cf0a3fc0c3e4787448494091c448feaabdc2b882a7eaf6580c82b9",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:0c889629b970901a2b66c8afe993dafb4ae22ccd0df6cfc4ddc808b105282641",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "d25a03498652180ade2bfc9d9e091a2c2c597d019bb65bd5153a4321369ffcc9",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "50df84f81f24f05180a2a306f6b15705c0106b4bf4f44ccf9c23e979b7c649e4"
+      },
+      "method_order": [
+        "level2",
+        "level3",
+        "level1"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "dict",
+        "values": {
+          "mean": 2.0,
+          "variance": 0.6666666666666666
+        }
+      },
+      {
+        "type": "dict",
+        "values": {
+          "mean": 0.6666666666666666,
+          "variance": 0.888888888888889
+        }
+      }
+    ],
+    "traceback": "",
+    "captured": "",
+    "seconds": 0.360143749974668,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 4, in solve\n  File \"/usr/local/lib/python3.10/site-packages/numpy/__init__.py\", line 305, in __getattr__\n    raise AttributeError(__former_attrs__[attr])\nAttributeError: module 'numpy' has no attribute 'float'.\n`np.float` was a deprecated alias for the builtin `float`. To avoid this error in existing code, use `float` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.float64` here.\nThe aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:\n    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations\n",
+    "captured": "",
+    "seconds": 0.3443805000279099,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "numpy",
+    "category": "dtype alias removal",
+    "difficulty": "easy",
+    "api_change_id": "numpy_alias_float",
+    "old_version": "1.23.5",
+    "target_version": "1.24.4"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:bd13466583cf0a3fc0c3e4787448494091c448feaabdc2b882a7eaf6580c82b9",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:0c889629b970901a2b66c8afe993dafb4ae22ccd0df6cfc4ddc808b105282641",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "d25a03498652180ade2bfc9d9e091a2c2c597d019bb65bd5153a4321369ffcc9",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "50df84f81f24f05180a2a306f6b15705c0106b4bf4f44ccf9c23e979b7c649e4"
+    },
+    "method_order": [
+      "level2",
+      "level3",
+      "level1"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import numpy as np\n\ndef solve(data):\n    samples = np.asarray(data, dtype=np.float64)\n    return {\"mean\": float(samples.mean()), \"variance\": float(samples.var())}\n",
+        "prompt": "Update the following Python program for numpy 1.24.4; it originally used numpy 1.23.5. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport numpy as np\n\ndef solve(data):\n    samples = np.asarray(data, dtype=np.float)\n    return {\"mean\": float(samples.mean()), \"variance\": float(samples.var())}\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 4, in solve\n  File \"/usr/local/lib/python3.10/site-packages/numpy/__init__.py\", line 305, in __getattr__\n    raise AttributeError(__former_attrs__[attr])\nAttributeError: module 'numpy' has no attribute 'float'.\n`np.float` was a deprecated alias for the builtin `float`. To avoid this error in existing code, use `float` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.float64` here.\nThe aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:\n    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations\n",
+        "raw_response": "```python\nimport numpy as np\n\ndef solve(data):\n    samples = np.asarray(data, dtype=np.float64)\n    return {\"mean\": float(samples.mean()), \"variance\": float(samples.var())}\n```",
+        "inference": {
+          "input_tokens": 327,
+          "output_tokens": 45,
+          "seconds": 2.8293186658993363,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 2818149333,
+          "eval_duration": 2595631000,
+          "load_duration": 1123083
+        },
+        "method_info": {},
+        "failure": ""
+      },
+      "candidate": {
+        "ok": true,
+        "outputs": [
+          {
+            "type": "dict",
+            "values": {
+              "mean": 2.0,
+              "variance": 0.6666666666666666
+            }
+          },
+          {
+            "type": "dict",
+            "values": {
+              "mean": 0.6666666666666666,
+              "variance": 0.888888888888889
+            }
+          }
+        ],
+        "traceback": "",
+        "captured": "",
+        "seconds": 0.49629479192662984,
+        "failure": ""
+      },
+      "verification": {
+        "execution_success": true,
+        "behavioral_success": true,
+        "failure": ""
+      },
+      "failure": "",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 0.4966779579408467
+    }
+  ],
+  "failure": "",
+  "llm_calls": 1,
+  "first_attempt_execution_success": true,
+  "first_attempt_behavioral_success": true,
+  "overall_execution_success": true,
+  "overall_behavioral_success": true,
+  "held_out_success": true,
+  "held_out": {
+    "reference": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "dict",
+          "values": {
+            "mean": 5.333333333333333,
+            "variance": 6.222222222222221
+          }
+        },
+        {
+          "type": "dict",
+          "values": {
+            "mean": 0.0,
+            "variance": 2.6666666666666665
+          }
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.38365108298603445,
+      "failure": ""
+    },
+    "candidate": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "dict",
+          "values": {
+            "mean": 5.333333333333333,
+            "variance": 6.222222222222221
+          }
+        },
+        {
+          "type": "dict",
+          "values": {
+            "mean": 0.0,
+            "variance": 2.6666666666666665
+          }
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.27666716708336025,
+      "failure": ""
+    },
+    "verification": {
+      "execution_success": true,
+      "behavioral_success": true,
+      "failure": ""
+    },
+    "seconds": 0.6607862910022959
+  },
+  "retries": 0,
+  "total_seconds": 3.989522708929144,
+  "input_tokens": 327,
+  "output_tokens": 45,
+  "tokens_missing": false,
+  "total_tokens": 372,
+  "llm_inference_seconds": 2.8293186658993363,
+  "symbolic_analysis_seconds": 0,
+  "transformation_seconds": 0,
+  "verification_seconds": 1.1574642489431426
+}

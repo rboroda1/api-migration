@@ -1,0 +1,349 @@
+{
+  "schema_version": 2,
+  "problem": "pandas_eval_007",
+  "method": "level1",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+    "target_image": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "1edaee865b837ef8e6f8000c5b8641c1914bbb3d7eec3dac850e12e307f914c0",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "944983d93c96afda8661a92ff9e0e25dc1fccd5b48e79317d91ec0689356cf54"
+      },
+      "method_order": [
+        "level3",
+        "level1",
+        "level2"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "list",
+        "values": [
+          {
+            "type": "list",
+            "values": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "list",
+            "values": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "values": [
+          {
+            "type": "list",
+            "values": [
+              7,
+              8
+            ]
+          }
+        ]
+      }
+    ],
+    "traceback": "",
+    "captured": "candidate.py:5: FutureWarning: The error_bad_lines argument has been deprecated and will be removed in a future version. Use on_bad_lines in the future.\n\n\nSkipping line 3: expected 2 fields, saw 3\n\ncandidate.py:5: FutureWarning: The error_bad_lines argument has been deprecated and will be removed in a future version. Use on_bad_lines in the future.\n\n\n",
+    "seconds": 0.403563707950525,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: read_csv() got an unexpected keyword argument 'error_bad_lines'\n",
+    "captured": "",
+    "seconds": 0.6485046250745654,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "pandas",
+    "category": "argument rename and value",
+    "difficulty": "medium",
+    "api_change_id": "read_csv_error_bad_lines",
+    "old_version": "1.5.3",
+    "target_version": "2.0.3"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "1edaee865b837ef8e6f8000c5b8641c1914bbb3d7eec3dac850e12e307f914c0",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "944983d93c96afda8661a92ff9e0e25dc1fccd5b48e79317d91ec0689356cf54"
+    },
+    "method_order": [
+      "level3",
+      "level1",
+      "level2"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import pandas as pd\n\ndef solve(data):\n    from io import StringIO\n    frame = pd.read_csv(StringIO(data), on_bad_lines='skip')\n    return frame.to_numpy().tolist()\n",
+        "prompt": "Update the following Python program for pandas 2.0.3; it originally used pandas 1.5.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport pandas as pd\n\ndef solve(data):\n    from io import StringIO\n    frame = pd.read_csv(StringIO(data), error_bad_lines=False)\n    return frame.to_numpy().tolist()\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: read_csv() got an unexpected keyword argument 'error_bad_lines'\n",
+        "raw_response": "```python\nimport pandas as pd\n\ndef solve(data):\n    from io import StringIO\n    frame = pd.read_csv(StringIO(data), on_bad_lines='skip')\n    return frame.to_numpy().tolist()\n```",
+        "inference": {
+          "input_tokens": 182,
+          "output_tokens": 44,
+          "seconds": 4.485917292069644,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 4483188375,
+          "eval_duration": 3417554000,
+          "load_duration": 1206292
+        },
+        "method_info": {},
+        "failure": ""
+      },
+      "candidate": {
+        "ok": true,
+        "outputs": [
+          {
+            "type": "list",
+            "values": [
+              {
+                "type": "list",
+                "values": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "type": "list",
+                "values": [
+                  5,
+                  6
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "values": [
+              {
+                "type": "list",
+                "values": [
+                  7,
+                  8
+                ]
+              }
+            ]
+          }
+        ],
+        "traceback": "",
+        "captured": "",
+        "seconds": 0.7254846249707043,
+        "failure": ""
+      },
+      "verification": {
+        "execution_success": true,
+        "behavioral_success": true,
+        "failure": ""
+      },
+      "failure": "",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 0.7257981250295416
+    }
+  ],
+  "failure": "",
+  "llm_calls": 1,
+  "first_attempt_execution_success": true,
+  "first_attempt_behavioral_success": true,
+  "overall_execution_success": true,
+  "overall_behavioral_success": true,
+  "held_out_success": true,
+  "held_out": {
+    "reference": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "list",
+          "values": [
+            {
+              "type": "list",
+              "values": [
+                2,
+                3
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                8,
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "values": [
+            {
+              "type": "list",
+              "values": [
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "candidate.py:5: FutureWarning: The error_bad_lines argument has been deprecated and will be removed in a future version. Use on_bad_lines in the future.\n\n\nSkipping line 3: expected 2 fields, saw 3\n\ncandidate.py:5: FutureWarning: The error_bad_lines argument has been deprecated and will be removed in a future version. Use on_bad_lines in the future.\n\n\n",
+      "seconds": 0.5389201670186594,
+      "failure": ""
+    },
+    "candidate": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "list",
+          "values": [
+            {
+              "type": "list",
+              "values": [
+                2,
+                3
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                8,
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "values": [
+            {
+              "type": "list",
+              "values": [
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.5181312500499189,
+      "failure": ""
+    },
+    "verification": {
+      "execution_success": true,
+      "behavioral_success": true,
+      "failure": ""
+    },
+    "seconds": 1.0577757499413565
+  },
+  "retries": 0,
+  "total_seconds": 6.271782457944937,
+  "input_tokens": 182,
+  "output_tokens": 44,
+  "tokens_missing": false,
+  "total_tokens": 226,
+  "llm_inference_seconds": 4.485917292069644,
+  "symbolic_analysis_seconds": 0,
+  "transformation_seconds": 0,
+  "verification_seconds": 1.783573874970898
+}

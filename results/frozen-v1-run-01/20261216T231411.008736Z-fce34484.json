@@ -1,0 +1,469 @@
+{
+  "schema_version": 2,
+  "problem": "numpy_eval_001",
+  "method": "level2",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:bd13466583cf0a3fc0c3e4787448494091c448feaabdc2b882a7eaf6580c82b9",
+    "target_image": "sha256:0c889629b970901a2b66c8afe993dafb4ae22ccd0df6cfc4ddc808b105282641",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:bd13466583cf0a3fc0c3e4787448494091c448feaabdc2b882a7eaf6580c82b9",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:0c889629b970901a2b66c8afe993dafb4ae22ccd0df6cfc4ddc808b105282641",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "b1d46f468bd3815e96b1378190655819196dad556313315e2e0c3068b16ee0e1",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "9365f1705c8e85109da646c4fc1dd146dc60ea0d241121525142d69feb76a96d"
+      },
+      "method_order": [
+        "level1",
+        "level2",
+        "level3"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "dict",
+        "values": {
+          "mask": {
+            "type": "numpy.ndarray",
+            "dtype": "bool",
+            "shape": [
+              3
+            ],
+            "values": {
+              "type": "list",
+              "values": [
+                true,
+                false,
+                true
+              ]
+            }
+          },
+          "count": 2
+        }
+      },
+      {
+        "type": "dict",
+        "values": {
+          "mask": {
+            "type": "numpy.ndarray",
+            "dtype": "bool",
+            "shape": [
+              3
+            ],
+            "values": {
+              "type": "list",
+              "values": [
+                false,
+                false,
+                true
+              ]
+            }
+          },
+          "count": 1
+        }
+      }
+    ],
+    "traceback": "",
+    "captured": "",
+    "seconds": 0.7617979579372332,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 4, in solve\n  File \"/usr/local/lib/python3.10/site-packages/numpy/__init__.py\", line 305, in __getattr__\n    raise AttributeError(__former_attrs__[attr])\nAttributeError: module 'numpy' has no attribute 'bool'.\n`np.bool` was a deprecated alias for the builtin `bool`. To avoid this error in existing code, use `bool` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.bool_` here.\nThe aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:\n    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations\n",
+    "captured": "candidate.py:4: FutureWarning: In the future `np.bool` will be defined as the corresponding NumPy scalar.\n",
+    "seconds": 1.1137257909867913,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "numpy",
+    "category": "dtype alias removal",
+    "difficulty": "easy",
+    "api_change_id": "numpy_alias_bool",
+    "old_version": "1.23.5",
+    "target_version": "1.24.4"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:bd13466583cf0a3fc0c3e4787448494091c448feaabdc2b882a7eaf6580c82b9",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:0c889629b970901a2b66c8afe993dafb4ae22ccd0df6cfc4ddc808b105282641",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "b1d46f468bd3815e96b1378190655819196dad556313315e2e0c3068b16ee0e1",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "9365f1705c8e85109da646c4fc1dd146dc60ea0d241121525142d69feb76a96d"
+    },
+    "method_order": [
+      "level1",
+      "level2",
+      "level3"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import numpy as np\n\ndef solve(data):\n    a = np.asarray(data, dtype=bool)\n    return {\"mask\": a, \"count\": int(a.sum())}\n",
+        "prompt": "Update the following Python program for numpy 1.24.4; it originally used numpy 1.23.5. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport numpy as np\n\ndef solve(data):\n    a = np.asarray(data, dtype=np.bool)\n    return {\"mask\": a, \"count\": int(a.sum())}\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 4, in solve\n  File \"/usr/local/lib/python3.10/site-packages/numpy/__init__.py\", line 305, in __getattr__\n    raise AttributeError(__former_attrs__[attr])\nAttributeError: module 'numpy' has no attribute 'bool'.\n`np.bool` was a deprecated alias for the builtin `bool`. To avoid this error in existing code, use `bool` by itself. Doing this will not modify any behavior and is safe. If you specifically wanted the numpy scalar type, use `np.bool_` here.\nThe aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:\n    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations\n\n\nDeterministically extracted context (candidates may be ambiguous):\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 4\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 4\n  },\n  \"candidates\": [\n    {\n      \"function\": \"np.asarray\",\n      \"source\": \"np.asarray(data, dtype=np.bool)\",\n      \"location\": {\n        \"line\": 4,\n        \"column\": 8,\n        \"end_line\": 4,\n        \"end_column\": 39\n      },\n      \"positional_arguments\": [\n        \"data\"\n      ],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"dtype\",\n          \"value\": \"np.bool\"\n        }\n      ],\n      \"assignment\": \"a = np.asarray(data, dtype=np.bool)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import numpy as np\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"numpy\",\n          \"alias\": \"np\"\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"np.asarray\",\n      \"source\": \"np.asarray(data, dtype=np.bool)\",\n      \"location\": {\n        \"line\": 4,\n        \"column\": 8,\n        \"end_line\": 4,\n        \"end_column\": 39\n      },\n      \"positional_arguments\": [\n        \"data\"\n      ],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"dtype\",\n          \"value\": \"np.bool\"\n        }\n      ],\n      \"assignment\": \"a = np.asarray(data, dtype=np.bool)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    a = np.asarray(data, dtype=np.bool)\"\n}",
+        "raw_response": "```python\nimport numpy as np\n\ndef solve(data):\n    a = np.asarray(data, dtype=bool)\n    return {\"mask\": a, \"count\": int(a.sum())}\n```",
+        "inference": {
+          "input_tokens": 754,
+          "output_tokens": 39,
+          "seconds": 4.430359749938361,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 4425640958,
+          "eval_duration": 2065434000,
+          "load_duration": 1034417
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 4
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 4
+            },
+            "candidates": [
+              {
+                "function": "np.asarray",
+                "source": "np.asarray(data, dtype=np.bool)",
+                "location": {
+                  "line": 4,
+                  "column": 8,
+                  "end_line": 4,
+                  "end_column": 39
+                },
+                "positional_arguments": [
+                  "data"
+                ],
+                "keyword_arguments": [
+                  {
+                    "name": "dtype",
+                    "value": "np.bool"
+                  }
+                ],
+                "assignment": "a = np.asarray(data, dtype=np.bool)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import numpy as np",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "numpy",
+                    "alias": "np"
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "np.asarray",
+                "source": "np.asarray(data, dtype=np.bool)",
+                "location": {
+                  "line": 4,
+                  "column": 8,
+                  "end_line": 4,
+                  "end_column": 39
+                },
+                "positional_arguments": [
+                  "data"
+                ],
+                "keyword_arguments": [
+                  {
+                    "name": "dtype",
+                    "value": "np.bool"
+                  }
+                ],
+                "assignment": "a = np.asarray(data, dtype=np.bool)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    a = np.asarray(data, dtype=np.bool)"
+          },
+          "symbolic_analysis_seconds": 0.0002856670180335641
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": true,
+        "outputs": [
+          {
+            "type": "dict",
+            "values": {
+              "mask": {
+                "type": "numpy.ndarray",
+                "dtype": "bool",
+                "shape": [
+                  3
+                ],
+                "values": {
+                  "type": "list",
+                  "values": [
+                    true,
+                    false,
+                    true
+                  ]
+                }
+              },
+              "count": 2
+            }
+          },
+          {
+            "type": "dict",
+            "values": {
+              "mask": {
+                "type": "numpy.ndarray",
+                "dtype": "bool",
+                "shape": [
+                  3
+                ],
+                "values": {
+                  "type": "list",
+                  "values": [
+                    false,
+                    false,
+                    true
+                  ]
+                }
+              },
+              "count": 1
+            }
+          }
+        ],
+        "traceback": "",
+        "captured": "",
+        "seconds": 0.5049828749615699,
+        "failure": ""
+      },
+      "verification": {
+        "execution_success": true,
+        "behavioral_success": true,
+        "failure": ""
+      },
+      "failure": "",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 2
+      },
+      "verification_seconds": 0.505264375009574
+    }
+  ],
+  "failure": "",
+  "llm_calls": 1,
+  "first_attempt_execution_success": true,
+  "first_attempt_behavioral_success": true,
+  "overall_execution_success": true,
+  "overall_behavioral_success": true,
+  "held_out_success": true,
+  "held_out": {
+    "reference": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "dict",
+          "values": {
+            "mask": {
+              "type": "numpy.ndarray",
+              "dtype": "bool",
+              "shape": [
+                3
+              ],
+              "values": {
+                "type": "list",
+                "values": [
+                  true,
+                  true,
+                  true
+                ]
+              }
+            },
+            "count": 3
+          }
+        },
+        {
+          "type": "dict",
+          "values": {
+            "mask": {
+              "type": "numpy.ndarray",
+              "dtype": "bool",
+              "shape": [
+                2
+              ],
+              "values": {
+                "type": "list",
+                "values": [
+                  false,
+                  true
+                ]
+              }
+            },
+            "count": 1
+          }
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.31576058303471655,
+      "failure": ""
+    },
+    "candidate": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "dict",
+          "values": {
+            "mask": {
+              "type": "numpy.ndarray",
+              "dtype": "bool",
+              "shape": [
+                3
+              ],
+              "values": {
+                "type": "list",
+                "values": [
+                  true,
+                  true,
+                  true
+                ]
+              }
+            },
+            "count": 3
+          }
+        },
+        {
+          "type": "dict",
+          "values": {
+            "mask": {
+              "type": "numpy.ndarray",
+              "dtype": "bool",
+              "shape": [
+                2
+              ],
+              "values": {
+                "type": "list",
+                "values": [
+                  false,
+                  true
+                ]
+              }
+            },
+            "count": 1
+          }
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.38339383294805884,
+      "failure": ""
+    },
+    "verification": {
+      "execution_success": true,
+      "behavioral_success": true,
+      "failure": ""
+    },
+    "seconds": 0.6997226669918746
+  },
+  "retries": 0,
+  "total_seconds": 5.63839137495961,
+  "input_tokens": 754,
+  "output_tokens": 39,
+  "tokens_missing": false,
+  "total_tokens": 793,
+  "llm_inference_seconds": 4.430359749938361,
+  "symbolic_analysis_seconds": 0.0002856670180335641,
+  "transformation_seconds": 0,
+  "verification_seconds": 1.2049870420014486
+}

@@ -1,0 +1,651 @@
+{
+  "schema_version": 2,
+  "problem": "sklearn_eval_004",
+  "method": "level2",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+    "target_image": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "eb559b0de66d981e5854f80f635ca055d07730be672627f3e823c5ee65180895",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "ea90a4f924052096050211d31f4358c491ee853b782586341a86257d916a16fb"
+      },
+      "method_order": [
+        "level3",
+        "level1",
+        "level2"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "numpy.ndarray",
+        "dtype": "float64",
+        "shape": [
+          3,
+          2
+        ],
+        "values": {
+          "type": "list",
+          "values": [
+            {
+              "type": "list",
+              "values": [
+                1.5,
+                8.0
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                2.5,
+                7.0
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                3.5,
+                6.0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "numpy.ndarray",
+        "dtype": "float64",
+        "shape": [
+          3,
+          2
+        ],
+        "values": {
+          "type": "list",
+          "values": [
+            {
+              "type": "list",
+              "values": [
+                0.5,
+                8.0
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                1.5,
+                7.0
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                2.5,
+                6.0
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "traceback": "",
+    "captured": "",
+    "seconds": 0.7842328749829903,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: FeatureAgglomeration.__init__() got an unexpected keyword argument 'affinity'\n",
+    "captured": "",
+    "seconds": 0.8298925420967862,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "scikit-learn",
+    "category": "keyword rename",
+    "difficulty": "medium",
+    "api_change_id": "feature_agglomeration_affinity",
+    "old_version": "1.1.3",
+    "target_version": "1.4.2"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "eb559b0de66d981e5854f80f635ca055d07730be672627f3e823c5ee65180895",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "ea90a4f924052096050211d31f4358c491ee853b782586341a86257d916a16fb"
+    },
+    "method_order": [
+      "level3",
+      "level1",
+      "level2"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import numpy as np\nfrom sklearn.cluster import FeatureAgglomeration\n\ndef solve(data):\n    model = FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")\n    return model.fit_transform(data)\n",
+        "prompt": "Update the following Python program for scikit-learn 1.4.2; it originally used scikit-learn 1.1.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport numpy as np\nfrom sklearn.cluster import FeatureAgglomeration\n\ndef solve(data):\n    model = FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")\n    return model.fit_transform(data)\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: FeatureAgglomeration.__init__() got an unexpected keyword argument 'affinity'\n\n\nDeterministically extracted context (candidates may be ambiguous):\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 5\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 5\n  },\n  \"candidates\": [\n    {\n      \"function\": \"FeatureAgglomeration\",\n      \"source\": \"FeatureAgglomeration(n_clusters=2, affinity=\\\"manhattan\\\", linkage=\\\"average\\\")\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 12,\n        \"end_line\": 5,\n        \"end_column\": 87\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"n_clusters\",\n          \"value\": \"2\"\n        },\n        {\n          \"name\": \"affinity\",\n          \"value\": \"\\\"manhattan\\\"\"\n        },\n        {\n          \"name\": \"linkage\",\n          \"value\": \"\\\"average\\\"\"\n        }\n      ],\n      \"assignment\": \"model = FeatureAgglomeration(n_clusters=2, affinity=\\\"manhattan\\\", linkage=\\\"average\\\")\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import numpy as np\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"numpy\",\n          \"alias\": \"np\"\n        }\n      ]\n    },\n    {\n      \"source\": \"from sklearn.cluster import FeatureAgglomeration\",\n      \"line\": 2,\n      \"names\": [\n        {\n          \"name\": \"FeatureAgglomeration\",\n          \"alias\": null\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"FeatureAgglomeration\",\n      \"source\": \"FeatureAgglomeration(n_clusters=2, affinity=\\\"manhattan\\\", linkage=\\\"average\\\")\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 12,\n        \"end_line\": 5,\n        \"end_column\": 87\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"n_clusters\",\n          \"value\": \"2\"\n        },\n        {\n          \"name\": \"affinity\",\n          \"value\": \"\\\"manhattan\\\"\"\n        },\n        {\n          \"name\": \"linkage\",\n          \"value\": \"\\\"average\\\"\"\n        }\n      ],\n      \"assignment\": \"model = FeatureAgglomeration(n_clusters=2, affinity=\\\"manhattan\\\", linkage=\\\"average\\\")\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    model = FeatureAgglomeration(n_clusters=2, affinity=\\\"manhattan\\\", linkage=\\\"average\\\")\"\n}",
+        "raw_response": "```python\nimport numpy as np\nfrom sklearn.cluster import FeatureAgglomeration\n\ndef solve(data):\n    model = FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")\n    return model.fit_transform(data)\n```",
+        "inference": {
+          "input_tokens": 825,
+          "output_tokens": 53,
+          "seconds": 8.852578416001052,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 8839518916,
+          "eval_duration": 4625792000,
+          "load_duration": 829250
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 5
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 5
+            },
+            "candidates": [
+              {
+                "function": "FeatureAgglomeration",
+                "source": "FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")",
+                "location": {
+                  "line": 5,
+                  "column": 12,
+                  "end_line": 5,
+                  "end_column": 87
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "n_clusters",
+                    "value": "2"
+                  },
+                  {
+                    "name": "affinity",
+                    "value": "\"manhattan\""
+                  },
+                  {
+                    "name": "linkage",
+                    "value": "\"average\""
+                  }
+                ],
+                "assignment": "model = FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import numpy as np",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "numpy",
+                    "alias": "np"
+                  }
+                ]
+              },
+              {
+                "source": "from sklearn.cluster import FeatureAgglomeration",
+                "line": 2,
+                "names": [
+                  {
+                    "name": "FeatureAgglomeration",
+                    "alias": null
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "FeatureAgglomeration",
+                "source": "FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")",
+                "location": {
+                  "line": 5,
+                  "column": 12,
+                  "end_line": 5,
+                  "end_column": 87
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "n_clusters",
+                    "value": "2"
+                  },
+                  {
+                    "name": "affinity",
+                    "value": "\"manhattan\""
+                  },
+                  {
+                    "name": "linkage",
+                    "value": "\"average\""
+                  }
+                ],
+                "assignment": "model = FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    model = FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")"
+          },
+          "symbolic_analysis_seconds": 0.0003634589957073331
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": false,
+        "outputs": null,
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: FeatureAgglomeration.__init__() got an unexpected keyword argument 'affinity'\n",
+        "captured": "",
+        "seconds": 1.032910667010583,
+        "failure": "runtime_error"
+      },
+      "verification": {
+        "execution_success": false,
+        "behavioral_success": false,
+        "failure": "runtime_error"
+      },
+      "failure": "runtime_error",
+      "changes": {
+        "normalized": {
+          "lines_added": 0,
+          "lines_removed": 0,
+          "patch_size": 0
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 1.0332819579634815
+    },
+    {
+      "number": 2,
+      "migration": {
+        "source": "import numpy as np\nfrom sklearn.cluster import FeatureAgglomeration\n\ndef solve(data):\n    model = FeatureAgglomeration(n_clusters=2, affinity='manhattan', linkage='average')\n    return model.fit_transform(data)\n",
+        "prompt": "Update the following Python program for scikit-learn 1.4.2; it originally used scikit-learn 1.1.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport numpy as np\nfrom sklearn.cluster import FeatureAgglomeration\n\ndef solve(data):\n    model = FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")\n    return model.fit_transform(data)\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: FeatureAgglomeration.__init__() got an unexpected keyword argument 'affinity'\n\n\nDeterministically extracted context (candidates may be ambiguous):\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 5\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 5\n  },\n  \"candidates\": [\n    {\n      \"function\": \"FeatureAgglomeration\",\n      \"source\": \"FeatureAgglomeration(n_clusters=2, affinity=\\\"manhattan\\\", linkage=\\\"average\\\")\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 12,\n        \"end_line\": 5,\n        \"end_column\": 87\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"n_clusters\",\n          \"value\": \"2\"\n        },\n        {\n          \"name\": \"affinity\",\n          \"value\": \"\\\"manhattan\\\"\"\n        },\n        {\n          \"name\": \"linkage\",\n          \"value\": \"\\\"average\\\"\"\n        }\n      ],\n      \"assignment\": \"model = FeatureAgglomeration(n_clusters=2, affinity=\\\"manhattan\\\", linkage=\\\"average\\\")\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import numpy as np\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"numpy\",\n          \"alias\": \"np\"\n        }\n      ]\n    },\n    {\n      \"source\": \"from sklearn.cluster import FeatureAgglomeration\",\n      \"line\": 2,\n      \"names\": [\n        {\n          \"name\": \"FeatureAgglomeration\",\n          \"alias\": null\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"FeatureAgglomeration\",\n      \"source\": \"FeatureAgglomeration(n_clusters=2, affinity=\\\"manhattan\\\", linkage=\\\"average\\\")\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 12,\n        \"end_line\": 5,\n        \"end_column\": 87\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"n_clusters\",\n          \"value\": \"2\"\n        },\n        {\n          \"name\": \"affinity\",\n          \"value\": \"\\\"manhattan\\\"\"\n        },\n        {\n          \"name\": \"linkage\",\n          \"value\": \"\\\"average\\\"\"\n        }\n      ],\n      \"assignment\": \"model = FeatureAgglomeration(n_clusters=2, affinity=\\\"manhattan\\\", linkage=\\\"average\\\")\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    model = FeatureAgglomeration(n_clusters=2, affinity=\\\"manhattan\\\", linkage=\\\"average\\\")\"\n}\n\nPrevious attempt feedback (start again from original source):\n{\"failure\": \"runtime_error\", \"details\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 66, in <module>\\n  File \\\"<string>\\\", line 66, in <listcomp>\\n  File \\\"candidate.py\\\", line 5, in solve\\nTypeError: FeatureAgglomeration.__init__() got an unexpected keyword argument 'affinity'\\n\"}",
+        "raw_response": "```python\nimport numpy as np\nfrom sklearn.cluster import FeatureAgglomeration\n\ndef solve(data):\n    model = FeatureAgglomeration(n_clusters=2, affinity='manhattan', linkage='average')\n    return model.fit_transform(data)\n```",
+        "inference": {
+          "input_tokens": 924,
+          "output_tokens": 53,
+          "seconds": 5.098121584043838,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 5094012708,
+          "eval_duration": 4182220000,
+          "load_duration": 3345875
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 5
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 5
+            },
+            "candidates": [
+              {
+                "function": "FeatureAgglomeration",
+                "source": "FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")",
+                "location": {
+                  "line": 5,
+                  "column": 12,
+                  "end_line": 5,
+                  "end_column": 87
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "n_clusters",
+                    "value": "2"
+                  },
+                  {
+                    "name": "affinity",
+                    "value": "\"manhattan\""
+                  },
+                  {
+                    "name": "linkage",
+                    "value": "\"average\""
+                  }
+                ],
+                "assignment": "model = FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import numpy as np",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "numpy",
+                    "alias": "np"
+                  }
+                ]
+              },
+              {
+                "source": "from sklearn.cluster import FeatureAgglomeration",
+                "line": 2,
+                "names": [
+                  {
+                    "name": "FeatureAgglomeration",
+                    "alias": null
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "FeatureAgglomeration",
+                "source": "FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")",
+                "location": {
+                  "line": 5,
+                  "column": 12,
+                  "end_line": 5,
+                  "end_column": 87
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "n_clusters",
+                    "value": "2"
+                  },
+                  {
+                    "name": "affinity",
+                    "value": "\"manhattan\""
+                  },
+                  {
+                    "name": "linkage",
+                    "value": "\"average\""
+                  }
+                ],
+                "assignment": "model = FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    model = FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")"
+          },
+          "symbolic_analysis_seconds": 0.0008440420497208834
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": false,
+        "outputs": null,
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: FeatureAgglomeration.__init__() got an unexpected keyword argument 'affinity'\n",
+        "captured": "",
+        "seconds": 0.8723691249033436,
+        "failure": "runtime_error"
+      },
+      "verification": {
+        "execution_success": false,
+        "behavioral_success": false,
+        "failure": "runtime_error"
+      },
+      "failure": "runtime_error",
+      "changes": {
+        "normalized": {
+          "lines_added": 0,
+          "lines_removed": 0,
+          "patch_size": 0
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 0.872561875032261
+    },
+    {
+      "number": 3,
+      "migration": {
+        "source": "import numpy as np\nfrom sklearn.cluster import FeatureAgglomeration\n\ndef solve(data):\n    model = FeatureAgglomeration(n_clusters=2, affinity='manhattan', linkage='average')\n    return model.fit_transform(data)\n",
+        "prompt": "Update the following Python program for scikit-learn 1.4.2; it originally used scikit-learn 1.1.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport numpy as np\nfrom sklearn.cluster import FeatureAgglomeration\n\ndef solve(data):\n    model = FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")\n    return model.fit_transform(data)\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: FeatureAgglomeration.__init__() got an unexpected keyword argument 'affinity'\n\n\nDeterministically extracted context (candidates may be ambiguous):\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 5\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 5\n  },\n  \"candidates\": [\n    {\n      \"function\": \"FeatureAgglomeration\",\n      \"source\": \"FeatureAgglomeration(n_clusters=2, affinity=\\\"manhattan\\\", linkage=\\\"average\\\")\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 12,\n        \"end_line\": 5,\n        \"end_column\": 87\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"n_clusters\",\n          \"value\": \"2\"\n        },\n        {\n          \"name\": \"affinity\",\n          \"value\": \"\\\"manhattan\\\"\"\n        },\n        {\n          \"name\": \"linkage\",\n          \"value\": \"\\\"average\\\"\"\n        }\n      ],\n      \"assignment\": \"model = FeatureAgglomeration(n_clusters=2, affinity=\\\"manhattan\\\", linkage=\\\"average\\\")\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import numpy as np\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"numpy\",\n          \"alias\": \"np\"\n        }\n      ]\n    },\n    {\n      \"source\": \"from sklearn.cluster import FeatureAgglomeration\",\n      \"line\": 2,\n      \"names\": [\n        {\n          \"name\": \"FeatureAgglomeration\",\n          \"alias\": null\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"FeatureAgglomeration\",\n      \"source\": \"FeatureAgglomeration(n_clusters=2, affinity=\\\"manhattan\\\", linkage=\\\"average\\\")\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 12,\n        \"end_line\": 5,\n        \"end_column\": 87\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"n_clusters\",\n          \"value\": \"2\"\n        },\n        {\n          \"name\": \"affinity\",\n          \"value\": \"\\\"manhattan\\\"\"\n        },\n        {\n          \"name\": \"linkage\",\n          \"value\": \"\\\"average\\\"\"\n        }\n      ],\n      \"assignment\": \"model = FeatureAgglomeration(n_clusters=2, affinity=\\\"manhattan\\\", linkage=\\\"average\\\")\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    model = FeatureAgglomeration(n_clusters=2, affinity=\\\"manhattan\\\", linkage=\\\"average\\\")\"\n}\n\nPrevious attempt feedback (start again from original source):\n{\"failure\": \"runtime_error\", \"details\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 66, in <module>\\n  File \\\"<string>\\\", line 66, in <listcomp>\\n  File \\\"candidate.py\\\", line 5, in solve\\nTypeError: FeatureAgglomeration.__init__() got an unexpected keyword argument 'affinity'\\n\"}",
+        "raw_response": "```python\nimport numpy as np\nfrom sklearn.cluster import FeatureAgglomeration\n\ndef solve(data):\n    model = FeatureAgglomeration(n_clusters=2, affinity='manhattan', linkage='average')\n    return model.fit_transform(data)\n```",
+        "inference": {
+          "input_tokens": 924,
+          "output_tokens": 53,
+          "seconds": 4.417521583032794,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 4412134917,
+          "eval_duration": 4329710000,
+          "load_duration": 3112708
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 5
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 5
+            },
+            "candidates": [
+              {
+                "function": "FeatureAgglomeration",
+                "source": "FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")",
+                "location": {
+                  "line": 5,
+                  "column": 12,
+                  "end_line": 5,
+                  "end_column": 87
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "n_clusters",
+                    "value": "2"
+                  },
+                  {
+                    "name": "affinity",
+                    "value": "\"manhattan\""
+                  },
+                  {
+                    "name": "linkage",
+                    "value": "\"average\""
+                  }
+                ],
+                "assignment": "model = FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import numpy as np",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "numpy",
+                    "alias": "np"
+                  }
+                ]
+              },
+              {
+                "source": "from sklearn.cluster import FeatureAgglomeration",
+                "line": 2,
+                "names": [
+                  {
+                    "name": "FeatureAgglomeration",
+                    "alias": null
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "FeatureAgglomeration",
+                "source": "FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")",
+                "location": {
+                  "line": 5,
+                  "column": 12,
+                  "end_line": 5,
+                  "end_column": 87
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "n_clusters",
+                    "value": "2"
+                  },
+                  {
+                    "name": "affinity",
+                    "value": "\"manhattan\""
+                  },
+                  {
+                    "name": "linkage",
+                    "value": "\"average\""
+                  }
+                ],
+                "assignment": "model = FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    model = FeatureAgglomeration(n_clusters=2, affinity=\"manhattan\", linkage=\"average\")"
+          },
+          "symbolic_analysis_seconds": 0.000543333007954061
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": false,
+        "outputs": null,
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: FeatureAgglomeration.__init__() got an unexpected keyword argument 'affinity'\n",
+        "captured": "",
+        "seconds": 0.9628197499550879,
+        "failure": "runtime_error"
+      },
+      "verification": {
+        "execution_success": false,
+        "behavioral_success": false,
+        "failure": "runtime_error"
+      },
+      "failure": "runtime_error",
+      "changes": {
+        "normalized": {
+          "lines_added": 0,
+          "lines_removed": 0,
+          "patch_size": 0
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 0.9630588330328465
+    }
+  ],
+  "failure": "exhausted_retry_budget",
+  "llm_calls": 3,
+  "first_attempt_execution_success": false,
+  "first_attempt_behavioral_success": false,
+  "overall_execution_success": false,
+  "overall_behavioral_success": false,
+  "held_out_success": null,
+  "held_out": null,
+  "retries": 2,
+  "total_seconds": 21.246565583045594,
+  "input_tokens": 2673,
+  "output_tokens": 159,
+  "tokens_missing": false,
+  "total_tokens": 2832,
+  "llm_inference_seconds": 18.368221583077684,
+  "symbolic_analysis_seconds": 0.0017508340533822775,
+  "transformation_seconds": 0,
+  "verification_seconds": 2.868902666028589
+}

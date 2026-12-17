@@ -1,0 +1,281 @@
+{
+  "schema_version": 2,
+  "problem": "pandas_eval_006",
+  "method": "level1",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+    "target_image": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "135a078b798d7d45e53d0269d73e6024dbd45d399e0008955eea88fcb1879658",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "2d5fcfc9868d062f04589c23fd03cb8ece6121ac89615ba677629f6f9f344780"
+      },
+      "method_order": [
+        "level3",
+        "level1",
+        "level2"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "dict",
+        "values": {
+          "maximum": 2,
+          "count": 2
+        }
+      },
+      {
+        "type": "dict",
+        "values": {
+          "maximum": 7,
+          "count": 2
+        }
+      }
+    ],
+    "traceback": "",
+    "captured": "candidate.py:5: FutureWarning: The squeeze argument has been deprecated and will be removed in a future version. Append .squeeze(\"columns\") to the call to squeeze.\n\n\ncandidate.py:5: FutureWarning: The squeeze argument has been deprecated and will be removed in a future version. Append .squeeze(\"columns\") to the call to squeeze.\n\n\n",
+    "seconds": 0.6507983340416104,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: read_csv() got an unexpected keyword argument 'squeeze'\n",
+    "captured": "",
+    "seconds": 0.4895622079493478,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "pandas",
+    "category": "argument restructuring",
+    "difficulty": "medium",
+    "api_change_id": "read_csv_squeeze",
+    "old_version": "1.5.3",
+    "target_version": "2.0.3"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "135a078b798d7d45e53d0269d73e6024dbd45d399e0008955eea88fcb1879658",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "2d5fcfc9868d062f04589c23fd03cb8ece6121ac89615ba677629f6f9f344780"
+    },
+    "method_order": [
+      "level3",
+      "level1",
+      "level2"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import pandas as pd\n\ndef solve(data):\n    from io import StringIO\n    values = pd.read_csv(StringIO(data))\n    return {\"maximum\": int(values.max()), \"count\": int(values.size)}\n",
+        "prompt": "Update the following Python program for pandas 2.0.3; it originally used pandas 1.5.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport pandas as pd\n\ndef solve(data):\n    from io import StringIO\n    values = pd.read_csv(StringIO(data), squeeze=True)\n    return {\"maximum\": int(values.max()), \"count\": int(values.size)}\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: read_csv() got an unexpected keyword argument 'squeeze'\n",
+        "raw_response": "import pandas as pd\n\ndef solve(data):\n    from io import StringIO\n    values = pd.read_csv(StringIO(data))\n    return {\"maximum\": int(values.max()), \"count\": int(values.size)}",
+        "inference": {
+          "input_tokens": 187,
+          "output_tokens": 42,
+          "seconds": 3.448838916956447,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 3445319583,
+          "eval_duration": 2646291000,
+          "load_duration": 1988833
+        },
+        "method_info": {},
+        "failure": ""
+      },
+      "candidate": {
+        "ok": true,
+        "outputs": [
+          {
+            "type": "dict",
+            "values": {
+              "maximum": 2,
+              "count": 2
+            }
+          },
+          {
+            "type": "dict",
+            "values": {
+              "maximum": 7,
+              "count": 2
+            }
+          }
+        ],
+        "traceback": "",
+        "captured": "candidate.py:6: FutureWarning: Calling int on a single element Series is deprecated and will raise a TypeError in the future. Use int(ser.iloc[0]) instead\ncandidate.py:6: FutureWarning: Calling int on a single element Series is deprecated and will raise a TypeError in the future. Use int(ser.iloc[0]) instead\n",
+        "seconds": 0.612822417053394,
+        "failure": ""
+      },
+      "verification": {
+        "execution_success": true,
+        "behavioral_success": true,
+        "failure": ""
+      },
+      "failure": "",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 2
+      },
+      "verification_seconds": 0.6131769580533728
+    }
+  ],
+  "failure": "",
+  "llm_calls": 1,
+  "first_attempt_execution_success": true,
+  "first_attempt_behavioral_success": true,
+  "overall_execution_success": true,
+  "overall_behavioral_success": true,
+  "held_out_success": true,
+  "held_out": {
+    "reference": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "dict",
+          "values": {
+            "maximum": 9,
+            "count": 2
+          }
+        },
+        {
+          "type": "dict",
+          "values": {
+            "maximum": 5,
+            "count": 2
+          }
+        }
+      ],
+      "traceback": "",
+      "captured": "candidate.py:5: FutureWarning: The squeeze argument has been deprecated and will be removed in a future version. Append .squeeze(\"columns\") to the call to squeeze.\n\n\ncandidate.py:5: FutureWarning: The squeeze argument has been deprecated and will be removed in a future version. Append .squeeze(\"columns\") to the call to squeeze.\n\n\n",
+      "seconds": 0.4967079170746729,
+      "failure": ""
+    },
+    "candidate": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "dict",
+          "values": {
+            "maximum": 9,
+            "count": 2
+          }
+        },
+        {
+          "type": "dict",
+          "values": {
+            "maximum": 5,
+            "count": 2
+          }
+        }
+      ],
+      "traceback": "",
+      "captured": "candidate.py:6: FutureWarning: Calling int on a single element Series is deprecated and will raise a TypeError in the future. Use int(ser.iloc[0]) instead\ncandidate.py:6: FutureWarning: Calling int on a single element Series is deprecated and will raise a TypeError in the future. Use int(ser.iloc[0]) instead\n",
+      "seconds": 0.4806410000892356,
+      "failure": ""
+    },
+    "verification": {
+      "execution_success": true,
+      "behavioral_success": true,
+      "failure": ""
+    },
+    "seconds": 0.9777890000259504
+  },
+  "retries": 0,
+  "total_seconds": 5.042075875098817,
+  "input_tokens": 187,
+  "output_tokens": 42,
+  "tokens_missing": false,
+  "total_tokens": 229,
+  "llm_inference_seconds": 3.448838916956447,
+  "symbolic_analysis_seconds": 0,
+  "transformation_seconds": 0,
+  "verification_seconds": 1.5909659580793232
+}

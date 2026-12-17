@@ -1,0 +1,445 @@
+{
+  "schema_version": 2,
+  "problem": "pandas_eval_008",
+  "method": "level2",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+    "target_image": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "e694906b687c7c590a481855c588e55a6f0a0a7762a2fe295a3798c12f596db8",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "0df05a956fbc94870541446e31e7a36bdd9ad82e8c9f85bfc0ab4da2fb45b8fa"
+      },
+      "method_order": [
+        "level2",
+        "level3",
+        "level1"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "dict",
+        "values": {
+          "values": {
+            "type": "list",
+            "values": [
+              "low",
+              "high"
+            ]
+          },
+          "categories": {
+            "type": "list",
+            "values": [
+              "low",
+              "high"
+            ]
+          }
+        }
+      },
+      {
+        "type": "dict",
+        "values": {
+          "values": {
+            "type": "list",
+            "values": [
+              "medium",
+              "medium"
+            ]
+          },
+          "categories": {
+            "type": "list",
+            "values": [
+              "medium"
+            ]
+          }
+        }
+      }
+    ],
+    "traceback": "",
+    "captured": "candidate.py:5: FutureWarning: The `inplace` parameter in pandas.Categorical.remove_unused_categories is deprecated and will be removed in a future version.\ncandidate.py:5: FutureWarning: The `inplace` parameter in pandas.Categorical.remove_unused_categories is deprecated and will be removed in a future version.\n",
+    "seconds": 0.4951764589641243,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: Categorical.remove_unused_categories() got an unexpected keyword argument 'inplace'\n",
+    "captured": "",
+    "seconds": 0.8111197089310735,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "pandas",
+    "category": "inplace restructuring",
+    "difficulty": "complex",
+    "api_change_id": "categorical_remove_unused_inplace",
+    "old_version": "1.5.3",
+    "target_version": "2.0.3"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "e694906b687c7c590a481855c588e55a6f0a0a7762a2fe295a3798c12f596db8",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "0df05a956fbc94870541446e31e7a36bdd9ad82e8c9f85bfc0ab4da2fb45b8fa"
+    },
+    "method_order": [
+      "level2",
+      "level3",
+      "level1"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import pandas as pd\n\ndef solve(data):\n    values = pd.Categorical(data, categories=[\"low\", \"medium\", \"high\"])\n    values = values.remove_unused_categories()\n    return {\"values\": values.tolist(), \"categories\": values.categories.tolist()}\n",
+        "prompt": "Update the following Python program for pandas 2.0.3; it originally used pandas 1.5.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport pandas as pd\n\ndef solve(data):\n    values = pd.Categorical(data, categories=[\"low\", \"medium\", \"high\"])\n    values.remove_unused_categories(inplace=True)\n    return {\"values\": values.tolist(), \"categories\": values.categories.tolist()}\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: Categorical.remove_unused_categories() got an unexpected keyword argument 'inplace'\n\n\nDeterministically extracted context (candidates may be ambiguous):\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 5\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 5\n  },\n  \"candidates\": [\n    {\n      \"function\": \"values.remove_unused_categories\",\n      \"source\": \"values.remove_unused_categories(inplace=True)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 4,\n        \"end_line\": 5,\n        \"end_column\": 49\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"inplace\",\n          \"value\": \"True\"\n        }\n      ],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import pandas as pd\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"pandas\",\n          \"alias\": \"pd\"\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"values.remove_unused_categories\",\n      \"source\": \"values.remove_unused_categories(inplace=True)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 4,\n        \"end_line\": 5,\n        \"end_column\": 49\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"inplace\",\n          \"value\": \"True\"\n        }\n      ],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    values.remove_unused_categories(inplace=True)\"\n}",
+        "raw_response": "```python\nimport pandas as pd\n\ndef solve(data):\n    values = pd.Categorical(data, categories=[\"low\", \"medium\", \"high\"])\n    values = values.remove_unused_categories()\n    return {\"values\": values.tolist(), \"categories\": values.categories.tolist()}\n```",
+        "inference": {
+          "input_tokens": 598,
+          "output_tokens": 55,
+          "seconds": 8.614505792036653,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 8599743292,
+          "eval_duration": 5159978000,
+          "load_duration": 1165125
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 5
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 5
+            },
+            "candidates": [
+              {
+                "function": "values.remove_unused_categories",
+                "source": "values.remove_unused_categories(inplace=True)",
+                "location": {
+                  "line": 5,
+                  "column": 4,
+                  "end_line": 5,
+                  "end_column": 49
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "inplace",
+                    "value": "True"
+                  }
+                ],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import pandas as pd",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "pandas",
+                    "alias": "pd"
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "values.remove_unused_categories",
+                "source": "values.remove_unused_categories(inplace=True)",
+                "location": {
+                  "line": 5,
+                  "column": 4,
+                  "end_line": 5,
+                  "end_column": 49
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "inplace",
+                    "value": "True"
+                  }
+                ],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    values.remove_unused_categories(inplace=True)"
+          },
+          "symbolic_analysis_seconds": 0.00047095795162022114
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": true,
+        "outputs": [
+          {
+            "type": "dict",
+            "values": {
+              "values": {
+                "type": "list",
+                "values": [
+                  "low",
+                  "high"
+                ]
+              },
+              "categories": {
+                "type": "list",
+                "values": [
+                  "low",
+                  "high"
+                ]
+              }
+            }
+          },
+          {
+            "type": "dict",
+            "values": {
+              "values": {
+                "type": "list",
+                "values": [
+                  "medium",
+                  "medium"
+                ]
+              },
+              "categories": {
+                "type": "list",
+                "values": [
+                  "medium"
+                ]
+              }
+            }
+          }
+        ],
+        "traceback": "",
+        "captured": "",
+        "seconds": 1.1147197500104085,
+        "failure": ""
+      },
+      "verification": {
+        "execution_success": true,
+        "behavioral_success": true,
+        "failure": ""
+      },
+      "failure": "",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 6
+      },
+      "verification_seconds": 1.115041916957125
+    }
+  ],
+  "failure": "",
+  "llm_calls": 1,
+  "first_attempt_execution_success": true,
+  "first_attempt_behavioral_success": true,
+  "overall_execution_success": true,
+  "overall_behavioral_success": true,
+  "held_out_success": true,
+  "held_out": {
+    "reference": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "dict",
+          "values": {
+            "values": {
+              "type": "list",
+              "values": [
+                "low"
+              ]
+            },
+            "categories": {
+              "type": "list",
+              "values": [
+                "low"
+              ]
+            }
+          }
+        },
+        {
+          "type": "dict",
+          "values": {
+            "values": {
+              "type": "list",
+              "values": [
+                "high",
+                "medium"
+              ]
+            },
+            "categories": {
+              "type": "list",
+              "values": [
+                "medium",
+                "high"
+              ]
+            }
+          }
+        }
+      ],
+      "traceback": "",
+      "captured": "candidate.py:5: FutureWarning: The `inplace` parameter in pandas.Categorical.remove_unused_categories is deprecated and will be removed in a future version.\ncandidate.py:5: FutureWarning: The `inplace` parameter in pandas.Categorical.remove_unused_categories is deprecated and will be removed in a future version.\n",
+      "seconds": 1.6491185000631958,
+      "failure": ""
+    },
+    "candidate": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "dict",
+          "values": {
+            "values": {
+              "type": "list",
+              "values": [
+                "low"
+              ]
+            },
+            "categories": {
+              "type": "list",
+              "values": [
+                "low"
+              ]
+            }
+          }
+        },
+        {
+          "type": "dict",
+          "values": {
+            "values": {
+              "type": "list",
+              "values": [
+                "high",
+                "medium"
+              ]
+            },
+            "categories": {
+              "type": "list",
+              "values": [
+                "medium",
+                "high"
+              ]
+            }
+          }
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 1.7283967500552535,
+      "failure": ""
+    },
+    "verification": {
+      "execution_success": true,
+      "behavioral_success": true,
+      "failure": ""
+    },
+    "seconds": 3.3781036670552567
+  },
+  "retries": 0,
+  "total_seconds": 13.110618083039299,
+  "input_tokens": 598,
+  "output_tokens": 55,
+  "tokens_missing": false,
+  "total_tokens": 653,
+  "llm_inference_seconds": 8.614505792036653,
+  "symbolic_analysis_seconds": 0.00047095795162022114,
+  "transformation_seconds": 0,
+  "verification_seconds": 4.493145584012382
+}

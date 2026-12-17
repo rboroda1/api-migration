@@ -1,0 +1,369 @@
+{
+  "schema_version": 2,
+  "problem": "numpy_eval_002",
+  "method": "level3",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:bd13466583cf0a3fc0c3e4787448494091c448feaabdc2b882a7eaf6580c82b9",
+    "target_image": "sha256:0c889629b970901a2b66c8afe993dafb4ae22ccd0df6cfc4ddc808b105282641",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:bd13466583cf0a3fc0c3e4787448494091c448feaabdc2b882a7eaf6580c82b9",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:0c889629b970901a2b66c8afe993dafb4ae22ccd0df6cfc4ddc808b105282641",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "5dddada5a277712de38cdb6d418e61a45ffbd912db2ab1bad700cffc398511f7",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "c19d17f4df22eaab74bb150de19e67c24f2454bd9e9be6359006ec15672d7ad1"
+      },
+      "method_order": [
+        "level2",
+        "level3",
+        "level1"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "dict",
+        "values": {
+          "minimum": 2,
+          "span": 5
+        }
+      },
+      {
+        "type": "dict",
+        "values": {
+          "minimum": -3,
+          "span": 7
+        }
+      }
+    ],
+    "traceback": "",
+    "captured": "",
+    "seconds": 0.3218069589929655,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 4, in solve\n  File \"/usr/local/lib/python3.10/site-packages/numpy/__init__.py\", line 305, in __getattr__\n    raise AttributeError(__former_attrs__[attr])\nAttributeError: module 'numpy' has no attribute 'int'.\n`np.int` was a deprecated alias for the builtin `int`. To avoid this error in existing code, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.\nThe aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:\n    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations\n",
+    "captured": "",
+    "seconds": 0.33859358401969075,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "numpy",
+    "category": "dtype alias removal",
+    "difficulty": "easy",
+    "api_change_id": "numpy_alias_int",
+    "old_version": "1.23.5",
+    "target_version": "1.24.4"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:bd13466583cf0a3fc0c3e4787448494091c448feaabdc2b882a7eaf6580c82b9",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:0c889629b970901a2b66c8afe993dafb4ae22ccd0df6cfc4ddc808b105282641",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "5dddada5a277712de38cdb6d418e61a45ffbd912db2ab1bad700cffc398511f7",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "c19d17f4df22eaab74bb150de19e67c24f2454bd9e9be6359006ec15672d7ad1"
+    },
+    "method_order": [
+      "level2",
+      "level3",
+      "level1"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import numpy as np\n\ndef solve(data):\n    bins = np.asarray(data, dtype='int')\n    return {'minimum': int(bins.min()), 'span': int(bins.max() - bins.min())}\n",
+        "prompt": "Update the following Python program for numpy 1.24.4; it originally used numpy 1.23.5. Preserve its original functionality and make only necessary changes. Return JSON instructions only, not Python source. Edit only the uniquely identified call. Use supported operations rename_function (new_name), rename_argument (old_name, new_name), remove_argument (name), add_argument (name, value), replace_argument (name, value), reorder_arguments (order: zero-based permutation of all positional argument indices). Values must be JSON literals, not Python expressions. Return an object with a nonempty operations list.\n\nOriginal source:\nimport numpy as np\n\ndef solve(data):\n    bins = np.asarray(data, dtype=np.int)\n    return {\"minimum\": int(bins.min()), \"span\": int(bins.max()-bins.min())}\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 4, in solve\n  File \"/usr/local/lib/python3.10/site-packages/numpy/__init__.py\", line 305, in __getattr__\n    raise AttributeError(__former_attrs__[attr])\nAttributeError: module 'numpy' has no attribute 'int'.\n`np.int` was a deprecated alias for the builtin `int`. To avoid this error in existing code, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.\nThe aliases was originally deprecated in NumPy 1.20; for more details and guidance see the original release note at:\n    https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations\n\n\nDeterministically extracted context:\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 4\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 4\n  },\n  \"candidates\": [\n    {\n      \"function\": \"np.asarray\",\n      \"source\": \"np.asarray(data, dtype=np.int)\",\n      \"location\": {\n        \"line\": 4,\n        \"column\": 11,\n        \"end_line\": 4,\n        \"end_column\": 41\n      },\n      \"positional_arguments\": [\n        \"data\"\n      ],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"dtype\",\n          \"value\": \"np.int\"\n        }\n      ],\n      \"assignment\": \"bins = np.asarray(data, dtype=np.int)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import numpy as np\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"numpy\",\n          \"alias\": \"np\"\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"np.asarray\",\n      \"source\": \"np.asarray(data, dtype=np.int)\",\n      \"location\": {\n        \"line\": 4,\n        \"column\": 11,\n        \"end_line\": 4,\n        \"end_column\": 41\n      },\n      \"positional_arguments\": [\n        \"data\"\n      ],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"dtype\",\n          \"value\": \"np.int\"\n        }\n      ],\n      \"assignment\": \"bins = np.asarray(data, dtype=np.int)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    bins = np.asarray(data, dtype=np.int)\"\n}",
+        "raw_response": "{\n  \"operations\": [\n    {\n      \"operation\": \"replace_argument\",\n      \"name\": \"dtype\",\n      \"value\": \"int\"\n    }\n  ]\n}",
+        "inference": {
+          "input_tokens": 870,
+          "output_tokens": 36,
+          "seconds": 6.181087416014634,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 6172920167,
+          "eval_duration": 1859727000,
+          "load_duration": 1351625
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 4
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 4
+            },
+            "candidates": [
+              {
+                "function": "np.asarray",
+                "source": "np.asarray(data, dtype=np.int)",
+                "location": {
+                  "line": 4,
+                  "column": 11,
+                  "end_line": 4,
+                  "end_column": 41
+                },
+                "positional_arguments": [
+                  "data"
+                ],
+                "keyword_arguments": [
+                  {
+                    "name": "dtype",
+                    "value": "np.int"
+                  }
+                ],
+                "assignment": "bins = np.asarray(data, dtype=np.int)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import numpy as np",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "numpy",
+                    "alias": "np"
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "np.asarray",
+                "source": "np.asarray(data, dtype=np.int)",
+                "location": {
+                  "line": 4,
+                  "column": 11,
+                  "end_line": 4,
+                  "end_column": 41
+                },
+                "positional_arguments": [
+                  "data"
+                ],
+                "keyword_arguments": [
+                  {
+                    "name": "dtype",
+                    "value": "np.int"
+                  }
+                ],
+                "assignment": "bins = np.asarray(data, dtype=np.int)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    bins = np.asarray(data, dtype=np.int)"
+          },
+          "symbolic_analysis_seconds": 0.0004412078997120261,
+          "instructions": {
+            "operations": [
+              {
+                "operation": "replace_argument",
+                "name": "dtype",
+                "value": "int"
+              }
+            ]
+          },
+          "transformation_seconds": 0.0017302080523222685
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": true,
+        "outputs": [
+          {
+            "type": "dict",
+            "values": {
+              "minimum": 2,
+              "span": 5
+            }
+          },
+          {
+            "type": "dict",
+            "values": {
+              "minimum": -3,
+              "span": 7
+            }
+          }
+        ],
+        "traceback": "",
+        "captured": "",
+        "seconds": 0.49331083393190056,
+        "failure": ""
+      },
+      "verification": {
+        "execution_success": true,
+        "behavioral_success": true,
+        "failure": ""
+      },
+      "failure": "",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 5
+      },
+      "verification_seconds": 0.4936655410565436
+    }
+  ],
+  "failure": "",
+  "llm_calls": 1,
+  "first_attempt_execution_success": true,
+  "first_attempt_behavioral_success": true,
+  "overall_execution_success": true,
+  "overall_behavioral_success": true,
+  "held_out_success": true,
+  "held_out": {
+    "reference": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "dict",
+          "values": {
+            "minimum": 0,
+            "span": 8
+          }
+        },
+        {
+          "type": "dict",
+          "values": {
+            "minimum": 4,
+            "span": 0
+          }
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.41857387498021126,
+      "failure": ""
+    },
+    "candidate": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "dict",
+          "values": {
+            "minimum": 0,
+            "span": 8
+          }
+        },
+        {
+          "type": "dict",
+          "values": {
+            "minimum": 4,
+            "span": 0
+          }
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.39962133299559355,
+      "failure": ""
+    },
+    "verification": {
+      "execution_success": true,
+      "behavioral_success": true,
+      "failure": ""
+    },
+    "seconds": 0.8185867499560118
+  },
+  "retries": 0,
+  "total_seconds": 7.496983957942575,
+  "input_tokens": 870,
+  "output_tokens": 36,
+  "tokens_missing": false,
+  "total_tokens": 906,
+  "llm_inference_seconds": 6.181087416014634,
+  "symbolic_analysis_seconds": 0.0004412078997120261,
+  "transformation_seconds": 0.0017302080523222685,
+  "verification_seconds": 1.3122522910125554
+}

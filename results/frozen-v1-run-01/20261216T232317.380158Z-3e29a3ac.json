@@ -1,0 +1,515 @@
+{
+  "schema_version": 2,
+  "problem": "pandas_eval_010",
+  "method": "level3",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+    "target_image": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "cdb4c539fd1fe0c59c6d3b69f08cafd94114e276235223afce87371fbd47aebd",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "1f3c3d929446182abc6eaa7773d2ad88bd8e7e30e727c74a78b545930fb965db"
+      },
+      "method_order": [
+        "level3",
+        "level1",
+        "level2"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "pandas.DataFrame",
+        "index": {
+          "type": "pandas.Index",
+          "index_class": "RangeIndex",
+          "dtype": "int64",
+          "names": [
+            null
+          ],
+          "values": [
+            0,
+            1
+          ]
+        },
+        "columns": {
+          "type": "pandas.Index",
+          "index_class": "Index",
+          "dtype": "object",
+          "names": [
+            null
+          ],
+          "values": [
+            "keep"
+          ]
+        },
+        "dtypes": [
+          "int64"
+        ],
+        "values": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      {
+        "type": "pandas.DataFrame",
+        "index": {
+          "type": "pandas.Index",
+          "index_class": "RangeIndex",
+          "dtype": "int64",
+          "names": [
+            null
+          ],
+          "values": [
+            0
+          ]
+        },
+        "columns": {
+          "type": "pandas.Index",
+          "index_class": "Index",
+          "dtype": "object",
+          "names": [
+            null
+          ],
+          "values": [
+            "keep"
+          ]
+        },
+        "dtypes": [
+          "int64"
+        ],
+        "values": [
+          [
+            5
+          ]
+        ]
+      }
+    ],
+    "traceback": "",
+    "captured": "candidate.py:5: FutureWarning: In a future version of pandas all arguments of DataFrame.drop except for the argument 'labels' will be keyword-only.\ncandidate.py:5: FutureWarning: In a future version of pandas all arguments of DataFrame.drop except for the argument 'labels' will be keyword-only.\n",
+    "seconds": 0.6704304579179734,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: DataFrame.drop() takes from 1 to 2 positional arguments but 3 were given\n",
+    "captured": "",
+    "seconds": 0.5210870000300929,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "pandas",
+    "category": "positional to keyword",
+    "difficulty": "medium",
+    "api_change_id": "dataframe_drop_keyword_axis",
+    "old_version": "1.5.3",
+    "target_version": "2.0.3"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "cdb4c539fd1fe0c59c6d3b69f08cafd94114e276235223afce87371fbd47aebd",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "1f3c3d929446182abc6eaa7773d2ad88bd8e7e30e727c74a78b545930fb965db"
+    },
+    "method_order": [
+      "level3",
+      "level1",
+      "level2"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "",
+        "prompt": "Update the following Python program for pandas 2.0.3; it originally used pandas 1.5.3. Preserve its original functionality and make only necessary changes. Return JSON instructions only, not Python source. Edit only the uniquely identified call. Use supported operations rename_function (new_name), rename_argument (old_name, new_name), remove_argument (name), add_argument (name, value), replace_argument (name, value), reorder_arguments (order: zero-based permutation of all positional argument indices). Values must be JSON literals, not Python expressions. Return an object with a nonempty operations list.\n\nOriginal source:\nimport pandas as pd\n\ndef solve(data):\n    frame = pd.DataFrame(data)\n    return frame.drop(\"discard\", 1)\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: DataFrame.drop() takes from 1 to 2 positional arguments but 3 were given\n\n\nDeterministically extracted context:\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 5\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 5\n  },\n  \"candidates\": [\n    {\n      \"function\": \"frame.drop\",\n      \"source\": \"frame.drop(\\\"discard\\\", 1)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 11,\n        \"end_line\": 5,\n        \"end_column\": 35\n      },\n      \"positional_arguments\": [\n        \"\\\"discard\\\"\",\n        \"1\"\n      ],\n      \"keyword_arguments\": [],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import pandas as pd\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"pandas\",\n          \"alias\": \"pd\"\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"frame.drop\",\n      \"source\": \"frame.drop(\\\"discard\\\", 1)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 11,\n        \"end_line\": 5,\n        \"end_column\": 35\n      },\n      \"positional_arguments\": [\n        \"\\\"discard\\\"\",\n        \"1\"\n      ],\n      \"keyword_arguments\": [],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    return frame.drop(\\\"discard\\\", 1)\"\n}",
+        "raw_response": "{\n  \"operations\": [\n    {\n      \"operation\": \"remove_argument\",\n      \"name\": \"1\"\n    }\n  ]\n}",
+        "inference": {
+          "input_tokens": 630,
+          "output_tokens": 29,
+          "seconds": 6.976501041906886,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 6969135792,
+          "eval_duration": 2226203000,
+          "load_duration": 1996083
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 5
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 5
+            },
+            "candidates": [
+              {
+                "function": "frame.drop",
+                "source": "frame.drop(\"discard\", 1)",
+                "location": {
+                  "line": 5,
+                  "column": 11,
+                  "end_line": 5,
+                  "end_column": 35
+                },
+                "positional_arguments": [
+                  "\"discard\"",
+                  "1"
+                ],
+                "keyword_arguments": [],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import pandas as pd",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "pandas",
+                    "alias": "pd"
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "frame.drop",
+                "source": "frame.drop(\"discard\", 1)",
+                "location": {
+                  "line": 5,
+                  "column": 11,
+                  "end_line": 5,
+                  "end_column": 35
+                },
+                "positional_arguments": [
+                  "\"discard\"",
+                  "1"
+                ],
+                "keyword_arguments": [],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    return frame.drop(\"discard\", 1)"
+          },
+          "symbolic_analysis_seconds": 0.0002580409636721015,
+          "error": "name must be a Python identifier",
+          "transformation_seconds": 8.587492629885674e-05
+        },
+        "failure": "invalid_dsl_output"
+      },
+      "candidate": null,
+      "verification": null,
+      "failure": "invalid_dsl_output",
+      "changes": null,
+      "verification_seconds": 0.0
+    },
+    {
+      "number": 2,
+      "migration": {
+        "source": "",
+        "prompt": "Update the following Python program for pandas 2.0.3; it originally used pandas 1.5.3. Preserve its original functionality and make only necessary changes. Return JSON instructions only, not Python source. Edit only the uniquely identified call. Use supported operations rename_function (new_name), rename_argument (old_name, new_name), remove_argument (name), add_argument (name, value), replace_argument (name, value), reorder_arguments (order: zero-based permutation of all positional argument indices). Values must be JSON literals, not Python expressions. Return an object with a nonempty operations list.\n\nOriginal source:\nimport pandas as pd\n\ndef solve(data):\n    frame = pd.DataFrame(data)\n    return frame.drop(\"discard\", 1)\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: DataFrame.drop() takes from 1 to 2 positional arguments but 3 were given\n\n\nDeterministically extracted context:\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 5\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 5\n  },\n  \"candidates\": [\n    {\n      \"function\": \"frame.drop\",\n      \"source\": \"frame.drop(\\\"discard\\\", 1)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 11,\n        \"end_line\": 5,\n        \"end_column\": 35\n      },\n      \"positional_arguments\": [\n        \"\\\"discard\\\"\",\n        \"1\"\n      ],\n      \"keyword_arguments\": [],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import pandas as pd\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"pandas\",\n          \"alias\": \"pd\"\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"frame.drop\",\n      \"source\": \"frame.drop(\\\"discard\\\", 1)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 11,\n        \"end_line\": 5,\n        \"end_column\": 35\n      },\n      \"positional_arguments\": [\n        \"\\\"discard\\\"\",\n        \"1\"\n      ],\n      \"keyword_arguments\": [],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    return frame.drop(\\\"discard\\\", 1)\"\n}\n\nPrevious attempt feedback (start again from original source):\n{\"failure\": \"invalid_dsl_output\", \"details\": \"name must be a Python identifier\"}",
+        "raw_response": "{\n  \"operations\": [\n    {\n      \"operation\": \"remove_argument\",\n      \"name\": \"1\"\n    }\n  ]\n}",
+        "inference": {
+          "input_tokens": 660,
+          "output_tokens": 29,
+          "seconds": 2.9937859158962965,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 2985804500,
+          "eval_duration": 2266667000,
+          "load_duration": 990459
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 5
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 5
+            },
+            "candidates": [
+              {
+                "function": "frame.drop",
+                "source": "frame.drop(\"discard\", 1)",
+                "location": {
+                  "line": 5,
+                  "column": 11,
+                  "end_line": 5,
+                  "end_column": 35
+                },
+                "positional_arguments": [
+                  "\"discard\"",
+                  "1"
+                ],
+                "keyword_arguments": [],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import pandas as pd",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "pandas",
+                    "alias": "pd"
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "frame.drop",
+                "source": "frame.drop(\"discard\", 1)",
+                "location": {
+                  "line": 5,
+                  "column": 11,
+                  "end_line": 5,
+                  "end_column": 35
+                },
+                "positional_arguments": [
+                  "\"discard\"",
+                  "1"
+                ],
+                "keyword_arguments": [],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    return frame.drop(\"discard\", 1)"
+          },
+          "symbolic_analysis_seconds": 0.00044245796743780375,
+          "error": "name must be a Python identifier",
+          "transformation_seconds": 5.7834084145724773e-05
+        },
+        "failure": "invalid_dsl_output"
+      },
+      "candidate": null,
+      "verification": null,
+      "failure": "invalid_dsl_output",
+      "changes": null,
+      "verification_seconds": 0.0
+    },
+    {
+      "number": 3,
+      "migration": {
+        "source": "",
+        "prompt": "Update the following Python program for pandas 2.0.3; it originally used pandas 1.5.3. Preserve its original functionality and make only necessary changes. Return JSON instructions only, not Python source. Edit only the uniquely identified call. Use supported operations rename_function (new_name), rename_argument (old_name, new_name), remove_argument (name), add_argument (name, value), replace_argument (name, value), reorder_arguments (order: zero-based permutation of all positional argument indices). Values must be JSON literals, not Python expressions. Return an object with a nonempty operations list.\n\nOriginal source:\nimport pandas as pd\n\ndef solve(data):\n    frame = pd.DataFrame(data)\n    return frame.drop(\"discard\", 1)\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: DataFrame.drop() takes from 1 to 2 positional arguments but 3 were given\n\n\nDeterministically extracted context:\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 5\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 5\n  },\n  \"candidates\": [\n    {\n      \"function\": \"frame.drop\",\n      \"source\": \"frame.drop(\\\"discard\\\", 1)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 11,\n        \"end_line\": 5,\n        \"end_column\": 35\n      },\n      \"positional_arguments\": [\n        \"\\\"discard\\\"\",\n        \"1\"\n      ],\n      \"keyword_arguments\": [],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import pandas as pd\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"pandas\",\n          \"alias\": \"pd\"\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"frame.drop\",\n      \"source\": \"frame.drop(\\\"discard\\\", 1)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 11,\n        \"end_line\": 5,\n        \"end_column\": 35\n      },\n      \"positional_arguments\": [\n        \"\\\"discard\\\"\",\n        \"1\"\n      ],\n      \"keyword_arguments\": [],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    return frame.drop(\\\"discard\\\", 1)\"\n}\n\nPrevious attempt feedback (start again from original source):\n{\"failure\": \"invalid_dsl_output\", \"details\": \"name must be a Python identifier\"}",
+        "raw_response": "{\n  \"operations\": [\n    {\n      \"operation\": \"remove_argument\",\n      \"name\": \"1\"\n    }\n  ]\n}",
+        "inference": {
+          "input_tokens": 660,
+          "output_tokens": 29,
+          "seconds": 2.798138958052732,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 2792978959,
+          "eval_duration": 2682048000,
+          "load_duration": 2758292
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 5
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 5
+            },
+            "candidates": [
+              {
+                "function": "frame.drop",
+                "source": "frame.drop(\"discard\", 1)",
+                "location": {
+                  "line": 5,
+                  "column": 11,
+                  "end_line": 5,
+                  "end_column": 35
+                },
+                "positional_arguments": [
+                  "\"discard\"",
+                  "1"
+                ],
+                "keyword_arguments": [],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import pandas as pd",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "pandas",
+                    "alias": "pd"
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "frame.drop",
+                "source": "frame.drop(\"discard\", 1)",
+                "location": {
+                  "line": 5,
+                  "column": 11,
+                  "end_line": 5,
+                  "end_column": 35
+                },
+                "positional_arguments": [
+                  "\"discard\"",
+                  "1"
+                ],
+                "keyword_arguments": [],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    return frame.drop(\"discard\", 1)"
+          },
+          "symbolic_analysis_seconds": 0.00036445900332182646,
+          "error": "name must be a Python identifier",
+          "transformation_seconds": 0.00010633294004946947
+        },
+        "failure": "invalid_dsl_output"
+      },
+      "candidate": null,
+      "verification": null,
+      "failure": "invalid_dsl_output",
+      "changes": null,
+      "verification_seconds": 0.0
+    }
+  ],
+  "failure": "exhausted_retry_budget",
+  "llm_calls": 3,
+  "first_attempt_execution_success": false,
+  "first_attempt_behavioral_success": false,
+  "overall_execution_success": false,
+  "overall_behavioral_success": false,
+  "held_out_success": null,
+  "held_out": null,
+  "retries": 2,
+  "total_seconds": 12.771592624951154,
+  "input_tokens": 1950,
+  "output_tokens": 87,
+  "tokens_missing": false,
+  "total_tokens": 2037,
+  "llm_inference_seconds": 12.768425915855914,
+  "symbolic_analysis_seconds": 0.0010649579344317317,
+  "transformation_seconds": 0.000250041950494051,
+  "verification_seconds": 0.0
+}

@@ -1,0 +1,295 @@
+{
+  "schema_version": 2,
+  "problem": "sklearn_eval_008",
+  "method": "level1",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+    "target_image": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "d32f2cca9f2fa2a9c3f99be101b71ca65d821a74e2b438e8f9fc5dbea61fc1c2",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "03f27f59314799cda33173d963b5a583d6373f1fc9efdfad130536ccf9ee2e4a"
+      },
+      "method_order": [
+        "level1",
+        "level2",
+        "level3"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "list",
+        "values": [
+          0.0,
+          0.0,
+          2.5,
+          2.5,
+          8.0,
+          8.0,
+          10.0,
+          10.0
+        ]
+      },
+      {
+        "type": "list",
+        "values": [
+          0.0,
+          0.0,
+          2.5,
+          2.5,
+          8.0,
+          8.0,
+          10.0,
+          10.0
+        ]
+      }
+    ],
+    "traceback": "",
+    "captured": "",
+    "seconds": 1.669731582980603,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 6, in solve\nTypeError: AdaBoostRegressor.__init__() got an unexpected keyword argument 'base_estimator'\n",
+    "captured": "",
+    "seconds": 0.6789587910752743,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "scikit-learn",
+    "category": "keyword rename",
+    "difficulty": "medium",
+    "api_change_id": "adaboost_base_estimator",
+    "old_version": "1.1.3",
+    "target_version": "1.4.2"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "d32f2cca9f2fa2a9c3f99be101b71ca65d821a74e2b438e8f9fc5dbea61fc1c2",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "03f27f59314799cda33173d963b5a583d6373f1fc9efdfad130536ccf9ee2e4a"
+    },
+    "method_order": [
+      "level1",
+      "level2",
+      "level3"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "The error indicates that the `base_estimator` parameter has been renamed to `estimator` in scikit-learn 1.4.2. Here is the updated Python source code:\n\n```python\nfrom sklearn.ensemble import AdaBoostRegressor\nfrom sklearn.tree import DecisionTreeRegressor\n\ndef solve(data):\n    tree = DecisionTreeRegressor(max_depth=2, random_state=0)\n    model = AdaBoostRegressor(estimator=tree, n_estimators=3, random_state=0)\n    model.fit(data, [0.0, 1.0, 2.0, 3.0, 8.0, 9.0, 10.0, 11.0])\n    return model.predict(data).tolist()\n```\n",
+        "prompt": "Update the following Python program for scikit-learn 1.4.2; it originally used scikit-learn 1.1.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nfrom sklearn.ensemble import AdaBoostRegressor\nfrom sklearn.tree import DecisionTreeRegressor\n\ndef solve(data):\n    tree = DecisionTreeRegressor(max_depth=2, random_state=0)\n    model = AdaBoostRegressor(base_estimator=tree, n_estimators=3, random_state=0)\n    model.fit(data, [0.0, 1.0, 2.0, 3.0, 8.0, 9.0, 10.0, 11.0])\n    return model.predict(data).tolist()\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 6, in solve\nTypeError: AdaBoostRegressor.__init__() got an unexpected keyword argument 'base_estimator'\n",
+        "raw_response": "The error indicates that the `base_estimator` parameter has been renamed to `estimator` in scikit-learn 1.4.2. Here is the updated Python source code:\n\n```python\nfrom sklearn.ensemble import AdaBoostRegressor\nfrom sklearn.tree import DecisionTreeRegressor\n\ndef solve(data):\n    tree = DecisionTreeRegressor(max_depth=2, random_state=0)\n    model = AdaBoostRegressor(estimator=tree, n_estimators=3, random_state=0)\n    model.fit(data, [0.0, 1.0, 2.0, 3.0, 8.0, 9.0, 10.0, 11.0])\n    return model.predict(data).tolist()\n```",
+        "inference": {
+          "input_tokens": 265,
+          "output_tokens": 156,
+          "seconds": 13.494496625033207,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 13490903250,
+          "eval_duration": 11957204000,
+          "load_duration": 1161792
+        },
+        "method_info": {},
+        "failure": ""
+      },
+      "candidate": null,
+      "verification": null,
+      "failure": "syntax_error",
+      "changes": {
+        "normalized": null,
+        "ast_node_count_distance": null
+      },
+      "verification_seconds": 0.0,
+      "error": "invalid syntax (candidate.py, line 1)"
+    },
+    {
+      "number": 2,
+      "migration": {
+        "source": "from sklearn.ensemble import AdaBoostRegressor\nfrom sklearn.tree import DecisionTreeRegressor\n\ndef solve(data):\n    tree = DecisionTreeRegressor(max_depth=2, random_state=0)\n    model = AdaBoostRegressor(base_estimator=tree, n_estimators=3, random_state=0)\n    model.fit(data, [0.0, 1.0, 2.0, 3.0, 8.0, 9.0, 10.0, 11.0])\n    return model.predict(data).tolist()\n",
+        "prompt": "Update the following Python program for scikit-learn 1.4.2; it originally used scikit-learn 1.1.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nfrom sklearn.ensemble import AdaBoostRegressor\nfrom sklearn.tree import DecisionTreeRegressor\n\ndef solve(data):\n    tree = DecisionTreeRegressor(max_depth=2, random_state=0)\n    model = AdaBoostRegressor(base_estimator=tree, n_estimators=3, random_state=0)\n    model.fit(data, [0.0, 1.0, 2.0, 3.0, 8.0, 9.0, 10.0, 11.0])\n    return model.predict(data).tolist()\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 6, in solve\nTypeError: AdaBoostRegressor.__init__() got an unexpected keyword argument 'base_estimator'\n\n\nPrevious attempt feedback (start again from original source):\n{\"failure\": \"syntax_error\", \"details\": \"invalid syntax (candidate.py, line 1)\"}",
+        "raw_response": "```python\nfrom sklearn.ensemble import AdaBoostRegressor\nfrom sklearn.tree import DecisionTreeRegressor\n\ndef solve(data):\n    tree = DecisionTreeRegressor(max_depth=2, random_state=0)\n    model = AdaBoostRegressor(base_estimator=tree, n_estimators=3, random_state=0)\n    model.fit(data, [0.0, 1.0, 2.0, 3.0, 8.0, 9.0, 10.0, 11.0])\n    return model.predict(data).tolist()\n```",
+        "inference": {
+          "input_tokens": 297,
+          "output_tokens": 118,
+          "seconds": 9.433595374925062,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 9429639292,
+          "eval_duration": 8857486000,
+          "load_duration": 866458
+        },
+        "method_info": {},
+        "failure": ""
+      },
+      "candidate": {
+        "ok": false,
+        "outputs": null,
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 6, in solve\nTypeError: AdaBoostRegressor.__init__() got an unexpected keyword argument 'base_estimator'\n",
+        "captured": "",
+        "seconds": 1.1307513330830261,
+        "failure": "runtime_error"
+      },
+      "verification": {
+        "execution_success": false,
+        "behavioral_success": false,
+        "failure": "runtime_error"
+      },
+      "failure": "runtime_error",
+      "changes": {
+        "normalized": {
+          "lines_added": 0,
+          "lines_removed": 0,
+          "patch_size": 0
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 1.1309974170289934
+    },
+    {
+      "number": 3,
+      "migration": {
+        "source": "from sklearn.ensemble import AdaBoostRegressor\nfrom sklearn.tree import DecisionTreeRegressor\n\ndef solve(data):\n    tree = DecisionTreeRegressor(max_depth=2, random_state=0)\n    model = AdaBoostRegressor(base_estimator=tree, n_estimators=3, random_state=0)\n    model.fit(data, [0.0, 1.0, 2.0, 3.0, 8.0, 9.0, 10.0, 11.0])\n    return model.predict(data).tolist()\n",
+        "prompt": "Update the following Python program for scikit-learn 1.4.2; it originally used scikit-learn 1.1.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nfrom sklearn.ensemble import AdaBoostRegressor\nfrom sklearn.tree import DecisionTreeRegressor\n\ndef solve(data):\n    tree = DecisionTreeRegressor(max_depth=2, random_state=0)\n    model = AdaBoostRegressor(base_estimator=tree, n_estimators=3, random_state=0)\n    model.fit(data, [0.0, 1.0, 2.0, 3.0, 8.0, 9.0, 10.0, 11.0])\n    return model.predict(data).tolist()\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 6, in solve\nTypeError: AdaBoostRegressor.__init__() got an unexpected keyword argument 'base_estimator'\n\n\nPrevious attempt feedback (start again from original source):\n{\"failure\": \"runtime_error\", \"details\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 66, in <module>\\n  File \\\"<string>\\\", line 66, in <listcomp>\\n  File \\\"candidate.py\\\", line 6, in solve\\nTypeError: AdaBoostRegressor.__init__() got an unexpected keyword argument 'base_estimator'\\n\"}",
+        "raw_response": "```python\nfrom sklearn.ensemble import AdaBoostRegressor\nfrom sklearn.tree import DecisionTreeRegressor\n\ndef solve(data):\n    tree = DecisionTreeRegressor(max_depth=2, random_state=0)\n    model = AdaBoostRegressor(base_estimator=tree, n_estimators=3, random_state=0)\n    model.fit(data, [0.0, 1.0, 2.0, 3.0, 8.0, 9.0, 10.0, 11.0])\n    return model.predict(data).tolist()\n```",
+        "inference": {
+          "input_tokens": 362,
+          "output_tokens": 118,
+          "seconds": 9.8248618330108,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 9814389541,
+          "eval_duration": 9158857000,
+          "load_duration": 12243000
+        },
+        "method_info": {},
+        "failure": ""
+      },
+      "candidate": {
+        "ok": false,
+        "outputs": null,
+        "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 6, in solve\nTypeError: AdaBoostRegressor.__init__() got an unexpected keyword argument 'base_estimator'\n",
+        "captured": "",
+        "seconds": 0.9823110830038786,
+        "failure": "runtime_error"
+      },
+      "verification": {
+        "execution_success": false,
+        "behavioral_success": false,
+        "failure": "runtime_error"
+      },
+      "failure": "runtime_error",
+      "changes": {
+        "normalized": {
+          "lines_added": 0,
+          "lines_removed": 0,
+          "patch_size": 0
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 0.9826984999235719
+    }
+  ],
+  "failure": "exhausted_retry_budget",
+  "llm_calls": 3,
+  "first_attempt_execution_success": false,
+  "first_attempt_behavioral_success": false,
+  "overall_execution_success": false,
+  "overall_behavioral_success": false,
+  "held_out_success": null,
+  "held_out": null,
+  "retries": 2,
+  "total_seconds": 34.87396387499757,
+  "input_tokens": 924,
+  "output_tokens": 392,
+  "tokens_missing": false,
+  "total_tokens": 1316,
+  "llm_inference_seconds": 32.75295383296907,
+  "symbolic_analysis_seconds": 0,
+  "transformation_seconds": 0,
+  "verification_seconds": 2.1136959169525653
+}

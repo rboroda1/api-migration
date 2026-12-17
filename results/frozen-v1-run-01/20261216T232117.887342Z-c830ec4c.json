@@ -1,0 +1,459 @@
+{
+  "schema_version": 2,
+  "problem": "pandas_eval_007",
+  "method": "level2",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+    "target_image": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "1edaee865b837ef8e6f8000c5b8641c1914bbb3d7eec3dac850e12e307f914c0",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "944983d93c96afda8661a92ff9e0e25dc1fccd5b48e79317d91ec0689356cf54"
+      },
+      "method_order": [
+        "level3",
+        "level1",
+        "level2"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "list",
+        "values": [
+          {
+            "type": "list",
+            "values": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "list",
+            "values": [
+              5,
+              6
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "values": [
+          {
+            "type": "list",
+            "values": [
+              7,
+              8
+            ]
+          }
+        ]
+      }
+    ],
+    "traceback": "",
+    "captured": "candidate.py:5: FutureWarning: The error_bad_lines argument has been deprecated and will be removed in a future version. Use on_bad_lines in the future.\n\n\nSkipping line 3: expected 2 fields, saw 3\n\ncandidate.py:5: FutureWarning: The error_bad_lines argument has been deprecated and will be removed in a future version. Use on_bad_lines in the future.\n\n\n",
+    "seconds": 0.403563707950525,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: read_csv() got an unexpected keyword argument 'error_bad_lines'\n",
+    "captured": "",
+    "seconds": 0.6485046250745654,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "pandas",
+    "category": "argument rename and value",
+    "difficulty": "medium",
+    "api_change_id": "read_csv_error_bad_lines",
+    "old_version": "1.5.3",
+    "target_version": "2.0.3"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "1edaee865b837ef8e6f8000c5b8641c1914bbb3d7eec3dac850e12e307f914c0",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "944983d93c96afda8661a92ff9e0e25dc1fccd5b48e79317d91ec0689356cf54"
+    },
+    "method_order": [
+      "level3",
+      "level1",
+      "level2"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import pandas as pd\n\ndef solve(data):\n    from io import StringIO\n    frame = pd.read_csv(StringIO(data), on_bad_lines='skip')\n    return frame.to_numpy().tolist()\n",
+        "prompt": "Update the following Python program for pandas 2.0.3; it originally used pandas 1.5.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport pandas as pd\n\ndef solve(data):\n    from io import StringIO\n    frame = pd.read_csv(StringIO(data), error_bad_lines=False)\n    return frame.to_numpy().tolist()\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\nTypeError: read_csv() got an unexpected keyword argument 'error_bad_lines'\n\n\nDeterministically extracted context (candidates may be ambiguous):\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 5\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 5\n  },\n  \"candidates\": [\n    {\n      \"function\": \"pd.read_csv\",\n      \"source\": \"pd.read_csv(StringIO(data), error_bad_lines=False)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 12,\n        \"end_line\": 5,\n        \"end_column\": 62\n      },\n      \"positional_arguments\": [\n        \"StringIO(data)\"\n      ],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"error_bad_lines\",\n          \"value\": \"False\"\n        }\n      ],\n      \"assignment\": \"frame = pd.read_csv(StringIO(data), error_bad_lines=False)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import pandas as pd\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"pandas\",\n          \"alias\": \"pd\"\n        }\n      ]\n    },\n    {\n      \"source\": \"from io import StringIO\",\n      \"line\": 4,\n      \"names\": [\n        {\n          \"name\": \"StringIO\",\n          \"alias\": null\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"pd.read_csv\",\n      \"source\": \"pd.read_csv(StringIO(data), error_bad_lines=False)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 12,\n        \"end_line\": 5,\n        \"end_column\": 62\n      },\n      \"positional_arguments\": [\n        \"StringIO(data)\"\n      ],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"error_bad_lines\",\n          \"value\": \"False\"\n        }\n      ],\n      \"assignment\": \"frame = pd.read_csv(StringIO(data), error_bad_lines=False)\",\n      \"enclosing_scope\": \"solve\"\n    },\n    {\n      \"function\": \"StringIO\",\n      \"source\": \"StringIO(data)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 24,\n        \"end_line\": 5,\n        \"end_column\": 38\n      },\n      \"positional_arguments\": [\n        \"data\"\n      ],\n      \"keyword_arguments\": [],\n      \"assignment\": \"frame = pd.read_csv(StringIO(data), error_bad_lines=False)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"exception_message\",\n    \"evidence\": {\n      \"kind\": \"unexpected_keyword\",\n      \"callable\": \"read_csv\",\n      \"keyword\": \"error_bad_lines\"\n    },\n    \"warning\": \"Syntactic match, not proof of the failing call\"\n  },\n  \"source_line\": \"    frame = pd.read_csv(StringIO(data), error_bad_lines=False)\"\n}",
+        "raw_response": "```python\nimport pandas as pd\n\ndef solve(data):\n    from io import StringIO\n    frame = pd.read_csv(StringIO(data), on_bad_lines='skip')\n    return frame.to_numpy().tolist()\n```",
+        "inference": {
+          "input_tokens": 847,
+          "output_tokens": 44,
+          "seconds": 8.29725954204332,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 8288163375,
+          "eval_duration": 3613625000,
+          "load_duration": 1774875
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 5
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 5
+            },
+            "candidates": [
+              {
+                "function": "pd.read_csv",
+                "source": "pd.read_csv(StringIO(data), error_bad_lines=False)",
+                "location": {
+                  "line": 5,
+                  "column": 12,
+                  "end_line": 5,
+                  "end_column": 62
+                },
+                "positional_arguments": [
+                  "StringIO(data)"
+                ],
+                "keyword_arguments": [
+                  {
+                    "name": "error_bad_lines",
+                    "value": "False"
+                  }
+                ],
+                "assignment": "frame = pd.read_csv(StringIO(data), error_bad_lines=False)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import pandas as pd",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "pandas",
+                    "alias": "pd"
+                  }
+                ]
+              },
+              {
+                "source": "from io import StringIO",
+                "line": 4,
+                "names": [
+                  {
+                    "name": "StringIO",
+                    "alias": null
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "pd.read_csv",
+                "source": "pd.read_csv(StringIO(data), error_bad_lines=False)",
+                "location": {
+                  "line": 5,
+                  "column": 12,
+                  "end_line": 5,
+                  "end_column": 62
+                },
+                "positional_arguments": [
+                  "StringIO(data)"
+                ],
+                "keyword_arguments": [
+                  {
+                    "name": "error_bad_lines",
+                    "value": "False"
+                  }
+                ],
+                "assignment": "frame = pd.read_csv(StringIO(data), error_bad_lines=False)",
+                "enclosing_scope": "solve"
+              },
+              {
+                "function": "StringIO",
+                "source": "StringIO(data)",
+                "location": {
+                  "line": 5,
+                  "column": 24,
+                  "end_line": 5,
+                  "end_column": 38
+                },
+                "positional_arguments": [
+                  "data"
+                ],
+                "keyword_arguments": [],
+                "assignment": "frame = pd.read_csv(StringIO(data), error_bad_lines=False)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "exception_message",
+              "evidence": {
+                "kind": "unexpected_keyword",
+                "callable": "read_csv",
+                "keyword": "error_bad_lines"
+              },
+              "warning": "Syntactic match, not proof of the failing call"
+            },
+            "source_line": "    frame = pd.read_csv(StringIO(data), error_bad_lines=False)"
+          },
+          "symbolic_analysis_seconds": 0.00044345809146761894
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": true,
+        "outputs": [
+          {
+            "type": "list",
+            "values": [
+              {
+                "type": "list",
+                "values": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "type": "list",
+                "values": [
+                  5,
+                  6
+                ]
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "values": [
+              {
+                "type": "list",
+                "values": [
+                  7,
+                  8
+                ]
+              }
+            ]
+          }
+        ],
+        "traceback": "",
+        "captured": "",
+        "seconds": 0.8008096249541268,
+        "failure": ""
+      },
+      "verification": {
+        "execution_success": true,
+        "behavioral_success": true,
+        "failure": ""
+      },
+      "failure": "",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 0.8011389169842005
+    }
+  ],
+  "failure": "",
+  "llm_calls": 1,
+  "first_attempt_execution_success": true,
+  "first_attempt_behavioral_success": true,
+  "overall_execution_success": true,
+  "overall_behavioral_success": true,
+  "held_out_success": true,
+  "held_out": {
+    "reference": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "list",
+          "values": [
+            {
+              "type": "list",
+              "values": [
+                2,
+                3
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                8,
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "values": [
+            {
+              "type": "list",
+              "values": [
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "candidate.py:5: FutureWarning: The error_bad_lines argument has been deprecated and will be removed in a future version. Use on_bad_lines in the future.\n\n\nSkipping line 3: expected 2 fields, saw 3\n\ncandidate.py:5: FutureWarning: The error_bad_lines argument has been deprecated and will be removed in a future version. Use on_bad_lines in the future.\n\n\n",
+      "seconds": 0.5188016250031069,
+      "failure": ""
+    },
+    "candidate": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "list",
+          "values": [
+            {
+              "type": "list",
+              "values": [
+                2,
+                3
+              ]
+            },
+            {
+              "type": "list",
+              "values": [
+                8,
+                9
+              ]
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "values": [
+            {
+              "type": "list",
+              "values": [
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.4802837499883026,
+      "failure": ""
+    },
+    "verification": {
+      "execution_success": true,
+      "behavioral_success": true,
+      "failure": ""
+    },
+    "seconds": 0.9996115000685677
+  },
+  "retries": 0,
+  "total_seconds": 10.101951666059904,
+  "input_tokens": 847,
+  "output_tokens": 44,
+  "tokens_missing": false,
+  "total_tokens": 891,
+  "llm_inference_seconds": 8.29725954204332,
+  "symbolic_analysis_seconds": 0.00044345809146761894,
+  "transformation_seconds": 0,
+  "verification_seconds": 1.8007504170527682
+}

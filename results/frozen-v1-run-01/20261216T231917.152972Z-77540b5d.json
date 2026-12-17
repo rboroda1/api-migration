@@ -1,0 +1,415 @@
+{
+  "schema_version": 2,
+  "problem": "pandas_eval_004",
+  "method": "level2",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+    "target_image": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "884bc8b750cb79215d763adfc202fb25e0e52a6160294dc683a4c7ebed8817da",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "de12f5113e066d33f71913520514842a00b68b2837b5fa445200a7b93497fd26"
+      },
+      "method_order": [
+        "level1",
+        "level2",
+        "level3"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "dict",
+        "values": {
+          "values": {
+            "type": "list",
+            "values": [
+              2,
+              3,
+              4
+            ]
+          },
+          "sum": 9
+        }
+      },
+      {
+        "type": "dict",
+        "values": {
+          "values": {
+            "type": "list",
+            "values": [
+              1,
+              3,
+              5
+            ]
+          },
+          "sum": 9
+        }
+      }
+    ],
+    "traceback": "",
+    "captured": "candidate.py:6: FutureWarning: The series.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.\n",
+    "seconds": 0.6919184590224177,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 6, in solve\n  File \"/usr/local/lib/python3.10/site-packages/pandas/core/generic.py\", line 5989, in __getattr__\n    return object.__getattribute__(self, name)\nAttributeError: 'Series' object has no attribute 'append'\n",
+    "captured": "",
+    "seconds": 0.5934876248938963,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "pandas",
+    "category": "method replacement",
+    "difficulty": "medium",
+    "api_change_id": "series_append",
+    "old_version": "1.5.3",
+    "target_version": "2.0.3"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "884bc8b750cb79215d763adfc202fb25e0e52a6160294dc683a4c7ebed8817da",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "de12f5113e066d33f71913520514842a00b68b2837b5fa445200a7b93497fd26"
+    },
+    "method_order": [
+      "level1",
+      "level2",
+      "level3"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import pandas as pd\n\ndef solve(data):\n    first = pd.Series(data[\"a\"])\n    second = pd.Series(data[\"b\"])\n    joined = pd.concat([first, second], ignore_index=True)\n    return {\"values\": joined.tolist(), \"sum\": int(joined.sum())}\n",
+        "prompt": "Update the following Python program for pandas 2.0.3; it originally used pandas 1.5.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport pandas as pd\n\ndef solve(data):\n    first = pd.Series(data[\"a\"])\n    second = pd.Series(data[\"b\"])\n    joined = first.append(second, ignore_index=True)\n    return {\"values\": joined.tolist(), \"sum\": int(joined.sum())}\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 6, in solve\n  File \"/usr/local/lib/python3.10/site-packages/pandas/core/generic.py\", line 5989, in __getattr__\n    return object.__getattribute__(self, name)\nAttributeError: 'Series' object has no attribute 'append'\n\n\nDeterministically extracted context (candidates may be ambiguous):\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 6\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 6\n  },\n  \"candidates\": [\n    {\n      \"function\": \"first.append\",\n      \"source\": \"first.append(second, ignore_index=True)\",\n      \"location\": {\n        \"line\": 6,\n        \"column\": 13,\n        \"end_line\": 6,\n        \"end_column\": 52\n      },\n      \"positional_arguments\": [\n        \"second\"\n      ],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"ignore_index\",\n          \"value\": \"True\"\n        }\n      ],\n      \"assignment\": \"joined = first.append(second, ignore_index=True)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import pandas as pd\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"pandas\",\n          \"alias\": \"pd\"\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"first.append\",\n      \"source\": \"first.append(second, ignore_index=True)\",\n      \"location\": {\n        \"line\": 6,\n        \"column\": 13,\n        \"end_line\": 6,\n        \"end_column\": 52\n      },\n      \"positional_arguments\": [\n        \"second\"\n      ],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"ignore_index\",\n          \"value\": \"True\"\n        }\n      ],\n      \"assignment\": \"joined = first.append(second, ignore_index=True)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    joined = first.append(second, ignore_index=True)\"\n}",
+        "raw_response": "```python\nimport pandas as pd\n\ndef solve(data):\n    first = pd.Series(data[\"a\"])\n    second = pd.Series(data[\"b\"])\n    joined = pd.concat([first, second], ignore_index=True)\n    return {\"values\": joined.tolist(), \"sum\": int(joined.sum())}\n```",
+        "inference": {
+          "input_tokens": 673,
+          "output_tokens": 63,
+          "seconds": 7.943587541929446,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 7935116584,
+          "eval_duration": 5011551000,
+          "load_duration": 1335959
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 6
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 6
+            },
+            "candidates": [
+              {
+                "function": "first.append",
+                "source": "first.append(second, ignore_index=True)",
+                "location": {
+                  "line": 6,
+                  "column": 13,
+                  "end_line": 6,
+                  "end_column": 52
+                },
+                "positional_arguments": [
+                  "second"
+                ],
+                "keyword_arguments": [
+                  {
+                    "name": "ignore_index",
+                    "value": "True"
+                  }
+                ],
+                "assignment": "joined = first.append(second, ignore_index=True)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import pandas as pd",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "pandas",
+                    "alias": "pd"
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "first.append",
+                "source": "first.append(second, ignore_index=True)",
+                "location": {
+                  "line": 6,
+                  "column": 13,
+                  "end_line": 6,
+                  "end_column": 52
+                },
+                "positional_arguments": [
+                  "second"
+                ],
+                "keyword_arguments": [
+                  {
+                    "name": "ignore_index",
+                    "value": "True"
+                  }
+                ],
+                "assignment": "joined = first.append(second, ignore_index=True)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    joined = first.append(second, ignore_index=True)"
+          },
+          "symbolic_analysis_seconds": 0.00032766698859632015
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": true,
+        "outputs": [
+          {
+            "type": "dict",
+            "values": {
+              "values": {
+                "type": "list",
+                "values": [
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "sum": 9
+            }
+          },
+          {
+            "type": "dict",
+            "values": {
+              "values": {
+                "type": "list",
+                "values": [
+                  1,
+                  3,
+                  5
+                ]
+              },
+              "sum": 9
+            }
+          }
+        ],
+        "traceback": "",
+        "captured": "",
+        "seconds": 0.780284084030427,
+        "failure": ""
+      },
+      "verification": {
+        "execution_success": true,
+        "behavioral_success": true,
+        "failure": ""
+      },
+      "failure": "",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 4
+      },
+      "verification_seconds": 0.780725667020306
+    }
+  ],
+  "failure": "",
+  "llm_calls": 1,
+  "first_attempt_execution_success": true,
+  "first_attempt_behavioral_success": true,
+  "overall_execution_success": true,
+  "overall_behavioral_success": true,
+  "held_out_success": true,
+  "held_out": {
+    "reference": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "dict",
+          "values": {
+            "values": {
+              "type": "list",
+              "values": [
+                0,
+                2,
+                6
+              ]
+            },
+            "sum": 8
+          }
+        },
+        {
+          "type": "dict",
+          "values": {
+            "values": {
+              "type": "list",
+              "values": [
+                3,
+                7,
+                8
+              ]
+            },
+            "sum": 18
+          }
+        }
+      ],
+      "traceback": "",
+      "captured": "candidate.py:6: FutureWarning: The series.append method is deprecated and will be removed from pandas in a future version. Use pandas.concat instead.\n",
+      "seconds": 0.4556925419019535,
+      "failure": ""
+    },
+    "candidate": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "dict",
+          "values": {
+            "values": {
+              "type": "list",
+              "values": [
+                0,
+                2,
+                6
+              ]
+            },
+            "sum": 8
+          }
+        },
+        {
+          "type": "dict",
+          "values": {
+            "values": {
+              "type": "list",
+              "values": [
+                3,
+                7,
+                8
+              ]
+            },
+            "sum": 18
+          }
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.4679802079917863,
+      "failure": ""
+    },
+    "verification": {
+      "execution_success": true,
+      "behavioral_success": true,
+      "failure": ""
+    },
+    "seconds": 0.9241657500388101
+  },
+  "retries": 0,
+  "total_seconds": 9.65222441602964,
+  "input_tokens": 673,
+  "output_tokens": 63,
+  "tokens_missing": false,
+  "total_tokens": 736,
+  "llm_inference_seconds": 7.943587541929446,
+  "symbolic_analysis_seconds": 0.00032766698859632015,
+  "transformation_seconds": 0,
+  "verification_seconds": 1.704891417059116
+}

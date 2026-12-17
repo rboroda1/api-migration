@@ -1,0 +1,439 @@
+{
+  "schema_version": 2,
+  "problem": "sklearn_eval_007",
+  "method": "level3",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+    "target_image": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "322ef68cf172b0cc559a42543ecebee55ed30a0f6947a8117b524e5eb1e8911d",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "84a525de1d73f69491e5a3aee8a533b6a5b404f5e1564e8a0c5310eae2a848f7"
+      },
+      "method_order": [
+        "level2",
+        "level3",
+        "level1"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "list",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "type": "list",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "traceback": "",
+    "captured": "",
+    "seconds": 1.5185784579953179,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 6, in solve\nTypeError: AdaBoostClassifier.__init__() got an unexpected keyword argument 'base_estimator'\n",
+    "captured": "",
+    "seconds": 1.0643248329870403,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "scikit-learn",
+    "category": "keyword rename",
+    "difficulty": "medium",
+    "api_change_id": "adaboost_base_estimator",
+    "old_version": "1.1.3",
+    "target_version": "1.4.2"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:2a129d185d9bfa9eba3b73c1815ea429b41bb2844c5726449697a61f8937f8f3",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:075f3c666832e70fb01a71f35f5c56ee47e2a5e17c2163fb2d0101c780ec0b20",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "322ef68cf172b0cc559a42543ecebee55ed30a0f6947a8117b524e5eb1e8911d",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "84a525de1d73f69491e5a3aee8a533b6a5b404f5e1564e8a0c5310eae2a848f7"
+    },
+    "method_order": [
+      "level2",
+      "level3",
+      "level1"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "from sklearn.ensemble import AdaBoostClassifier\nfrom sklearn.tree import DecisionTreeClassifier\n\ndef solve(data):\n    tree = DecisionTreeClassifier(max_depth=2, random_state=0)\n    model = AdaBoostClassifier(estimator=tree, n_estimators=3, random_state=0)\n    model.fit(data, [0, 0, 0, 0, 1, 1, 1, 1])\n    return model.predict(data).tolist()\n",
+        "prompt": "Update the following Python program for scikit-learn 1.4.2; it originally used scikit-learn 1.1.3. Preserve its original functionality and make only necessary changes. Return JSON instructions only, not Python source. Edit only the uniquely identified call. Use supported operations rename_function (new_name), rename_argument (old_name, new_name), remove_argument (name), add_argument (name, value), replace_argument (name, value), reorder_arguments (order: zero-based permutation of all positional argument indices). Values must be JSON literals, not Python expressions. Return an object with a nonempty operations list.\n\nOriginal source:\nfrom sklearn.ensemble import AdaBoostClassifier\nfrom sklearn.tree import DecisionTreeClassifier\n\ndef solve(data):\n    tree = DecisionTreeClassifier(max_depth=2, random_state=0)\n    model = AdaBoostClassifier(base_estimator=tree, n_estimators=3, random_state=0)\n    model.fit(data, [0, 0, 0, 0, 1, 1, 1, 1])\n    return model.predict(data).tolist()\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 6, in solve\nTypeError: AdaBoostClassifier.__init__() got an unexpected keyword argument 'base_estimator'\n\n\nDeterministically extracted context:\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 6\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 6\n  },\n  \"candidates\": [\n    {\n      \"function\": \"AdaBoostClassifier\",\n      \"source\": \"AdaBoostClassifier(base_estimator=tree, n_estimators=3, random_state=0)\",\n      \"location\": {\n        \"line\": 6,\n        \"column\": 12,\n        \"end_line\": 6,\n        \"end_column\": 83\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"base_estimator\",\n          \"value\": \"tree\"\n        },\n        {\n          \"name\": \"n_estimators\",\n          \"value\": \"3\"\n        },\n        {\n          \"name\": \"random_state\",\n          \"value\": \"0\"\n        }\n      ],\n      \"assignment\": \"model = AdaBoostClassifier(base_estimator=tree, n_estimators=3, random_state=0)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"from sklearn.ensemble import AdaBoostClassifier\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"AdaBoostClassifier\",\n          \"alias\": null\n        }\n      ]\n    },\n    {\n      \"source\": \"from sklearn.tree import DecisionTreeClassifier\",\n      \"line\": 2,\n      \"names\": [\n        {\n          \"name\": \"DecisionTreeClassifier\",\n          \"alias\": null\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"AdaBoostClassifier\",\n      \"source\": \"AdaBoostClassifier(base_estimator=tree, n_estimators=3, random_state=0)\",\n      \"location\": {\n        \"line\": 6,\n        \"column\": 12,\n        \"end_line\": 6,\n        \"end_column\": 83\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [\n        {\n          \"name\": \"base_estimator\",\n          \"value\": \"tree\"\n        },\n        {\n          \"name\": \"n_estimators\",\n          \"value\": \"3\"\n        },\n        {\n          \"name\": \"random_state\",\n          \"value\": \"0\"\n        }\n      ],\n      \"assignment\": \"model = AdaBoostClassifier(base_estimator=tree, n_estimators=3, random_state=0)\",\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"line_only\"\n  },\n  \"source_line\": \"    model = AdaBoostClassifier(base_estimator=tree, n_estimators=3, random_state=0)\"\n}",
+        "raw_response": "{\n  \"operations\": [\n    {\n      \"operation\": \"rename_argument\",\n      \"old_name\": \"base_estimator\",\n      \"new_name\": \"estimator\"\n    }\n  ]\n}",
+        "inference": {
+          "input_tokens": 925,
+          "output_tokens": 40,
+          "seconds": 9.741372667020187,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 9730579417,
+          "eval_duration": 3329051000,
+          "load_duration": 1282375
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 6
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 6
+            },
+            "candidates": [
+              {
+                "function": "AdaBoostClassifier",
+                "source": "AdaBoostClassifier(base_estimator=tree, n_estimators=3, random_state=0)",
+                "location": {
+                  "line": 6,
+                  "column": 12,
+                  "end_line": 6,
+                  "end_column": 83
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "base_estimator",
+                    "value": "tree"
+                  },
+                  {
+                    "name": "n_estimators",
+                    "value": "3"
+                  },
+                  {
+                    "name": "random_state",
+                    "value": "0"
+                  }
+                ],
+                "assignment": "model = AdaBoostClassifier(base_estimator=tree, n_estimators=3, random_state=0)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "from sklearn.ensemble import AdaBoostClassifier",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "AdaBoostClassifier",
+                    "alias": null
+                  }
+                ]
+              },
+              {
+                "source": "from sklearn.tree import DecisionTreeClassifier",
+                "line": 2,
+                "names": [
+                  {
+                    "name": "DecisionTreeClassifier",
+                    "alias": null
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "AdaBoostClassifier",
+                "source": "AdaBoostClassifier(base_estimator=tree, n_estimators=3, random_state=0)",
+                "location": {
+                  "line": 6,
+                  "column": 12,
+                  "end_line": 6,
+                  "end_column": 83
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [
+                  {
+                    "name": "base_estimator",
+                    "value": "tree"
+                  },
+                  {
+                    "name": "n_estimators",
+                    "value": "3"
+                  },
+                  {
+                    "name": "random_state",
+                    "value": "0"
+                  }
+                ],
+                "assignment": "model = AdaBoostClassifier(base_estimator=tree, n_estimators=3, random_state=0)",
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "line_only"
+            },
+            "source_line": "    model = AdaBoostClassifier(base_estimator=tree, n_estimators=3, random_state=0)"
+          },
+          "symbolic_analysis_seconds": 0.000634875032119453,
+          "instructions": {
+            "operations": [
+              {
+                "operation": "rename_argument",
+                "old_name": "base_estimator",
+                "new_name": "estimator"
+              }
+            ]
+          },
+          "transformation_seconds": 0.0024322500685229897
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": true,
+        "outputs": [
+          {
+            "type": "list",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "type": "list",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ],
+        "traceback": "",
+        "captured": "/usr/local/lib/python3.10/site-packages/sklearn/ensemble/_weight_boosting.py:519: FutureWarning: The SAMME.R algorithm (the default) is deprecated and will be removed in 1.6. Use the SAMME algorithm to circumvent this warning.\n  warnings.warn(\n/usr/local/lib/python3.10/site-packages/sklearn/ensemble/_weight_boosting.py:519: FutureWarning: The SAMME.R algorithm (the default) is deprecated and will be removed in 1.6. Use the SAMME algorithm to circumvent this warning.\n  warnings.warn(\n",
+        "seconds": 1.0986812090268359,
+        "failure": ""
+      },
+      "verification": {
+        "execution_success": true,
+        "behavioral_success": true,
+        "failure": ""
+      },
+      "failure": "",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 1.099063124973327
+    }
+  ],
+  "failure": "",
+  "llm_calls": 1,
+  "first_attempt_execution_success": true,
+  "first_attempt_behavioral_success": true,
+  "overall_execution_success": true,
+  "overall_behavioral_success": true,
+  "held_out_success": true,
+  "held_out": {
+    "reference": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "list",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "type": "list",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.7919637090526521,
+      "failure": ""
+    },
+    "candidate": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "list",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "type": "list",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "/usr/local/lib/python3.10/site-packages/sklearn/ensemble/_weight_boosting.py:519: FutureWarning: The SAMME.R algorithm (the default) is deprecated and will be removed in 1.6. Use the SAMME algorithm to circumvent this warning.\n  warnings.warn(\n/usr/local/lib/python3.10/site-packages/sklearn/ensemble/_weight_boosting.py:519: FutureWarning: The SAMME.R algorithm (the default) is deprecated and will be removed in 1.6. Use the SAMME algorithm to circumvent this warning.\n  warnings.warn(\n",
+      "seconds": 0.6976572090061381,
+      "failure": ""
+    },
+    "verification": {
+      "execution_success": true,
+      "behavioral_success": true,
+      "failure": ""
+    },
+    "seconds": 1.490107582998462
+  },
+  "retries": 0,
+  "total_seconds": 12.335962458048016,
+  "input_tokens": 925,
+  "output_tokens": 40,
+  "tokens_missing": false,
+  "total_tokens": 965,
+  "llm_inference_seconds": 9.741372667020187,
+  "symbolic_analysis_seconds": 0.000634875032119453,
+  "transformation_seconds": 0.0024322500685229897,
+  "verification_seconds": 2.589170707971789
+}

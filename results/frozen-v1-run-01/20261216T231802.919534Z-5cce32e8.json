@@ -1,0 +1,362 @@
+{
+  "schema_version": 2,
+  "problem": "pandas_eval_002",
+  "method": "level2",
+  "config": {
+    "method": "all",
+    "problem": null,
+    "benchmark": "all",
+    "suite": "evaluation",
+    "frozen_protocol": "protocol/frozen-v1.json",
+    "capture_environment": true,
+    "warmup": true,
+    "max_attempts": 3,
+    "model": "qwen2.5-coder:7b",
+    "host": "http://127.0.0.1:11434",
+    "temperature": 0.0,
+    "seed": 42,
+    "llm_timeout": 600,
+    "execution_timeout": 30,
+    "old_image": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+    "target_image": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+    "results_dir": "results/frozen-v1-run-01",
+    "provenance": {
+      "capture_enabled": true,
+      "environment": {
+        "machine": {
+          "system": "Darwin",
+          "release": "23.6.0",
+          "machine": "arm64",
+          "processor": "arm",
+          "python": "3.11.0"
+        },
+        "model": {
+          "name": "qwen2.5-coder:7b",
+          "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+          "error": null
+        }
+      },
+      "warmup": {
+        "enabled": true,
+        "success": true,
+        "seconds": 7.143470500013791
+      },
+      "images": {
+        "old": {
+          "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+          "error": null
+        },
+        "target": {
+          "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+          "error": null
+        }
+      },
+      "inputs_sha256": {
+        "source": "58b703da683b1d72f7e2b88fb935e639caeb6bfa004b8baeb9cce87c29ab2f3c",
+        "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+        "metadata": "cba70236808b082055b4a6272962899361e51e6332421147e6c634fe8606e3a0"
+      },
+      "method_order": [
+        "level2",
+        "level3",
+        "level1"
+      ],
+      "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+      "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+    }
+  },
+  "reference": {
+    "ok": true,
+    "outputs": [
+      {
+        "type": "list",
+        "values": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "list",
+        "values": [
+          1
+        ]
+      }
+    ],
+    "traceback": "",
+    "captured": "candidate.py:5: FutureWarning: iteritems is deprecated and will be removed in a future version. Use .items instead.\n",
+    "seconds": 0.5354238749714568,
+    "failure": ""
+  },
+  "original_in_target": {
+    "ok": false,
+    "outputs": null,
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\n  File \"/usr/local/lib/python3.10/site-packages/pandas/core/generic.py\", line 5989, in __getattr__\n    return object.__getattribute__(self, name)\nAttributeError: 'Series' object has no attribute 'iteritems'\n",
+    "captured": "",
+    "seconds": 0.41805937502067536,
+    "failure": "runtime_error"
+  },
+  "problem_metadata": {
+    "library": "pandas",
+    "category": "method rename",
+    "difficulty": "medium",
+    "api_change_id": "series_iteritems",
+    "old_version": "1.5.3",
+    "target_version": "2.0.3"
+  },
+  "provenance": {
+    "capture_enabled": true,
+    "environment": {
+      "machine": {
+        "system": "Darwin",
+        "release": "23.6.0",
+        "machine": "arm64",
+        "processor": "arm",
+        "python": "3.11.0"
+      },
+      "model": {
+        "name": "qwen2.5-coder:7b",
+        "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+        "error": null
+      }
+    },
+    "warmup": {
+      "enabled": true,
+      "success": true,
+      "seconds": 7.143470500013791
+    },
+    "images": {
+      "old": {
+        "id": "sha256:8388198417b3833a0a3c824516c77e993f9a87daa99cb488a67d9d1c3477e199",
+        "error": null
+      },
+      "target": {
+        "id": "sha256:64076b69730eaf7ad9be328acfbe96534eb884ca7939c241672ca2713aaa4f35",
+        "error": null
+      }
+    },
+    "inputs_sha256": {
+      "source": "58b703da683b1d72f7e2b88fb935e639caeb6bfa004b8baeb9cce87c29ab2f3c",
+      "harness": "eb389b87414011a4af7c3ee4e08181b8d6d92511cc521473370f999fc62fe7a1",
+      "metadata": "cba70236808b082055b4a6272962899361e51e6332421147e6c634fe8606e3a0"
+    },
+    "method_order": [
+      "level2",
+      "level3",
+      "level1"
+    ],
+    "protocol_sha256": "034eec2130594977b2dd5638a07598545dde3dea2df0c09935535bdaeecdc381",
+    "frozen_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364"
+  },
+  "attempts": [
+    {
+      "number": 1,
+      "migration": {
+        "source": "import pandas as pd\n\ndef solve(data):\n    series = pd.Series(data)\n    return [int(index) for index, value in series.items() if value > 2]\n",
+        "prompt": "Update the following Python program for pandas 2.0.3; it originally used pandas 1.5.3. Preserve its original functionality and make only necessary changes. Return the complete Python source code only.\n\nOriginal source:\nimport pandas as pd\n\ndef solve(data):\n    series = pd.Series(data)\n    return [int(index) for index, value in series.iteritems() if value > 2]\n\n\nTarget environment traceback:\nTraceback (most recent call last):\n  File \"<string>\", line 66, in <module>\n  File \"<string>\", line 66, in <listcomp>\n  File \"candidate.py\", line 5, in solve\n  File \"/usr/local/lib/python3.10/site-packages/pandas/core/generic.py\", line 5989, in __getattr__\n    return object.__getattribute__(self, name)\nAttributeError: 'Series' object has no attribute 'iteritems'\n\n\nDeterministically extracted context (candidates may be ambiguous):\n{\n  \"status\": \"unique\",\n  \"source_filename\": \"candidate.py\",\n  \"source_frames\": [\n    {\n      \"file\": \"candidate.py\",\n      \"line\": 5\n    }\n  ],\n  \"location\": {\n    \"file\": \"candidate.py\",\n    \"line\": 5\n  },\n  \"candidates\": [\n    {\n      \"function\": \"series.iteritems\",\n      \"source\": \"series.iteritems()\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 43,\n        \"end_line\": 5,\n        \"end_column\": 61\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"imports\": [\n    {\n      \"source\": \"import pandas as pd\",\n      \"line\": 1,\n      \"names\": [\n        {\n          \"name\": \"pandas\",\n          \"alias\": \"pd\"\n        }\n      ]\n    }\n  ],\n  \"all_candidates\": [\n    {\n      \"function\": \"int\",\n      \"source\": \"int(index)\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 12,\n        \"end_line\": 5,\n        \"end_column\": 22\n      },\n      \"positional_arguments\": [\n        \"index\"\n      ],\n      \"keyword_arguments\": [],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    },\n    {\n      \"function\": \"series.iteritems\",\n      \"source\": \"series.iteritems()\",\n      \"location\": {\n        \"line\": 5,\n        \"column\": 43,\n        \"end_line\": 5,\n        \"end_column\": 61\n      },\n      \"positional_arguments\": [],\n      \"keyword_arguments\": [],\n      \"assignment\": null,\n      \"enclosing_scope\": \"solve\"\n    }\n  ],\n  \"selection\": {\n    \"method\": \"exception_message\",\n    \"evidence\": {\n      \"kind\": \"missing_attribute\",\n      \"name\": \"iteritems\"\n    },\n    \"warning\": \"Syntactic match, not proof of the failing call\"\n  },\n  \"source_line\": \"    return [int(index) for index, value in series.iteritems() if value > 2]\"\n}",
+        "raw_response": "```python\nimport pandas as pd\n\ndef solve(data):\n    series = pd.Series(data)\n    return [int(index) for index, value in series.items() if value > 2]\n```",
+        "inference": {
+          "input_tokens": 717,
+          "output_tokens": 41,
+          "seconds": 6.576778749935329,
+          "model": "qwen2.5-coder:7b",
+          "total_duration": 6568895292,
+          "eval_duration": 2251686000,
+          "load_duration": 3378792
+        },
+        "method_info": {
+          "symbolic_context": {
+            "status": "unique",
+            "source_filename": "candidate.py",
+            "source_frames": [
+              {
+                "file": "candidate.py",
+                "line": 5
+              }
+            ],
+            "location": {
+              "file": "candidate.py",
+              "line": 5
+            },
+            "candidates": [
+              {
+                "function": "series.iteritems",
+                "source": "series.iteritems()",
+                "location": {
+                  "line": 5,
+                  "column": 43,
+                  "end_line": 5,
+                  "end_column": 61
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "imports": [
+              {
+                "source": "import pandas as pd",
+                "line": 1,
+                "names": [
+                  {
+                    "name": "pandas",
+                    "alias": "pd"
+                  }
+                ]
+              }
+            ],
+            "all_candidates": [
+              {
+                "function": "int",
+                "source": "int(index)",
+                "location": {
+                  "line": 5,
+                  "column": 12,
+                  "end_line": 5,
+                  "end_column": 22
+                },
+                "positional_arguments": [
+                  "index"
+                ],
+                "keyword_arguments": [],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              },
+              {
+                "function": "series.iteritems",
+                "source": "series.iteritems()",
+                "location": {
+                  "line": 5,
+                  "column": 43,
+                  "end_line": 5,
+                  "end_column": 61
+                },
+                "positional_arguments": [],
+                "keyword_arguments": [],
+                "assignment": null,
+                "enclosing_scope": "solve"
+              }
+            ],
+            "selection": {
+              "method": "exception_message",
+              "evidence": {
+                "kind": "missing_attribute",
+                "name": "iteritems"
+              },
+              "warning": "Syntactic match, not proof of the failing call"
+            },
+            "source_line": "    return [int(index) for index, value in series.iteritems() if value > 2]"
+          },
+          "symbolic_analysis_seconds": 0.0006197079783305526
+        },
+        "failure": ""
+      },
+      "candidate": {
+        "ok": true,
+        "outputs": [
+          {
+            "type": "list",
+            "values": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "list",
+            "values": [
+              1
+            ]
+          }
+        ],
+        "traceback": "",
+        "captured": "",
+        "seconds": 0.7143348749959841,
+        "failure": ""
+      },
+      "verification": {
+        "execution_success": true,
+        "behavioral_success": true,
+        "failure": ""
+      },
+      "failure": "",
+      "changes": {
+        "normalized": {
+          "lines_added": 1,
+          "lines_removed": 1,
+          "patch_size": 2
+        },
+        "ast_node_count_distance": 0
+      },
+      "verification_seconds": 0.714629583992064
+    }
+  ],
+  "failure": "",
+  "llm_calls": 1,
+  "first_attempt_execution_success": true,
+  "first_attempt_behavioral_success": true,
+  "overall_execution_success": true,
+  "overall_behavioral_success": true,
+  "held_out_success": true,
+  "held_out": {
+    "reference": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "list",
+          "values": [
+            0,
+            2
+          ]
+        },
+        {
+          "type": "list",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "candidate.py:5: FutureWarning: iteritems is deprecated and will be removed in a future version. Use .items instead.\n",
+      "seconds": 0.5223973330575973,
+      "failure": ""
+    },
+    "candidate": {
+      "ok": true,
+      "outputs": [
+        {
+          "type": "list",
+          "values": [
+            0,
+            2
+          ]
+        },
+        {
+          "type": "list",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "traceback": "",
+      "captured": "",
+      "seconds": 0.4813501669559628,
+      "failure": ""
+    },
+    "verification": {
+      "execution_success": true,
+      "behavioral_success": true,
+      "failure": ""
+    },
+    "seconds": 1.0041022910736501
+  },
+  "retries": 0,
+  "total_seconds": 8.300583792035468,
+  "input_tokens": 717,
+  "output_tokens": 41,
+  "tokens_missing": false,
+  "total_tokens": 758,
+  "llm_inference_seconds": 6.576778749935329,
+  "symbolic_analysis_seconds": 0.0006197079783305526,
+  "transformation_seconds": 0,
+  "verification_seconds": 1.7187318750657141
+}
